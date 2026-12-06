@@ -1,4 +1,4 @@
-"""`medomni studio build-sheet <set>`: what a set's build made, per pair and arm, read from what the build wrote
+"""`medomni dev studio build-sheet <set>`: what a set's build made, per pair and arm, read from what the build wrote
 (content.json, manifest.json, inventory.json), never from a declaration."""
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from ..tools import Report, Result
 
 
 class BuildSheet(Report):
+    dev = True
     name = "build-sheet"
     summary = "write a sheet of what a set's build made, per task"
     target = "set"

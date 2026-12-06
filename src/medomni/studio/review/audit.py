@@ -1,4 +1,4 @@
-"""`medomni studio audit`: one engine over five assets. Machine checks run on every audit and can only reject; LLM and
+"""`medomni dev studio audit`: one engine over five assets. Machine checks run on every audit and can only reject; LLM and
 human verdicts are read from the workspace; an item fails only if it harms the main claim (see `engine.py`).
 
 Writes REPORT.md, FINDINGS.md, matrix.json, bindings.json (what a verdict must carry) and records/<asset>.jsonl.
@@ -129,6 +129,7 @@ def matrix_json(cells: dict, agg: dict) -> dict:
 
 
 class Audit(Review):
+    dev = True
     name = "audit"
     summary = "run the machine checks, read the recorded verdicts, write the report"
 

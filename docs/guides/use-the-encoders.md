@@ -13,7 +13,7 @@ For anyone who calls the encoders outside a run. You run Perception's gateway lo
 1. Build the image of each encoder you need. The check builds it and runs it on the encoder's test data.
 
     ```bash
-    medomni perception check perception/encoders/ecg-12lead-500hz-mv/ecgfounder
+    medomni dev perception check perception/encoders/ecg-12lead-500hz-mv/ecgfounder
     ```
 
 2. Start the gateway on the built encoders, pointing it at the folder that holds your inputs. The folder is mounted read-only into every encoder container.

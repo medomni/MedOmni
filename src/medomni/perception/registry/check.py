@@ -1,6 +1,6 @@
-"""`medomni perception check <encoder-folder>` (R-122): one command that can refuse an encoder.
+"""`medomni dev perception check <encoder-folder>` (R-122): one command that can refuse an encoder.
 
-1. The card passes the registry's card check, which is Core's model card contract (as `medomni contracts check`).
+1. The card passes the registry's card check, which is Core's model card contract (as `medomni dev contracts check`).
 2. The Dockerfile passes a static rule, before anything is built: every `torch==` install names the build index in
    `torch.yaml` (the CPU build) and pins a version on its list. A plug-in folder's `perception/torch.yaml` replaces it.
 3. The image builds, from a context staged with what its `Dockerfile.dockerignore` allows (`build.py`). The torch
@@ -202,7 +202,7 @@ def load_expected(path, result_names):
     """Load a named response map. Return (mapping or None, errors)."""
     path = Path(path)
     if not path.exists():
-        return None, ["no testdata/expected.json: run `medomni perception check --freeze`"]
+        return None, ["no testdata/expected.json: run `medomni dev perception check --freeze`"]
     try:
         expected = json.loads(path.read_text())
     except (OSError, ValueError) as exc:
@@ -210,9 +210,9 @@ def load_expected(path, result_names):
     if not isinstance(expected, dict):
         return None, ["expected.json must contain an object of sample names"]
     if "encoder_id" in expected:       # the one-sample shape, before samples were named
-        return None, ["expected.json holds a single response: run `medomni perception check --freeze`"]
+        return None, ["expected.json holds a single response: run `medomni dev perception check --freeze`"]
     if not expected:
-        return None, ["expected.json has no frozen responses: run `medomni perception check --freeze`"]
+        return None, ["expected.json has no frozen responses: run `medomni dev perception check --freeze`"]
     return expected, [f"{name}: in expected.json, but no such testdata file" for name in expected
                       if name not in result_names]
 
@@ -230,7 +230,7 @@ def testdata_problems(card, results, expected_path, tol=TOL):
         if undeclared:
             errs.append(f"{name}: labels not declared in the card: {', '.join(undeclared)}")
         if expected is not None and name not in expected:
-            errs.append(f"{name}: not in expected.json: run `medomni perception check --freeze`")
+            errs.append(f"{name}: not in expected.json: run `medomni dev perception check --freeze`")
         elif expected is not None:
             errs += compare(expected[name], resp, tol, path=name)[:8]
     return errs
@@ -369,7 +369,7 @@ def family_samples(edir, samples_root, image_tag="dev"):
 # ---------------- the command ----------------
 
 def check(edir, samples_root=None, do_freeze=False, tol=TOL, out=print, build=True, record=False):
-    """Every step of `medomni perception check`; returns 0 when the encoder passes, 1 when a step fails. With `record`,
+    """Every step of `medomni dev perception check`; returns 0 when the encoder passes, 1 when a step fails. With `record`,
     a passing encoder is written into the deployment record (`registry/record.py`)."""
     from . import build as image_build, cards
 

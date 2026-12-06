@@ -9,7 +9,7 @@ Verified locally on Linux arm64 with Docker networking disabled.
 Check from the repository root: this builds the image and compares the test data with `expected.json`.
 
 ```sh
-medomni perception check perception/encoders/cxr-radiograph-2d/chexzero
+medomni dev perception check perception/encoders/cxr-radiograph-2d/chexzero
 ```
 
 The frozen results detect changes in this implementation. They do not establish diagnostic accuracy.

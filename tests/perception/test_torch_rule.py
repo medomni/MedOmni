@@ -1,4 +1,4 @@
-"""The torch rule in `medomni perception check` (R-171): CPU builds at listed versions, in the Dockerfile and the image."""
+"""The torch rule in `medomni dev perception check` (R-171): CPU builds at listed versions, in the Dockerfile and the image."""
 from pathlib import Path
 
 import pytest

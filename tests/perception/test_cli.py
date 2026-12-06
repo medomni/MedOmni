@@ -18,8 +18,12 @@ def run(*args):
 def test_help_lists_the_four_commands():
     r = run("--help")
     assert r.returncode == 0
-    for cmd in ("pull", "up", "new", "check"):
+    for cmd in ("pull", "up"):
         assert cmd in r.stdout
+    medomni = Path(sys.executable).with_name("medomni")
+    dev = subprocess.run([str(medomni), "dev", "perception", "--help"], capture_output=True, text=True)
+    for cmd in ("new", "check"):  # the contributor's commands (R-225)
+        assert cmd in dev.stdout and f"    {cmd} " not in r.stdout
 
 
 def test_documented_forms_parse():

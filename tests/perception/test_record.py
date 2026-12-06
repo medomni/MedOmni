@@ -1,4 +1,4 @@
-"""`medomni perception check --record` writes the entry the perception service reads (sidecar/record.py)."""
+"""`medomni dev perception check --record` writes the entry the perception service reads (sidecar/record.py)."""
 import pytest
 import yaml
 

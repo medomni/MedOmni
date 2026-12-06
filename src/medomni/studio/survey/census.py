@@ -1,4 +1,4 @@
-"""`medomni studio census <set>`: per built pair and arm, the families staged and the target counts over the pool (v0.2's two census copies, merged)."""
+"""`medomni dev studio census <set>`: per built pair and arm, the families staged and the target counts over the pool (v0.2's two census copies, merged)."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,7 @@ from ..tools import Result, Survey
 
 
 class Census(Survey):
+    dev = True
     name = "census"
     summary = "per built pair and arm: families staged and the answers' spread"
     target = "set"

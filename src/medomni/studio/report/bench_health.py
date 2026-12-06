@@ -1,4 +1,4 @@
-"""`medomni studio bench-health <run>`: each encoder's health from a finished run's call logs (the sidecar's
+"""`medomni dev studio bench-health <run>`: each encoder's health from a finished run's call logs (the sidecar's
 `verifier/gateway_usage.json` per trial). Aggregates only: no subject, atom or path in the output.
 
     PASS           every call healthy or a card-declared refusal, and at least one healthy
@@ -55,6 +55,7 @@ def collect(run: Path) -> dict:
 
 
 class BenchHealth(Report):
+    dev = True
     name = "bench-health"
     summary = "report each encoder's health from a finished run's call log"
     target = "run"

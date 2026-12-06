@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 MEDOMNI = Path(sys.executable).parent / "medomni"
-LISTED = ("plugins", "contracts", "cache", "bench", "perception", "studio")
+LISTED = ("plugins", "cache", "dev", "bench", "perception", "studio")  # `contracts` is under `dev` (R-225)
 NOT_IMPORTED = ("medomni.bench", "medomni.perception", "medomni.studio", "pandas", "pyarrow")
 
 PROBE = """
@@ -91,3 +91,19 @@ def test_contracts_check_runs():
 def test_unknown_command():
     r = run("nope")
     assert r.returncode == 2 and "unknown command 'nope'" in r.stderr
+
+
+def test_developer_commands_are_under_dev():
+    r = run("--help")
+    assert "  contracts " not in r.stdout
+    r = run("dev", "--help")
+    assert r.returncode == 0 and all(f"  {n}" in r.stdout for n in ("contracts", "cache", "perception", "studio"))
+    user, dev = run("studio", "--help").stdout, run("dev", "studio", "--help").stdout
+    assert " audit " not in user and " preview " in user
+    assert " audit " in dev and " preview " not in dev
+
+
+def test_a_developer_command_still_runs_by_its_old_name_and_says_where_it_lives():
+    old, new = run("contracts", "check", "families"), run("dev", "contracts", "check", "families")
+    assert old.returncode == new.returncode == 0 and old.stdout == new.stdout
+    assert "medomni dev contracts" in old.stderr and "note:" not in new.stderr

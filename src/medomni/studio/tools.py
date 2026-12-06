@@ -47,6 +47,7 @@ class Context:
 
 
 class Tool:
+    dev = False  # a developer tool: listed and named under `medomni dev studio` (R-225)
     kind = ""
     name = ""
     summary = ""
@@ -171,7 +172,7 @@ def load(target: str, name: str = "") -> Tool:
 
 
 def problems(tool: Tool, name: str) -> list[str]:
-    """What `medomni studio check <tool>` refuses: a tool that does not follow its kind's interface."""
+    """What `medomni dev studio check <tool>` refuses: a tool that does not follow its kind's interface."""
     out = []
     kinds = [k for k in KIND_CLASSES if isinstance(tool, k)]
     if len(kinds) != 1:

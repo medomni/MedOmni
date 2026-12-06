@@ -158,4 +158,4 @@ def test_check_help_prints_help(args, capsys):
     from medomni.core.cli import main
 
     assert main(args) == 0
-    assert capsys.readouterr().out.startswith("usage: medomni contracts check")
+    assert capsys.readouterr().out.startswith("usage: medomni dev contracts check")

@@ -1,4 +1,4 @@
-"""`medomni studio review-form <template>@<cohort>`: a task's review form, bound to its config hash (R-114).
+"""`medomni dev studio review-form <template>@<cohort>`: a task's review form, bound to its config hash (R-114).
 
 The form is a YAML file a reviewer fills in; `--submit <form>` records it as a human verdict line, which is what the
 audit reads. A form whose hash no longer matches the task is refused, so a sign-off can't land on a changed task.
@@ -17,6 +17,7 @@ from .audit import reviews_dir
 
 
 class ReviewForm(Review):
+    dev = True
     name = "review-form"
     summary = "write a task's clinical review form, or record a filled-in one"
     target = "pair"

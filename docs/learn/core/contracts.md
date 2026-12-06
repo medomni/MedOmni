@@ -26,7 +26,7 @@ The fields of each are on its Reference page. Family files themselves are conten
 
 ## Studio's formats
 
-Studio defines its own formats. `medomni contracts check` checks them, and reading checks them, as for Core's contracts. They are not Core's: the recipe format belongs to MedOmni's builder, `medomni-v1`, and another [builder](built-tasks.md#write-your-own-builder) may read other files.
+Studio defines its own formats. `medomni dev contracts check` checks them, and reading checks them, as for Core's contracts. They are not Core's: the recipe format belongs to MedOmni's builder, `medomni-v1`, and another [builder](built-tasks.md#write-your-own-builder) may read other files.
 
 | Format | Describes | Written by | Read by |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Only the MedOmni team changes contracts. To propose a change, such as a new fami
 ## Check
 
 ```bash
-medomni contracts check
+medomni dev contracts check
 ```
 
 It validates every contract file in the repository and in the installed plug-in packages. CI runs it on every pull request. Each check command ([Commands](../../cli/index.md)) also runs the validators for the pieces it checks.

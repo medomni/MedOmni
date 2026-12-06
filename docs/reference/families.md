@@ -41,7 +41,7 @@ Reusable alias blocks are declared once under `vocab` and referenced by name.
 ## Check
 
 ```bash
-medomni contracts check families
+medomni dev contracts check families
 ```
 
 It checks every family file, its samples and the aliases.

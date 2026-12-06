@@ -1,4 +1,4 @@
-"""`medomni studio release-check` (s4 part 4): licences, publish rules and data provenance over the release tree."""
+"""`medomni dev studio release-check` (s4 part 4): licences, publish rules and data provenance over the release tree."""
 from pathlib import Path
 
 import yaml
@@ -63,7 +63,7 @@ def test_an_image_with_no_licence_label_fails(tmp_path):
     files = ["perception/encoders/fam/enc/card.yaml"]
     image = "ghcr.io/medomni/fam__enc:dev"
     assert rc.card_problems(tmp_path, files, lambda i: {}) == [
-        f"fam__enc: {image} has no {rc.LICENSE_LABEL} label; rebuild it with `medomni perception check`"]
+        f"fam__enc: {image} has no {rc.LICENSE_LABEL} label; rebuild it with `medomni dev perception check`"]
     assert rc.card_problems(tmp_path, files, lambda i: {rc.LICENSE_LABEL: "Apache-2.0"}) == [
         f"fam__enc: {image} is labelled 'Apache-2.0', the card says 'MIT'"]
     assert rc.card_problems(tmp_path, files, lambda i: None) == [

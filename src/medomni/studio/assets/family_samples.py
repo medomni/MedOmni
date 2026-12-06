@@ -1,4 +1,4 @@
-"""`medomni studio family-samples <family>`: write samples of a family, for real-sample checks (v0.2's `family_cuts.py`).
+"""`medomni dev studio family-samples <family>`: write samples of a family, for real-sample checks (v0.2's `family_cuts.py`).
 
 Files come from the event table of a connected dataset: a stable pick by hash across patients, converted through
 Core's cached converters when the family needs it, cut to a window, and only then accepted: every sample must
@@ -61,6 +61,7 @@ def sample_file(family, source: Path, tmp: Path, name: str, seconds: float) -> l
 
 
 class FamilySamples(Assets):
+    dev = True
     name = "family-samples"
     summary = "write samples of a family, for real-sample checks"
     target = "family"

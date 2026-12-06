@@ -10,7 +10,7 @@
 - `workspace.yaml`'s `cache` names the backend: a path (the `folder` backend there), or
   `{backend: <name>, path: …, options: {…}}`. Core ships `folder` (the default) and `none`; a plug-in package adds
   one in the `medomni.caches` entry-point group, with no change to Core.
-- Optional backend features: `status()` and `gc(dry_run)`, for `medomni cache status|gc`; `has(dataset, step)`,
+- Optional backend features: `status()` and `gc(dry_run)`, for `medomni dev cache status|gc`; `has(dataset, step)`,
   for the audit; `close()`.
 """
 from __future__ import annotations

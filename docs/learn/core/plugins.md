@@ -66,7 +66,7 @@ It reads every installed piece, checks it, and lists each package with what it a
 A plug-in's CI checks out MedOmni and installs it in editable mode (`uv pip install -e .`). MedOmni reads its built-in content (families, and Bench's, Perception's and Studio's content) only from a clone; outside one, it reads only plug-in folders.
 
 <!-- outline (Stage 4 part 5), to be written when it is built:
-- CI: what MedOmni's CI runs on every pull request (the tests, `medomni contracts check`, `medomni plugins`, the data check), and on which runner (D3).
+- CI: what MedOmni's CI runs on every pull request (the tests, `medomni dev contracts check`, `medomni plugins`, the data check), and on which runner (D3).
 - The data check: a new commit may hold no record id and no data file outside a testdata folder that carries a provenance and licence file.
 - The example plug-in package, `medomni-example`: one task template on dummy data and one rule encoder; where it lives (D2); how its CI installs MedOmni and runs the testing kit; copy it to start a package.
 - The testing kit's public names, as part 5 settles them.
@@ -87,7 +87,7 @@ Pieces that are Python code register one entry point each, in the group for thei
 |---|---|---|
 | `medomni.commands` | A top-level command | The `medomni` command |
 | `medomni.checks` | Checks for the testing kit | [The testing kit](#the-testing-kit) |
-| `medomni.content` | A content kind: a folder pattern and its contract | Core's loader and `medomni contracts check` |
+| `medomni.content` | A content kind: a folder pattern and its contract | Core's loader and `medomni dev contracts check` |
 | `medomni.converters` | A [family converter](families.md#family-converters) for a format several datasets share | Core's cache, for a builder |
 | `medomni.builders` | A [task builder](built-tasks.md#write-your-own-builder) | Studio |
 | `medomni.caches` | A [cache backend](cache.md#backends) | Core's cache |

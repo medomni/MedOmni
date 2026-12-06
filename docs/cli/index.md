@@ -50,37 +50,37 @@ Commands the MedOmni team and encoder authors run.
 
 | Command | Does |
 |---|---|
-| `medomni contracts check [<contract> ...]` | Validates every contract file in the repository and in the installed plug-in packages: family registry, dataset config, dataset policy, recipe, task template, agent config, benchmark card, task set, model card. Name `families`, `datasets`, `policies`, `recipes`, `templates`, `agents`, `benchmarks`, `sets` or `cards` to check only those. |
-| `medomni cache status` | Lists the cached results per dataset and step, with size and use. `folder` backend only. |
-| `medomni cache gc [--dry-run]` | Removes results no current step uses, and unfinished folders. `folder` backend only. |
+| `medomni dev contracts check [<contract> ...]` | Validates every contract file in the repository and in the installed plug-in packages: family registry, dataset config, dataset policy, recipe, task template, agent config, benchmark card, task set, model card. Name `families`, `datasets`, `policies`, `recipes`, `templates`, `agents`, `benchmarks`, `sets` or `cards` to check only those. |
+| `medomni dev cache status` | Lists the cached results per dataset and step, with size and use. `folder` backend only. |
+| `medomni dev cache gc [--dry-run]` | Removes results no current step uses, and unfinished folders. `folder` backend only. |
 
 ### Perception
 
 | Command | Does |
 |---|---|
-| `medomni perception new <family>/<encoder>` | Writes an encoder folder to fill in, in `perception/encoders/`, with an empty `testdata/`. |
-| `medomni perception check <encoder-folder>` | Validates the model card with `contracts check`, checks the Dockerfile's torch installs, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: compares its responses on test data with `expected.json`, then on real family samples from `--samples <dir>`, or reports that stage unverified without them; `--freeze` records `expected.json` instead; `--record` writes a passing encoder into `perception/deployed.yaml`, the images the perception service starts. |
+| `medomni dev perception new <family>/<encoder>` | Writes an encoder folder to fill in, in `perception/encoders/`, with an empty `testdata/`. |
+| `medomni dev perception check <encoder-folder>` | Validates the model card with `contracts check`, checks the Dockerfile's torch installs, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: compares its responses on test data with `expected.json`, then on real family samples from `--samples <dir>`, or reports that stage unverified without them; `--freeze` records `expected.json` instead; `--record` writes a passing encoder into `perception/deployed.yaml`, the images the perception service starts. |
 
 ### Studio
 
 | Command | Does |
 |---|---|
-| `medomni studio task check --release` | For MedOmni's releases: checks every pinned pair in every task set, and fails when a pair's cohort, labels, targets, scoring or dataset release changed since the last release and its [version](../learn/studio/tasks.md#version) N has not risen. It compares config files, never data. Builds and runs never use it. |
-| `medomni studio census <set>` | For each built pair and arm of a set: the families staged and the spread of the answers. |
-| `medomni studio intake <file>` | Turns the rows of an intake form into draft proposals, or a signed-off proposal into a task template. |
-| `medomni studio review-form <template>@<cohort>` | Writes the task's clinical review form. `--submit <file>` records a filled-in form as the task's review. |
-| `medomni studio release-check` | Checks that the release tree may be published: encoder card licences against image licence labels (`--no-images` skips Docker), dataset publish rules, a licensed `PROVENANCE` beside every data file, and task set versions. See [Release check](../learn/studio/audit.md#release-check). |
-| `medomni studio audit` | Runs the [audit](../reference/audit.md) and writes its report to the workspace. `--only` limits it to some assets. |
-| `medomni studio build-sheet <set>` | Writes a sheet of what a set's build made, per task, to the workspace. |
-| `medomni studio bench-health <run>` | Reports each encoder's health from a finished run's call log. |
-| `medomni studio tables` | Writes the results table of the scored runs. `--set <set>` limits it to one task set. |
-| `medomni studio diagrams <description>` | Draws the architecture diagrams from one YAML description, as SVG files that also open in draw.io. |
+| `medomni dev studio task check --release` | For MedOmni's releases: checks every pinned pair in every task set, and fails when a pair's cohort, labels, targets, scoring or dataset release changed since the last release and its [version](../learn/studio/tasks.md#version) N has not risen. It compares config files, never data. Builds and runs never use it. |
+| `medomni dev studio census <set>` | For each built pair and arm of a set: the families staged and the spread of the answers. |
+| `medomni dev studio intake <file>` | Turns the rows of an intake form into draft proposals, or a signed-off proposal into a task template. |
+| `medomni dev studio review-form <template>@<cohort>` | Writes the task's clinical review form. `--submit <file>` records a filled-in form as the task's review. |
+| `medomni dev studio release-check` | Checks that the release tree may be published: encoder card licences against image licence labels (`--no-images` skips Docker), dataset publish rules, a licensed `PROVENANCE` beside every data file, and task set versions. See [Release check](../learn/studio/audit.md#release-check). |
+| `medomni dev studio audit` | Runs the [audit](../reference/audit.md) and writes its report to the workspace. `--only` limits it to some assets. |
+| `medomni dev studio build-sheet <set>` | Writes a sheet of what a set's build made, per task, to the workspace. |
+| `medomni dev studio bench-health <run>` | Reports each encoder's health from a finished run's call log. |
+| `medomni dev studio tables` | Writes the results table of the scored runs. `--set <set>` limits it to one task set. |
+| `medomni dev studio diagrams <description>` | Draws the architecture diagrams from one YAML description, as SVG files that also open in draw.io. |
 | `medomni studio relevance <template>` | Writes the relevance table that scoring reads for a template. |
 | `medomni studio encoder-status` | Lists which encoders are built and which are planned. |
 | `medomni studio encoder-demo <encoder>` | Runs an encoder on one sample and prints its evidence. |
-| `medomni studio testdata <encoder>` | Writes an encoder's test inputs and `PROVENANCE.md` into its `testdata/`. |
-| `medomni studio family-samples <family>` | Writes samples of a family from your copy of a dataset, for real-sample checks. They hold patient data and stay in your workspace. |
-| `medomni studio check <tool>` | Checks a tool against its kind's interface. |
+| `medomni dev studio testdata <encoder>` | Writes an encoder's test inputs and `PROVENANCE.md` into its `testdata/`. |
+| `medomni dev studio family-samples <family>` | Writes samples of a family from your copy of a dataset, for real-sample checks. They hold patient data and stay in your workspace. |
+| `medomni dev studio check <tool>` | Checks a tool against its kind's interface. |
 
 ## Where next
 

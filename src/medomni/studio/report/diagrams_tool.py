@@ -1,4 +1,4 @@
-"""`medomni studio diagrams <description>`: the architecture diagrams, as SVG files that also open in draw.io."""
+"""`medomni dev studio diagrams <description>`: the architecture diagrams, as SVG files that also open in draw.io."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,6 +7,7 @@ from ..tools import Report, Result, ToolError
 
 
 class Diagrams(Report):
+    dev = True
     name = "diagrams"
     summary = "draw the architecture diagrams from one description"
     target = "description"

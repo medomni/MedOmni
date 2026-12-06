@@ -1,4 +1,4 @@
-# The torch builds an encoder image may install (`medomni perception check`, before and after the build; R-171).
+# The torch builds an encoder image may install (`medomni dev perception check`, before and after the build; R-171).
 # index: every `torch==` install must name it with --index-url. The CPU build: the GPU build is about 5 GB larger,
 #        and deployment.yaml, not the image, decides the device.
 # build: the local version label the torch inside a built image must carry (2.6.0+cpu), checked after the build:

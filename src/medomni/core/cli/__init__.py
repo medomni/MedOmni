@@ -15,11 +15,28 @@ USAGE = "usage: medomni [--help] [--version] <command> [<args>]"
 HELP = {
     "plugins": "List the installed plug-in packages and what each adds.",
     "contracts": "Validate the contract files.",
-    "cache": "Build, list and clean the cache.",
+    "cache": "Load a dataset's event table into the cache.",
+    "dev": "Checks and tools for developing MedOmni.",
     "bench": "Run agents on built task sets and score them.",
     "perception": "Pull and run encoders; the gateway.",
-    "studio": "Make tasks: survey, propose, review, preview, report.",
+    "studio": "Build tasks, and look at your data and runs.",
 }
+
+
+# Developer commands live under `medomni dev <command> ...` (R-225). A project marks its own with `shown()` and `moved()`.
+DEV = False
+DEV_ONLY = ("contracts",)  # Core commands that are developer commands as a whole
+
+
+def shown(text: str, dev: bool = False) -> dict:
+    """`help=` for a sub-command's parser: listed in the help of the side it belongs to, still parsed on the other."""
+    return {"help": text} if dev == DEV else {}
+
+
+def moved(command: str) -> None:
+    """A developer command run by its old name: it still runs, and says where it lives now."""
+    if not DEV:
+        print(f"note: `medomni {command}` is a developer command; its name is now `medomni dev {command}`", file=sys.stderr)
 
 
 def _version() -> str:
@@ -30,7 +47,7 @@ def _version() -> str:
 
 def _help(commands: plugins.Resolved) -> str:
     lines = [USAGE, "", f"MedOmni {_version()}", "", "Core:"]
-    lines += [f"  {n:<12} {HELP[n]}" for n in plugins.CORE_COMMANDS]
+    lines += [f"  {n:<12} {HELP[n]}" for n in plugins.CORE_COMMANDS if n not in (*DEV_ONLY, "dev")]
     builtin = [n for n, p in commands.pieces.items() if p.builtin]
     extra = [n for n, p in commands.pieces.items() if not p.builtin]
     if builtin:
@@ -39,8 +56,15 @@ def _help(commands: plugins.Resolved) -> str:
     if extra:
         lines += ["", "Plug-in commands:"]
         lines += [f"  {n:<12} from {commands.pieces[n].package}" for n in sorted(extra)]
+    lines += ["", "Developers:", f"  {'dev':<12} {HELP['dev']}"]
     lines += ["", "Run `medomni <command> --help` for a command's options."]
     return "\n".join(lines)
+
+
+def _dev_help(commands: plugins.Resolved) -> str:
+    names = [*DEV_ONLY, "cache", *(n for n, p in commands.pieces.items() if p.builtin and n != "bench")]
+    return "\n".join(["usage: medomni dev <command> [<args>]", "", HELP["dev"], "", "Commands:",
+                      *(f"  {n}" for n in names), "", "Run `medomni dev <command> --help` for its developer commands."])
 
 
 def _report(commands: plugins.Resolved) -> None:
@@ -147,7 +171,18 @@ def main(argv: list[str] | None = None) -> int:
     if argv[0] == "--version":
         print(f"medomni {_version()}")
         return 0
+    if argv[0] == "dev":
+        global DEV
+        if len(argv) == 1 or argv[1] in ("-h", "--help"):
+            print(_dev_help(plugins.resolve(plugins.COMMANDS)))
+            return 0
+        DEV, argv = True, argv[1:]
     name, rest = argv[0], argv[1:]
+    if name == "dev":
+        print(f"medomni: unknown command 'dev dev'\n{USAGE}", file=sys.stderr)
+        return 2
+    if name in DEV_ONLY:
+        moved(name)
     if name in CORE:
         return CORE[name](rest)
     commands = plugins.resolve(plugins.COMMANDS)

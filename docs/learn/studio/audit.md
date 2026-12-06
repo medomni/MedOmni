@@ -34,7 +34,7 @@ The [Audit reference](../../reference/audit.md) shows which auditor covers each 
 ## Run it
 
 ```bash
-medomni studio audit
+medomni dev studio audit
 ```
 
 It runs the machine checks, reads the recorded verdicts and writes a report and a findings list to the workspace.
@@ -42,15 +42,15 @@ It runs the machine checks, reads the recorded verdicts and writes a report and 
 ## Release check
 
 ```bash
-medomni studio release-check
+medomni dev studio release-check
 ```
 
 It checks that the release tree may be published, before every release. It reads four things and fails on any conflict:
 
-- **Encoder licences:** every model card states a licence, and every built image carries the same one in its `org.medomni.license` label, which `medomni perception check` sets. An encoder under a restricted licence ships like the rest, with the licence stated on both. `--no-images` skips the labels, so the check runs without Docker.
+- **Encoder licences:** every model card states a licence, and every built image carries the same one in its `org.medomni.license` label, which `medomni dev perception check` sets. An encoder under a restricted licence ships like the rest, with the licence stated on both. `--no-images` skips the labels, so the check runs without Docker.
 - **Dataset publish rules:** every file under a dataset package is a kind its policy's `publish` rules name and allow: schema files, templates or recipes. Any other file is refused.
 - **Data files:** every signal, image or array file sits in a folder, or the folder above it, with a `PROVENANCE` file that states a licence. Site images under `docs/` aren't data.
-- **Task set versions:** the version check of `medomni studio task check --release`.
+- **Task set versions:** the version check of `medomni dev studio task check --release`.
 
 The release tree is the repository's tracked files, less the folders that stay private.
 

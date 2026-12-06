@@ -1,4 +1,4 @@
-"""`medomni studio tables [--set <set>]`: the results table: task × (intelligence × arm), from the results file
+"""`medomni dev studio tables [--set <set>]`: the results table: task × (intelligence × arm), from the results file
 (v0.2's `analyze.py grid`; the legacy exp_type reductions are not rebuilt). Reads the record contracts only."""
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from ..tools import Report, Result
 
 
 class Tables(Report):
+    dev = True
     name = "tables"
     summary = "write the results table of the scored runs"
 

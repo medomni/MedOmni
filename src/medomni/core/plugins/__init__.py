@@ -44,7 +44,7 @@ CACHES = "medomni.caches"  # cache backends beside Core's `folder` and `none` (R
 GROUPS = (COMMANDS, CHECKS, CONVERTERS, TOOLS, RUNNERS, METRICS, ARMS, CONTENT, BUILDERS, ARM_BUILDS, SERVICES, CACHES)  # groups of Python pieces
 
 # Commands that Core itself provides. They are not entry points, and no plug-in can replace them.
-CORE_COMMANDS = ("plugins", "contracts", "cache")
+CORE_COMMANDS = ("plugins", "contracts", "cache", "dev")
 
 
 class PluginError(Exception):

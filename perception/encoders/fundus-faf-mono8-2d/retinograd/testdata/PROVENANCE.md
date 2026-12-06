@@ -34,7 +34,7 @@ SHA-256:
 
 No fixture derived from real data is committed here: the family's samples come
 from AI-READI, whose agreement keeps them out of Git. Real inference is
-verified by `medomni perception check --samples`, which runs the five pinned
+verified by `medomni dev perception check --samples`, which runs the five pinned
 `MedOmni/family-samples` DICOMs — 3288x3680 JPEG-baseline frames that the iCare
 Eidon writes in a YBR_FULL_422 container — through the built image with Docker
 networking disabled. That gate, not this folder, is what shows the encoder

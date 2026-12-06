@@ -1,8 +1,8 @@
-"""`medomni studio intake`: proposal rows to drafts, and a signed-off proposal to a template (v0.2's `intake/` and
+"""`medomni dev studio intake`: proposal rows to drafts, and a signed-off proposal to a template (v0.2's `intake/` and
 `task_template_builder/`).
 
-    medomni studio intake proposals.csv         # one draft proposal and one catalogue page per row, plus MANIFEST.md
-    medomni studio intake <proposal>.yaml       # a signed-off proposal to <template>/template.yaml and its cohorts
+    medomni dev studio intake proposals.csv         # one draft proposal and one catalogue page per row, plus MANIFEST.md
+    medomni dev studio intake <proposal>.yaml       # a signed-off proposal to <template>/template.yaml and its cohorts
 
 A draft carries an `unresolved` list; a proposal freezes only once it is `signed-off` and nothing stays unresolved.
 Output goes to the workspace; the frozen template is opened as a pull request to Bench by a person.
@@ -126,6 +126,7 @@ def page(p: dict) -> str:
 
 
 class Intake(Propose):
+    dev = True
     name = "intake"
     summary = "turn proposal rows into drafts, or a signed-off proposal into a template"
     target = "file"

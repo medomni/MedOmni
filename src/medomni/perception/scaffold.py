@@ -1,8 +1,8 @@
-"""What `medomni perception new <family>/<encoder>` writes: an encoder folder to fill in, with an empty testdata/.
+"""What `medomni dev perception new <family>/<encoder>` writes: an encoder folder to fill in, with an empty testdata/.
 
 The adapter follows the runtime's adapter interface (FAMILY, load, encode); the card skeleton names every field
 Core's model card contract needs, with TODO where a person must decide; the Dockerfile uses the image layout every
-encoder shares. `medomni studio testdata <encoder>` fills testdata/, and `medomni perception check --freeze`
+encoder shares. `medomni dev studio testdata <encoder>` fills testdata/, and `medomni dev perception check --freeze`
 writes its expected.json.
 """
 from pathlib import Path

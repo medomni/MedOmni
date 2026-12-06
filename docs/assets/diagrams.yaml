@@ -1,5 +1,5 @@
 # The architecture diagrams on Learn › Architecture, as data. Regenerate after any change:
-#   medomni studio diagrams docs/assets/diagrams.yaml --out docs/assets/
+#   medomni dev studio diagrams docs/assets/diagrams.yaml --out docs/assets/
 # Boxes: kind internal (filled), person, system, external (white), data (tint). Positions in pixels.
 # Arrow ends: from_side / to_side as top | bottom | left | right, or [side, fraction]; default: facing sides.
 

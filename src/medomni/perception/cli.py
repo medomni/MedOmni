@@ -2,8 +2,8 @@
 
     medomni perception pull [<family-or-encoder> ...]   pull encoder images from ghcr.io/medomni
     medomni perception up --data-root <dir>             start the gateway on 127.0.0.1:8000
-    medomni perception new <family>/<encoder>           write an encoder folder to fill in
-    medomni perception check <encoder-folder>           card, image build, testdata, real samples (R-122)
+    medomni dev perception new <family>/<encoder>       write an encoder folder to fill in
+    medomni dev perception check <encoder-folder>       card, image build, testdata, real samples (R-122)
 """
 from __future__ import annotations
 
@@ -14,19 +14,22 @@ from pathlib import Path
 
 
 def _parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="medomni perception", description="Pull and run encoders; the gateway.")
+    from medomni.core import cli
+
+    ap = argparse.ArgumentParser(prog="medomni dev perception" if cli.DEV else "medomni perception",
+                                 description="Write and check an encoder." if cli.DEV else "Pull and run encoders; the gateway.")
     sub = ap.add_subparsers(dest="cmd", metavar="<command>")
-    p = sub.add_parser("pull", help="pull encoder images from ghcr.io/medomni")
+    p = sub.add_parser("pull", **cli.shown("pull encoder images from ghcr.io/medomni"))
     p.add_argument("targets", nargs="*", metavar="<family-or-encoder>", help="default: the workspace's encoder set")
     p.add_argument("--tag", default="dev", help="image tag (default: dev)")
-    u = sub.add_parser("up", help="start the gateway on the pulled encoders")
+    u = sub.add_parser("up", **cli.shown("start the gateway on the pulled encoders"))
     u.add_argument("--data-root", required=True, help="host folder mounted read-only at /data")
     u.add_argument("--host", default="127.0.0.1")
     u.add_argument("--port", type=int, default=8000)
     u.add_argument("--max-live", type=int, dest="max_live_containers", help="how many containers may run at once")
-    n = sub.add_parser("new", help="write an encoder folder to fill in, with an empty testdata/")
+    n = sub.add_parser("new", **cli.shown("write an encoder folder to fill in, with an empty testdata/", dev=True))
     n.add_argument("encoder", metavar="<family>/<encoder>")
-    c = sub.add_parser("check", help="check an encoder folder: card, image build, testdata, real samples")
+    c = sub.add_parser("check", **cli.shown("check an encoder folder: card, image build, testdata, real samples", dev=True))
     c.add_argument("folder", type=Path, metavar="<encoder-folder>")
     c.add_argument("--samples", type=Path, help="a folder of family samples, one sub-folder per family")
     c.add_argument("--freeze", action="store_true", help="write testdata/expected.json instead of comparing")
@@ -117,8 +120,11 @@ def group(argv: list[str]) -> int:
         ap.print_help()
         return 0
     from . import registry
+    from medomni.core import cli
     from medomni.core.families import FamilyError
 
+    if a.cmd in ("new", "check"):
+        cli.moved(f"perception {a.cmd}")
     try:
         return {"pull": cmd_pull, "up": cmd_up, "new": cmd_new, "check": cmd_check}[a.cmd](a)
     except (registry.RegistryError, FamilyError) as exc:

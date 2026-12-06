@@ -217,7 +217,7 @@ class Container:
         if not self._image_present():
             raise ContainerError(
                 f"no image {self.tag} on this machine.\n"
-                f"Build it: medomni perception check {self.dir}   (or pull it: medomni perception pull)")
+                f"Build it: medomni dev perception check {self.dir}   (or pull it: medomni perception pull)")
 
         if self.reuse and self.given_name:
             adopted = self._adopt()

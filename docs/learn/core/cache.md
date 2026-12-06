@@ -46,8 +46,8 @@ A [plug-in package](plugins.md) adds a backend in the `medomni.caches` entry-poi
 | Command | Does |
 |---|---|
 | `medomni cache build <dataset>` | Loads the dataset's event table into the cache, ahead of a build. `medomni studio task build` does this too, when needed. |
-| `medomni cache status` | Lists the results per dataset and step, with size and whether a current step uses them. |
-| `medomni cache gc [--dry-run]` | Removes results no current step uses, and unfinished folders. `--dry-run` lists them first. |
+| `medomni dev cache status` | Lists the results per dataset and step, with size and whether a current step uses them. |
+| `medomni dev cache gc [--dry-run]` | Removes results no current step uses, and unfinished folders. `--dry-run` lists them first. |
 
 `cache status` and `cache gc` are features of the `folder` backend. A backend without them says so.
 

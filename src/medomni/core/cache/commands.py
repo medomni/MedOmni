@@ -43,7 +43,7 @@ def cmd_status(a) -> int:
     for dataset, step, n, b, used in s["rows"]:
         print(f"  {dataset:<16} {step:<24} {n:>7} {_mib(b):>12} {used:>7}")
     if s["unfinished"]:
-        print(f"  {s['unfinished']} unfinished folder(s); `medomni cache gc` removes them")
+        print(f"  {s['unfinished']} unfinished folder(s); `medomni dev cache gc` removes them")
     return 0
 
 
@@ -59,12 +59,15 @@ def cmd_gc(a) -> int:
 
 
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog="medomni cache", description="Build, list and clean the cache.")
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    b = sub.add_parser("build", help="load a dataset's event table into the cache")
+    from medomni.core import cli
+
+    ap = argparse.ArgumentParser(prog="medomni dev cache" if cli.DEV else "medomni cache",
+                                 description="List and clean the cache." if cli.DEV else "Load a dataset's event table into the cache.")
+    sub = ap.add_subparsers(dest="cmd", required=True, metavar="<command>")
+    b = sub.add_parser("build", **cli.shown("load a dataset's event table into the cache"))
     b.add_argument("dataset")
-    sub.add_parser("status", help="results per dataset and step, with size and whether a current step uses them")
-    g = sub.add_parser("gc", help="remove results no current step uses, and unfinished folders")
+    sub.add_parser("status", **cli.shown("results per dataset and step, with size and whether a current step uses them", dev=True))
+    g = sub.add_parser("gc", **cli.shown("remove results no current step uses, and unfinished folders", dev=True))
     g.add_argument("--dry-run", action="store_true")
     try:
         a = ap.parse_args(argv)
@@ -74,6 +77,8 @@ def main(argv: list[str]) -> int:
     from medomni.core.loading import LoadError
     from medomni.core.workspace import WorkspaceError
 
+    if a.cmd in ("status", "gc"):
+        cli.moved(f"cache {a.cmd}")
     except_types = (WorkspaceError, ContractError, FileNotFoundError, LoadError, CacheError)
     try:
         return {"build": cmd_build, "status": cmd_status, "gc": cmd_gc}[a.cmd](a)

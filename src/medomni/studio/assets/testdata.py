@@ -1,4 +1,4 @@
-"""`medomni studio testdata <encoder>`: write an encoder's test inputs and PROVENANCE.md into its `testdata/` (v0.2's
+"""`medomni dev studio testdata <encoder>`: write an encoder's test inputs and PROVENANCE.md into its `testdata/` (v0.2's
 22 `prepare_testdata.py`, as one tool over Core's dummy-file writer). Every file is synthetic, from a seed: a healthy
 input that conforms to the encoder's family, and an empty file that must degrade. `--strip-checkpoint` keeps a
 checkpoint's model tensors only (v0.2's 2 `strip_checkpoint.py`).
@@ -15,11 +15,12 @@ from ..tools import Assets, Result
 
 PROVENANCE = """# Fixture provenance
 
-Synthetic fixtures written by `medomni studio testdata {eid}` from seed {seed}; no patient data. Licensed Apache-2.0 with this repository.
+Synthetic fixtures written by `medomni dev studio testdata {eid}` from seed {seed}; no patient data. Licensed Apache-2.0 with this repository.
 """
 
 
 class Testdata(Assets):
+    dev = True
     name = "testdata"
     summary = "write an encoder's test inputs and PROVENANCE.md into its testdata/"
     target = "encoder"
@@ -51,7 +52,7 @@ class Testdata(Assets):
         ext = "".join(made.suffixes[-1:])
         files[f"input-empty{ext}"] = b""
         files["PROVENANCE.md"] = PROVENANCE.format(eid=target, seed=a.seed)
-        note = f"{target}: run `medomni perception check --freeze {edir}` to write expected.json"
+        note = f"{target}: run `medomni dev perception check --freeze {edir}` to write expected.json"
         return Result(note, files)
 
     def _strip(self, src: str, dst: str) -> Result:

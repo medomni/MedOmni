@@ -4,7 +4,7 @@ Build from the repository root after your account has access to
 ```sh
 uvx --from huggingface_hub hf auth login
 uv run perception/encoders/fundus-photography-2d/retfound/prepare_assets.py
-medomni perception check perception/encoders/fundus-photography-2d/retfound
+medomni dev perception check perception/encoders/fundus-photography-2d/retfound
 ```
 
 The preparation step checks the official checkpoint and source hashes.
@@ -20,5 +20,5 @@ Verification status: the pinned checkpoint loaded successfully. The colour fixtu
 The monochrome fixture produced an unhealthy response as required. The frozen responses are in `testdata/expected.json`.
 
 ```sh
-medomni perception check perception/encoders/fundus-photography-2d/retfound
+medomni dev perception check perception/encoders/fundus-photography-2d/retfound
 ```

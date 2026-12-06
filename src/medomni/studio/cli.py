@@ -7,10 +7,13 @@ import sys
 
 
 def _parser(loaded: dict) -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="medomni studio", description="Build tasks, and the tools around them: survey, "
-                                 "propose, review, preview, report, assets.")
+    from medomni.core import cli
+
+    ap = argparse.ArgumentParser(prog="medomni dev studio" if cli.DEV else "medomni studio",
+                                 description="The tools for developing and releasing tasks: propose, review, report, assets."
+                                 if cli.DEV else "Build tasks, and look at your data and runs.")
     sub = ap.add_subparsers(dest="cmd", metavar="<command>")
-    task = sub.add_parser("task", help="write, build and check tasks")
+    task = sub.add_parser("task", help="check every pinned task for a release" if cli.DEV else "write, build and check tasks")
     tsub = task.add_subparsers(dest="sub", metavar="<task command>", required=True)
     n = tsub.add_parser("new", help="write a task template and an n20 cohort to fill in")
     n.add_argument("template")
@@ -22,18 +25,19 @@ def _parser(loaded: dict) -> argparse.ArgumentParser:
     k = tsub.add_parser("check", help="check a pair, every pair a set pins, or every pinned pair for a release")
     k.add_argument("pair", nargs="?", help="<template>@<cohort>")
     k.add_argument("--set", help="<benchmark>/<set>")
-    k.add_argument("--release", action="store_true", help="every pinned pair in every set (MedOmni releases)")
-    data = sub.add_parser("data", help="check your copy of a dataset against its package; write a new dataset package")
+    k.add_argument("--release", action="store_true",
+                   help="every pinned pair in every set (MedOmni releases)" if cli.DEV else argparse.SUPPRESS)
+    data = sub.add_parser("data", **cli.shown("check your copy of a dataset against its package; write a new dataset package"))
     dsub = data.add_subparsers(dest="sub", metavar="<data command>", required=True)
     dsub.add_parser("check", help="check your copy against its dataset package").add_argument("dataset")
     dsub.add_parser("new", help="write a dataset package to fill in").add_argument("dataset")
     for name, tool in sorted(loaded.items()):
-        p = sub.add_parser(name, help=tool.summary, description=tool.summary)
+        p = sub.add_parser(name, description=tool.summary, **cli.shown(tool.summary, dev=tool.dev))
         if tool.target:
             p.add_argument("target", metavar=tool.target, help=tool.target_help or None)
         p.add_argument("--out", help="write here instead of the tool's folder in the workspace")
         tool.options(p)
-    c = sub.add_parser("check", help="check a tool against its kind's interface")
+    c = sub.add_parser("check", **cli.shown("check a tool against its kind's interface", dev=True))
     c.add_argument("tool", metavar="<tool>")
     return ap
 
@@ -60,6 +64,10 @@ def group(argv: list[str]) -> int:
     if a.cmd is None:
         ap.print_help()
         return 0
+    from medomni.core import cli
+
+    if a.cmd == "check" or (a.cmd == "task" and a.sub == "check" and a.release) or getattr(loaded.get(a.cmd), "dev", False):
+        cli.moved(f"studio {a.cmd}" + (" check --release" if a.cmd == "task" else ""))
     if a.cmd == "check":
         return _check(a.tool, found, loaded, errors)
     if a.cmd == "task":

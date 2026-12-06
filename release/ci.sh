@@ -7,4 +7,4 @@ cd "$top"
 py=${MEDOMNI_PYTHON:-"$top/.venv/bin/python"}
 [ -x "$py" ] || py=python3
 "$py" release/datacheck.py tree HEAD
-"$py" -c 'import sys; from medomni.core.cli import main; sys.exit(main(["studio", "release-check", "--no-images"]))'
+"$py" -c 'import sys; from medomni.core.cli import main; sys.exit(main(["dev", "studio", "release-check", "--no-images"]))'

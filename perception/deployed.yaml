@@ -1,4 +1,4 @@
-# Deployed encoder images: written by `medomni perception check --record`, do not edit.
+# Deployed encoder images: written by `medomni dev perception check --record`, do not edit.
 # Facts only. The perception service starts the pinned image_id and serves an entry whose L2 and L3
 # passed at its build_key. Schema medomni.deployed/1.
 schema: medomni.deployed/1

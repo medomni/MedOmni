@@ -84,7 +84,7 @@ class EncoderDemo(Assets):
         card = yaml.safe_load((edir / "card.yaml").read_text(encoding="utf-8"))
         samples = [a.sample] if a.sample else sorted(p.name for p in (edir / "testdata").glob("input*") if p.is_file() and p.stat().st_size)[:1]
         if not samples:
-            return Result(f"{target}: no sample to encode; write testdata/ with `medomni studio testdata {target}`", code=1)
+            return Result(f"{target}: no sample to encode; write testdata/ with `medomni dev studio testdata {target}`", code=1)
         lines = show_card(card)
         for name in samples:
             options = _family_options(edir, name)

@@ -1,4 +1,4 @@
-"""`medomni studio release-check`: whether the release tree may be published (s4 part 4; R-158 D1, R-161).
+"""`medomni dev studio release-check`: whether the release tree may be published (s4 part 4; R-158 D1, R-161).
 
 It reads three things, and any conflict fails the check:
 
@@ -11,7 +11,7 @@ It reads three things, and any conflict fails the check:
 - Data files: signals, images and arrays. Each sits in a folder, or the folder above it, with a PROVENANCE file that
   states a licence. Site images under `docs/` aren't data.
 
-The pinned task sets' version-bump check (`medomni studio task check --release`) runs as part of it. The release tree
+The pinned task sets' version-bump check (`medomni dev studio task check --release`) runs as part of it. The release tree
 is the tracked files less `internal_docs/`.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ from pathlib import Path, PurePosixPath
 from ..tools import Result, Review
 
 PRIVATE = ("internal_docs/",)
-LICENSE_LABEL = "org.medomni.license"  # set by `medomni perception check`'s build (registry/build.py)
+LICENSE_LABEL = "org.medomni.license"  # set by `medomni dev perception check`'s build (registry/build.py)
 KINDS = {  # file patterns under a dataset package -> the publish rule that covers them
     "schema": ("dataset.yaml", "codes.csv", "evidence.yaml", "policy.yaml", "vocab.yaml", "*.md", "hooks/*.py",
                "converters/*.py"),
@@ -114,7 +114,7 @@ def card_problems(repo: Path, files: list[str], labels_of=None) -> list[str]:
         if labels is None:
             out.append(f"{eid}: {image} is not on this machine, so its licence label can't be read")
         elif (labels or {}).get(LICENSE_LABEL) is None:
-            out.append(f"{eid}: {image} has no {LICENSE_LABEL} label; rebuild it with `medomni perception check`")
+            out.append(f"{eid}: {image} has no {LICENSE_LABEL} label; rebuild it with `medomni dev perception check`")
         elif labels[LICENSE_LABEL] != lic:
             out.append(f"{eid}: {image} is labelled {labels[LICENSE_LABEL]!r}, the card says {lic!r}")
     return out
@@ -143,6 +143,7 @@ def problems(repo: Path, images: bool = True) -> dict[str, list[str]]:
 
 
 class ReleaseCheck(Review):
+    dev = True
     name = "release-check"
     summary = "check that the release tree may be published: licences, publish rules, data provenance"
 

@@ -56,33 +56,33 @@ A change to a frozen template is a new proposal, and raises the [version](tasks.
 
 ```bash
 medomni studio survey mimic-iv                     # codes, families, time spans and counts
-medomni studio census medomni-bench/v1            # families staged and answers' spread, per pair and arm
-medomni studio intake <file>                       # intake rows to drafts, or a signed-off proposal to a template
-medomni studio review-form <template>@<cohort>     # a task's clinical review form
+medomni dev studio census medomni-bench/v1            # families staged and answers' spread, per pair and arm
+medomni dev studio intake <file>                       # intake rows to drafts, or a signed-off proposal to a template
+medomni dev studio review-form <template>@<cohort>     # a task's clinical review form
 medomni studio preview mimic-iv_ckd-staging@n20   # patients left after each step and per class
 medomni studio download-list bdsp                  # what to download: source, path in your copy, how
 medomni studio dummy vitaldb --out ~/dummy         # VitalDB-shaped dummy data, in a folder
-medomni studio audit                               # the audit report, in your workspace
+medomni dev studio audit                               # the audit report, in your workspace
 medomni studio progress <run>                      # a live view of a run, beside medomni bench run
-medomni studio build-sheet medomni-bench/v1        # what a set's build made, per task
-medomni studio bench-health <run>                  # encoder health from a finished run
-medomni studio tables                              # the results table of the scored runs
+medomni dev studio build-sheet medomni-bench/v1        # what a set's build made, per task
+medomni dev studio bench-health <run>                  # encoder health from a finished run
+medomni dev studio tables                              # the results table of the scored runs
 medomni studio relevance <template>                # write the relevance table for a template
 medomni studio encoder-status                      # which encoders are built and which are planned
 medomni studio encoder-demo <encoder>              # run an encoder on one sample
-medomni studio testdata <encoder>                  # write an encoder's test inputs and PROVENANCE.md
-medomni studio family-samples <family>             # write samples of a family
+medomni dev studio testdata <encoder>                  # write an encoder's test inputs and PROVENANCE.md
+medomni dev studio family-samples <family>             # write samples of a family
 ```
 
 The architecture diagrams are drawn from one description, `docs/assets/diagrams.yaml`. After a change, regenerate them; each SVG also opens in draw.io:
 
 ```bash
-medomni studio diagrams docs/assets/diagrams.yaml --out docs/assets/
+medomni dev studio diagrams docs/assets/diagrams.yaml --out docs/assets/
 ```
 
 ## Add a tool
 
-A tool is a Python class of one kind, registered in the `medomni.tools` entry-point group, from MedOmni's repository or a plug-in package. `medomni studio check <tool>` checks that it follows its kind's interface and writes only to the workspace.
+A tool is a Python class of one kind, registered in the `medomni.tools` entry-point group, from MedOmni's repository or a plug-in package. `medomni dev studio check <tool>` checks that it follows its kind's interface and writes only to the workspace.
 
 ## Where it lives
 

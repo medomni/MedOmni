@@ -12,7 +12,7 @@ For a new encoder that reads an existing family. Encoder folders live in `percep
 1. Create the encoder folder:
 
     ```bash
-    medomni perception new <family>/<encoder>
+    medomni dev perception new <family>/<encoder>
     ```
 
     It writes:
@@ -35,22 +35,22 @@ For a new encoder that reads an existing family. Encoder folders live in `percep
 4. Write the test data, its inputs and `PROVENANCE.md`:
 
     ```bash
-    medomni studio testdata <family>__<encoder>
+    medomni dev studio testdata <family>__<encoder>
     ```
 
 5. Record the expected responses on the test data, and open a pull request.
 
     ```bash
-    medomni perception check perception/encoders/<family>/<encoder> --freeze
+    medomni dev perception check perception/encoders/<family>/<encoder> --freeze
     ```
 
 ## Check
 
 ```bash
-medomni perception check perception/encoders/<family>/<encoder>
+medomni dev perception check perception/encoders/<family>/<encoder>
 ```
 
-It validates the model card with `medomni contracts check`, checks the Dockerfile's torch installs against the list, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: it runs the image on the test data and compares the responses with `expected.json`. See [Check and freeze](../learn/perception/encoders.md#check-and-freeze). GPU encoders may run on a self-hosted runner.
+It validates the model card with `medomni dev contracts check`, checks the Dockerfile's torch installs against the list, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: it runs the image on the test data and compares the responses with `expected.json`. See [Check and freeze](../learn/perception/encoders.md#check-and-freeze). GPU encoders may run on a self-hosted runner.
 
 Submit it as a pull request, or ship it in your own plug-in package. [Contribute](contribute.md) covers both.
 

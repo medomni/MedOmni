@@ -9,7 +9,7 @@ Verified locally on Linux arm64 with Docker networking disabled.
 Check from the repository root: this builds the image and compares the test data with `expected.json`.
 
 ```sh
-medomni perception check perception/encoders/resp-effort-rip-2ch-50hz/neurokit2
+medomni dev perception check perception/encoders/resp-effort-rip-2ch-50hz/neurokit2
 ```
 
 The frozen results detect changes in this implementation. They do not establish diagnostic accuracy.

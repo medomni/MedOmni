@@ -1,5 +1,5 @@
 """`medomni studio encoder-status`: which encoders are built and which are planned.
-Built means the folder has what `medomni perception check` needs and its card passes the contract. Whether an
+Built means the folder has what `medomni dev perception check` needs and its card passes the contract. Whether an
 image exists is read from Docker only with `--images`."""
 from __future__ import annotations
 

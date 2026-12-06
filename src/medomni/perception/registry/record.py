@@ -1,4 +1,4 @@
-"""`medomni perception check --record`: write a passing encoder into the deployment record, `perception/deployed.yaml`
+"""`medomni dev perception check --record`: write a passing encoder into the deployment record, `perception/deployed.yaml`
 (schema medomni.deployed/1). The perception service starts only the image this record pins, by content id, and serves
 only an entry whose L2 and L3 passed at its own build_key (`sidecar/record.py` reads it; the service image bakes a copy).
 
@@ -21,7 +21,7 @@ from .build import SHARED, build_key, git_rev, image_labels
 
 RECORD = Path("perception/deployed.yaml")
 SCHEMA = "medomni.deployed/1"
-HEADER = ("# Deployed encoder images: written by `medomni perception check --record`, do not edit.\n"
+HEADER = ("# Deployed encoder images: written by `medomni dev perception check --record`, do not edit.\n"
           "# Facts only. The perception service starts the pinned image_id and serves an entry whose L2 and L3\n"
           "# passed at its build_key. Schema medomni.deployed/1.\n")
 

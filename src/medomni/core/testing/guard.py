@@ -34,8 +34,8 @@ def _allowed_roots(repo: Path, tmp: Path) -> tuple[str, ...]:
 def install(monkeypatch, repo: Path, tmp: Path, blocked: tuple[str, ...] = ("/data",)) -> None:
     """Block the network, Docker and data paths for the rest of the session.
 
-    `blocked` lists path prefixes that are always refused. The home folder is refused outside `repo`, `tmp` and the
-    Python installation.
+    `blocked` lists path prefixes that are refused outside `repo`, `tmp` and the Python installation, which are always
+    allowed so the repository may itself live under a blocked prefix. The home folder is refused outside them too.
     """
     repo, tmp = Path(repo).resolve(), Path(tmp).resolve()
     allowed = _allowed_roots(repo, tmp)
@@ -45,6 +45,8 @@ def install(monkeypatch, repo: Path, tmp: Path, blocked: tuple[str, ...] = ("/da
         if isinstance(path, int):
             return  # an already open file descriptor
         p = os.path.abspath(os.fsdecode(path))
+        if any(p == a or p.startswith(a + "/") for a in allowed):
+            return  # the repository, temp folders and the Python installation, even under a blocked prefix
         if any(p == b or p.startswith(b.rstrip("/") + "/") for b in blocked):
             raise GuardError(f"T1 test read a data path: {p}")
         if (p == home or p.startswith(home + "/")) and not any(p == a or p.startswith(a + "/") for a in allowed):

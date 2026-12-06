@@ -237,7 +237,7 @@ def dataset_packages() -> list[Path]:
     from medomni.core import plugins
     from medomni.core.testing import DATASETS
 
-    roots, _ = plugins.roots(plugins.find_repo())
+    roots, _ = plugins.roots(plugins.home())
     out = []
     for kind in (k for k in plugins.content_kinds()[0] if k.name == "datasets"):
         for _, root in roots:

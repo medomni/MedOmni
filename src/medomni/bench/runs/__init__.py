@@ -150,7 +150,7 @@ replay = Replay()
 
 
 def load_agent(name: str) -> AgentConfig:
-    agents = plugins.content(plugins.roots(plugins.find_repo())[0])["agents"].pieces
+    agents = plugins.content(plugins.roots(plugins.home())[0])["agents"].pieces
     if name not in agents:
         raise RunError(f"no agent config {name} (found: {', '.join(sorted(agents))})")
     return load(agents[name].path, AgentConfig)

@@ -54,7 +54,7 @@ def _list_content(failed: int) -> int:
     """List each plug-in folder's pieces by kind, checked against their contracts. Returns the updated failure count."""
     from medomni.core.contracts.check import results  # pydantic is imported only here
 
-    roots, bad = plugins.roots(plugins.find_repo())
+    roots, bad = plugins.roots(plugins.home())
     kinds = plugins.content(roots)
     errors: dict[plugins.Content, list[str]] = {}
     for piece, msg in (e for r in kinds.values() for e in r.errors):

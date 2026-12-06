@@ -5,7 +5,7 @@
     registry.cards.check(folder)     # (errors, warnings) for one folder
     registry.build.build(folder)     # docker build, with the repository root as context
 
-`medomni perception check` (check.py) runs a folder's card check, image build and tests (R-122). Status views over
+`medomni dev perception check` (check.py) runs a folder's card check, image build and tests (R-122). Status views over
 the whole fleet are Studio's (R-119).
 """
 import re
@@ -24,9 +24,9 @@ class RegistryError(RuntimeError):
 def repo_root(start=None) -> Path:
     from medomni.core import plugins
 
-    repo = plugins.find_repo(start)
+    repo = plugins.find_repo(start) if start is not None else plugins.home()
     if repo is None:
-        raise RegistryError("no MedOmni repository found; encoder folders are read from a clone (Get started)")
+        raise RegistryError("no encoder folders found: reinstall with `pip install medomni`, or run inside a clone")
     return repo
 
 

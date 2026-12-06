@@ -16,7 +16,7 @@ from . import TaskError
 
 def benchmark_folders() -> dict[str, Path]:
     """{benchmark name: folder}, the repository's and every plug-in's."""
-    found = plugins.content(plugins.roots(plugins.find_repo())[0])
+    found = plugins.content(plugins.roots(plugins.home())[0])
     return {name: piece.path for name, piece in found["benchmarks"].pieces.items()}
 
 

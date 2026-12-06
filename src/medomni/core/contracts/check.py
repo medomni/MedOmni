@@ -80,8 +80,7 @@ def check(repo: Path | None, only: set[str] | None = None, out=None) -> tuple[di
     return counts, failed
 
 
-HELP = ("usage: medomni contracts check [<contract> ...]\n\nValidates every contract file in the repository (when run "
-        "inside one) and in the installed plug-in folders.\nContracts: ")
+HELP = ("usage: medomni contracts check [<contract> ...]\n\nValidates every built-in contract file and in the installed plug-in folders.\nContracts: ")
 
 
 def main(argv: list[str]) -> int:
@@ -97,7 +96,7 @@ def main(argv: list[str]) -> int:
         print(f"medomni contracts check: unknown contract {', '.join(unknown)}", file=sys.stderr)
         return 2
     only = {known.get(n, n) for n in names} or None
-    counts, failed = check(plugins.find_repo(), only)
+    counts, failed = check(plugins.home(), only)
     passed = sum(ok for ok, _ in counts.values())
     total = sum(ok + bad for ok, bad in counts.values())
     summary = ", ".join(f"{k} {ok}/{ok + bad}" for k, (ok, bad) in sorted(counts.items())) or "no files"

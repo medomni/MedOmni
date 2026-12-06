@@ -221,3 +221,11 @@ def test_content_clash_loads_neither(site, repo, monkeypatch, capsys):
     assert main(["plugins"]) == 1
     out = capsys.readouterr().out
     assert "medomni:terminus-2-replay" in out and "none is loaded" in out
+
+
+def test_builtin_content_is_found_outside_a_repository(tmp_path, monkeypatch):
+    """An editable install reads the clone it points at; a wheel reads its own copy (R-233)."""
+    monkeypatch.chdir(tmp_path)
+    home = plugins.home()
+    assert home is not None and (home / "core/families").is_dir()
+    assert plugins.find_repo() is None  # a clone is still what `find_repo` means

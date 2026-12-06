@@ -195,9 +195,9 @@ class Kind:
 
 @dataclass(frozen=True)
 class Files:
-    """Files that follow one contract, as a project registers them in `medomni.content` (`medomni contracts check`)."""
+    """Files that follow one contract, as a project registers them in `medomni.content` (`medomni dev contracts check`)."""
 
-    contract: str  # the contract's name, as `medomni contracts check` prints it
+    contract: str  # the contract's name, as `medomni dev contracts check` prints it
     alias: str  # its short name on the command line
     pattern: str  # glob under a content root
     model: type
@@ -240,9 +240,7 @@ class Content:
 def roots(repo: Path | None) -> tuple[list[tuple[str, Path]], list[Folder]]:
     """Content roots, repository first: [(package, folder)], and the plug-in folders that could not be found.
 
-    Built-in content is the repository's: v0.3 installs from a clone in editable mode (Get started) and has no
-    PyPI release, so outside a repository only plug-in folders are read. Shipping built-in content inside a wheel
-    waits for a PyPI release.
+    Built-in content is read from `home()`: a clone when there is one, else the copy the wheel ships (R-233).
     """
     found = [(BUILTIN, repo)] if repo is not None else []
     bad = []
@@ -274,6 +272,17 @@ def find_repo(start: Path | None = None) -> Path | None:
         if f.is_file() and 'name = "medomni"' in f.read_text(encoding="utf-8"):
             return d
     return None
+
+
+PACKAGED = "_content"  # the wheel's copy of the content folders, inside the package
+
+
+def home() -> Path | None:
+    """Where built-in content is read from: the repository holding the current folder, else the clone an editable
+    install points at, else the copy inside the installed package (R-233)."""
+    package = Path(__file__).resolve().parents[2]
+    packaged = package / PACKAGED
+    return find_repo() or find_repo(package) or (packaged if packaged.is_dir() else None)
 
 
 def warn(message: str) -> None:

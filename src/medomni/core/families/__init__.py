@@ -24,11 +24,10 @@ class FamilyError(LookupError):
 def folder(root: Path | None = None) -> Path:
     """The families folder: `<root>/core/families`, by default in the repository holding the current folder."""
     if root is None:
-        root = plugins.find_repo()
+        root = plugins.home()
         if root is None:
-            raise FamilyError("no MedOmni repository found, so no family registry (core/families/). Built-in content "
-                              "is read from the repository: run inside a clone installed with `uv pip install -e .` "
-                              "(Get started). A plug-in's CI checks out MedOmni the same way.")
+            raise FamilyError("no family registry found (core/families/): this install has no built-in content. "
+                              "Reinstall with `pip install medomni`, or run inside a clone (Get started).")
     d = Path(root) / FOLDER
     if not d.is_dir():
         raise FamilyError(f"family registry folder missing: {d}")

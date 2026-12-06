@@ -1,7 +1,7 @@
 """The audit's Family cells, from v0.2's `family_audit.py`: the registry, and `--samples` against the families' checks.
 
 The HuggingFace sample store is not read here (no network in an audit): pass a sample folder, such as one written by
-`medomni studio family-samples`. The store's upload, prune and re-provenance commands are not rebuilt.
+`medomni dev studio family-samples`. The store's upload, prune and re-provenance commands are not rebuilt.
 """
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def _target_names() -> set[str]:
     from medomni.core import plugins
 
     out: set[str] = set()
-    repo = plugins.find_repo()
+    repo = plugins.home()
     if repo is None:
         return out
     for tp in (repo / "studio/datasets").glob("*/tasks/*/template.yaml"):

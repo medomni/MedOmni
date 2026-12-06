@@ -16,9 +16,13 @@ perception/var/
 **/gold.csv
 atomtasks/
 runs/
+!src/medomni/bench/runs/
 
 # the private folder: a link to internal work, never committed (the push guard refuses it too)
 /private
+
+# the built docs site
+/site/
 
 # uv environment (rebuild with `uv sync`)
 .venv/

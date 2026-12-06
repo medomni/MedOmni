@@ -98,6 +98,8 @@ def test_unknown_family(repo):
 
 
 def test_outside_a_repository_the_error_says_what_to_do(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    with pytest.raises(families.FamilyError, match="clone installed with `uv pip install -e .`"):
+    from medomni.core import plugins
+
+    monkeypatch.setattr(plugins, "home", lambda: None)
+    with pytest.raises(families.FamilyError, match="pip install medomni"):
         families.load_registry()

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -1416,6 +1416,7 @@ dependencies = [
     { name = "inotify-simple", marker = "sys_platform == 'linux'" },
     { name = "jsonschema" },
     { name = "matplotlib" },
+    { name = "neurokit2" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pillow" },
@@ -1433,7 +1434,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "neurokit2" },
     { name = "pytest" },
 ]
 docs = [
@@ -1449,6 +1449,7 @@ requires-dist = [
     { name = "inotify-simple", marker = "sys_platform == 'linux'", specifier = ">=1.3" },
     { name = "jsonschema", specifier = ">=4.21" },
     { name = "matplotlib", specifier = ">=3.8" },
+    { name = "neurokit2", specifier = ">=0.2" },
     { name = "numpy", specifier = ">=1.26,<2" },
     { name = "pandas", specifier = ">=2.2,<3" },
     { name = "pillow", specifier = ">=10" },
@@ -1465,10 +1466,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "neurokit2", specifier = ">=0.2" },
-    { name = "pytest", specifier = ">=8" },
-]
+dev = [{ name = "pytest", specifier = ">=8" }]
 docs = [{ name = "mkdocs-material", specifier = "==9.5.39" }]
 
 [[package]]

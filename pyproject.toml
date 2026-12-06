@@ -25,6 +25,7 @@ dependencies = [
     "h5py>=3.10",
     "vitaldb>=1.7,<2",  # reads VitalDB's .vital files (R-93); MIT
     "pillow>=10",
+    "neurokit2>=0.2",  # the dummy-data generator's signals, and encoder adapters tested in-process
     # gateway
     "fastapi>=0.110",
     "uvicorn>=0.29",
@@ -36,7 +37,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "neurokit2>=0.2"]  # neurokit2: encoder adapters tested in-process
+dev = ["pytest>=8"]
 docs = ["mkdocs-material==9.5.39"]  # the docs build: `uv run --group docs mkdocs build --strict`
 
 [project.scripts]
@@ -114,8 +115,27 @@ perception = "medomni.perception.cli:group"
 studio = "medomni.studio.cli:group"
 
 [build-system]
-requires = ["uv_build>=0.8,<0.12"]
-build-backend = "uv_build"
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+# The wheel holds the package and a copy of the content folders (R-233), which `plugins.home()` reads when there is
+# no clone. Encoder test data stays out: it is large and only the encoder checks use it.
+[tool.hatch.build]
+dev-mode-dirs = ["src"]
+exclude = ["testdata"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/medomni", "core", "bench", "studio", "perception"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+"core" = "medomni/_content/core"
+"bench" = "medomni/_content/bench"
+"studio" = "medomni/_content/studio"
+"perception" = "medomni/_content/perception"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "core", "bench", "studio", "perception", "tests"]
 
 [tool.uv]
 package = true

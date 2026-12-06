@@ -143,9 +143,9 @@ ENCODERS = "perception/encoders"
 def encoders_root() -> Path:
     from medomni.core import plugins
 
-    repo = plugins.find_repo()
+    repo = plugins.home()
     if repo is None:
-        raise ToolError("no MedOmni repository found; encoder folders are read from a clone")
+        raise ToolError("no encoder folders found: reinstall with `pip install medomni`, or run inside a clone")
     return repo / ENCODERS
 
 

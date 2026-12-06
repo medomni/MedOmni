@@ -28,13 +28,6 @@ Every arm renders its own atom tasks from the same content, and each has its own
 - `encoders`, `no-perception` and `encoders-required` differ only in encoder access and the instruction paragraph that describes it. Patients, files and answers are identical.
 - `modality-ladder` has its own `ladder` cohort, the same at every rung. Rungs differ only in the families staged. The rungs and their masks are in the template folder's `arms/modality-ladder.yaml`. Records name the rung in `arm_variant`.
 
-An arm is one name, with a one-line description, registered in `medomni.arms`. It has two sides:
-
-- **Build side:** what it changes in the built atom task, such as the instruction paragraph, staged files or masks. Each builder implements it for the arms it supports, and refuses any other; the definition and variant are in the task's config hash.
-- **Run side:** what the run attaches, such as the perception service and its call budget. Bench implements it.
-
-A [plug-in package](../core/plugins.md) can add an arm: its run side in `medomni.arms`, and its build side for a builder in `medomni.arm_builds` as `<builder>:<arm>`, such as `medomni-v1:my-arm`. The harness reads an arm's variants from the built task's manifest. `medomni bench run --arm <arm>` picks the arms to run, and `medomni plugins` lists the arms plug-in packages add.
-
 ## Inside an atom task
 
 - The agent works in a closed-network container with the patient's files.
@@ -44,7 +37,7 @@ A [plug-in package](../core/plugins.md) can add an arm: its run side in `medomni
     - a call log, recorded with the run
 - The agent writes its answer to the submission path. A format check confirms the answer's shape; it never scores.
 
-## The harness
+## What a run checks
 
 `medomni bench run`:
 
@@ -53,9 +46,6 @@ A [plug-in package](../core/plugins.md) can add an arm: its run side in `medomni
     - the [stand-in agents](scoring.md#stand-in-agents) on each task
     - the agent's route against the policy of each dataset the tasks hold data from: a denied route refuses the run, and a `conditional` route prints the conditions you must meet
 2. checks that the perception service's image is on your machine, when the arm attaches it
-3. writes one Harbor job per arm (and rung) and repetition, with what the arm attaches, and runs them
-4. records each run: ids, the intelligence, the task version and config hash, served model, cost and errors; and, in the run's `agent` block, the arm and its variant, the encoders served (id and image digest), encoder calls and files opened
-5. reads the agent's answer from the submission path and writes one prediction record per target to the run's `predictions.jsonl`
 
 Running it again resumes: atom tasks that already have a run are skipped.
 
@@ -70,13 +60,32 @@ Each Harbor job is one folder under the workspace's `runs` folder, named `<set>-
 
 Harbor sets file permissions in the job folder, so `runs` must be on a file system that supports them, not exFAT. Set it in the workspace's `workspace.yaml`.
 
+## How it works inside
+
+### The harness
+
+After the checks above, `medomni bench run`:
+
+1. writes one Harbor job per arm (and rung) and repetition, with what the arm attaches, and runs them
+2. records each run: ids, the intelligence, the task version and config hash, served model, cost and errors; and, in the run's `agent` block, the arm and its variant, the encoders served (id and image digest), encoder calls and files opened
+3. reads the agent's answer from the submission path and writes one prediction record per target to the run's `predictions.jsonl`
+
 The harness is Bench's runner for agents, registered in `medomni.runners`. Every runner has the same three steps: prepare the tasks, run them, and collect the predictions and run records.
 
-## Prediction records
+### Arms in code
+
+An arm is one name, with a one-line description, registered in `medomni.arms`. It has two sides:
+
+- **Build side:** what it changes in the built atom task, such as the instruction paragraph, staged files or masks. Each builder implements it for the arms it supports, and refuses any other; the definition and variant are in the task's config hash.
+- **Run side:** what the run attaches, such as the perception service and its call budget. Bench implements it.
+
+A [plug-in package](../core/plugins.md) can add an arm: its run side in `medomni.arms`, and its build side for a builder in `medomni.arm_builds` as `<builder>:<arm>`, such as `medomni-v1:my-arm`. The harness reads an arm's variants from the built task's manifest. `medomni bench run --arm <arm>` picks the arms to run, and `medomni plugins` lists the arms plug-in packages add.
+
+### Prediction records
 
 A prediction record is one answer for one target of one atom task: `run_id`, `atom`, `target`, `value` and `intelligence`. It is the only thing the scorer reads from a run. A value is a number, or a class label as text.
 
-## Where it lives
+### Where it lives
 
 - `src/medomni/bench/runs/`: the runner interface, the agent runner on Harbor, the replay agent, and run and prediction records
 - `src/medomni/bench/arms/`: the run side of the four built-in arms

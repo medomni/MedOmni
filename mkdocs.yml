@@ -6,7 +6,7 @@ repo_name: medomni/MedOmni
 
 theme:
   name: material
-  custom_dir: overrides
+  custom_dir: docs/overrides
   logo: assets/logo.png
   features:
     - navigation.tabs
@@ -29,6 +29,7 @@ extra:
 
 exclude_docs: |
   assets/diagrams.yaml
+  overrides/
 
 plugins:
   - search
@@ -47,51 +48,56 @@ validation:
   anchors: warn
 
 nav:
-  - Home: index.md
-  - Get started: get-started.md
-  - Learn:
-      - Design principles: learn/principles.md
-      - Concepts: learn/concepts.md
-      - Architecture: learn/architecture.md
-      - Core:
-          - Contracts: learn/core/contracts.md
-          - Built tasks: learn/core/built-tasks.md
-          - Families: learn/core/families.md
-          - Cache: learn/core/cache.md
-          - Plug-ins: learn/core/plugins.md
-      - Bench:
+  - Use MedOmni:
+      - Home: index.md
+      - Get started: get-started.md
+      - Run:
+          - Test your agent: guides/test-your-agent.md
           - Runs: learn/bench/runs.md
           - Scoring: learn/bench/scoring.md
-      - Perception:
-          - Encoders: learn/perception/encoders.md
-          - Gateway: learn/perception/gateway.md
-      - Studio:
-          - Overview: learn/studio/overview.md
-          - Datasets: learn/studio/datasets.md
-          - Tasks: learn/studio/tasks.md
-          - Build: learn/studio/build.md
-          - Recipes: learn/studio/recipes.md
-          - Audit: learn/studio/audit.md
-      - Extend MedOmni: learn/extend.md
-  - Guides:
-      - "Bench: evaluate your agent":
-          - Test your agent: guides/test-your-agent.md
+          - Use the encoders: guides/use-the-encoders.md
+      - Build:
           - Connect your data: guides/connect-your-data.md
           - Rebuild a task set: guides/rebuild-a-task-set.md
-      - "Perception: give your agent perception":
-          - Use the encoders: guides/use-the-encoders.md
-      - Add to MedOmni:
-          - Add an encoder: guides/add-an-encoder.md
-          - Add a dataset: guides/add-a-dataset.md
           - Add a task: guides/add-a-task.md
+          - Add a dataset: guides/add-a-dataset.md
+          - Tasks: learn/studio/tasks.md
+          - Recipes: learn/studio/recipes.md
+          - Datasets: learn/studio/datasets.md
+      - Share:
+          - Plug-ins: learn/core/plugins.md
+      - Concepts: learn/concepts.md
+      - Reference:
+          - Tasks: reference/tasks.md
+          - Recipes: reference/recipes.md
+          - Datasets: reference/datasets.md
+          - Encoders: reference/encoders.md
+          - Families: reference/families.md
+          - Gateway API: reference/gateway-api.md
+          - Commands: cli/index.md
+          - Python API: api/index.md
+  - Develop MedOmni:
+      - Design:
+          - Design principles: learn/principles.md
+          - Architecture: learn/architecture.md
+      - Components:
+          - Core:
+              - Contracts: learn/core/contracts.md
+              - Built tasks: learn/core/built-tasks.md
+              - Families: learn/core/families.md
+              - Cache: learn/core/cache.md
+          - Studio:
+              - Overview: learn/studio/overview.md
+              - Build: learn/studio/build.md
+              - Audit: learn/studio/audit.md
+          - Perception:
+              - Encoders: learn/perception/encoders.md
+              - Gateway: learn/perception/gateway.md
+      - Contribute:
           - Contribute: guides/contribute.md
-  - Reference:
-      - Tasks: reference/tasks.md
-      - Recipes: reference/recipes.md
-      - Encoders: reference/encoders.md
-      - Families: reference/families.md
-      - Datasets: reference/datasets.md
-      - Gateway API: reference/gateway-api.md
-      - Audit: reference/audit.md
-  - Commands: cli/index.md
-  - Python API: api/index.md
+          - Extend MedOmni: learn/extend.md
+          - Add an encoder: guides/add-an-encoder.md
+      - Project:
+          - Product plan: project/product-plan.md
+      - Reference:
+          - Audit: reference/audit.md

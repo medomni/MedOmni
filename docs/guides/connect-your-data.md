@@ -1,6 +1,6 @@
 # Connect your data
 
-For agent evaluators who build tasks on a real dataset. Every dataset is set up the same way, open or credentialed: get access, download your copy, tell MedOmni where it is, check it and build its cache. MedOmni hosts no dataset: you download each one from its owner.
+For benchmark designers who build or rebuild tasks on a real dataset. Every dataset is set up the same way, open or credentialed: get access, download your copy, tell MedOmni where it is, check it and build its cache. MedOmni hosts no dataset: you download each one from its owner.
 
 ## Before you start
 

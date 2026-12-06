@@ -35,7 +35,21 @@ It checks:
 - the [correctness checks](../learn/studio/build.md#correctness-checks): no answer in the evidence, events still ahead and images before the prediction time, enough patients, answers that vary, complete recordings, a closed network
 - that staged files match their families
 
-Submit it as a pull request, or ship it in your own plug-in package. [Contribute](contribute.md) covers both.
+## Publish it
+
+Once the check passes, publish the task so that others can rebuild it. You publish the recipe, never the data.
+
+1. **Propose.** Have the task reviewed and signed off.
+2. **Freeze.** A signed-off task is frozen. A later change raises its version.
+3. **Publish.** Choose one of the two routes below.
+4. **Others rebuild.** Anyone with the licence builds the task from its recipe and gets the same task. See [Rebuild a task set](rebuild-a-task-set.md).
+
+| Route | For | How |
+|---|---|---|
+| Pull request | A task on openly licensed data | Open a pull request on the MedOmni repository. See [Contribute](contribute.md). |
+| Plug-in package | A task on licensed or private data, or a benchmark of your own | Ship your own `medomni-<name>` package. See [Plug-ins](../learn/core/plugins.md). |
+
+A published task is listed in a task set of its benchmark. [Tasks](../learn/studio/tasks.md) explains versions, hashes and task sets.
 
 ## Where next
 

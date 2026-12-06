@@ -1,6 +1,6 @@
 # Rebuild a task set
 
-For agent evaluators who want to run on a published task set, such as `medomni-bench/v1`, built from their own copy of the data. You build every `<template>@<cohort>` in the set from its config with Studio's builder, `medomni-v1`, and check each build. Bench then runs the built set.
+For benchmark designers who use a published task set, such as `medomni-bench/v1`, built from their own copy of the data. You build every `<template>@<cohort>` in the set from its config with Studio's builder, `medomni-v1`, and check each build. Bench then runs the built set.
 
 ## Before you start
 

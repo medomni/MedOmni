@@ -39,3 +39,24 @@ The last column names the projects each principle comes from.
 - **Complete.** Everything a user needs to run, read or extend this version is here.
 - **Current terms.** Use this version's terms, and the same term everywhere.
 - **Minimal structure.** Add a page only when no existing page can hold the content.
+
+## What MedOmni does not do
+
+[Home](../index.md) says what MedOmni does. It leaves the following to others.
+
+- **Build agents.** You bring your own.
+- **Train models.** No training data export.
+- **Host data or results.** No datasets and no leaderboard.
+- **Serve as an encoder library.** Encoders are kept as tools for runs.
+- **Run clinical review for others.** Each benchmark's designers review their own tasks.
+
+## Acknowledgements
+
+MedOmni builds on other open projects. The Structure table above names the source of each principle; this section says what MedOmni takes from each.
+
+| Project | What MedOmni takes from it |
+|---|---|
+| Harbor | Bench runs agents on Harbor. MedOmni also follows its path: running comes first and publishing later, one short command for each function, and a reference agent that must score perfectly checks every published benchmark. |
+| Terminal-Bench, SWE-bench | Every user task is one subcommand, and an agent is scored as a whole. |
+| MONAI | Versioned contracts, and the same checks for the repository and for outside packages. |
+| MEDS | The event table follows the Medical Event Data Standard. |

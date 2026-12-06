@@ -1,6 +1,6 @@
 # Test your agent
 
-For agent evaluators. You evaluate how your agent performs on MedOmni's medical tasks under the conditions you choose, such as with and without encoders, and read the scores.
+For benchmark designers who use a benchmark. You evaluate how an agent performs on MedOmni's medical tasks under the conditions you choose, such as with and without encoders, and read the scores.
 
 ## What you can test
 

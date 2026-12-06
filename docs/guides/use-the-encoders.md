@@ -1,6 +1,6 @@
 # Use the encoders
 
-For encoder users. You run Perception's gateway locally and call encoders over HTTP from your own code.
+For anyone who calls the encoders outside a run. You run Perception's gateway locally and call encoders over HTTP from your own code.
 
 ## Before you start
 

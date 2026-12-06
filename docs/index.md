@@ -1,50 +1,47 @@
 # MedOmni
 
-The ecosystem for omni-modality medical intelligence. MedOmni is open infrastructure for medical AI on any data modality: tables, waveforms, images, volumes and notes.
+The infrastructure for benchmarking medical intelligence.
 
-A clinician reads lab tables, ECGs, sleep recordings, X-rays, retinal scans and notes side by side. MedOmni aims to be the shared, open infrastructure where agents and models learn to do the same: take in any medical data modality, be tested on it, and improve. A dataset or encoder added to MedOmni once can be used by every agent and model tested on it.
-
-MedOmni is a shared Core with projects built on it. Each project depends on Core, and the projects exchange data only through Core's contracts, so each can be used and changed on its own.
-
-!!! info "This is v0.3.0, the first public release"
-    MedOmni v0.3.0 (git tag `v0.3.0`) is the first public release and the first milestone of MedOmni. It has:
-
-    - the `medomni` package and command
-    - versioned contracts shared by all projects
-    - extension points for agents, datasets, tasks and encoders, filled by pull request or plug-in package without changing Core
-
-## Data use and patient privacy
-
-MedOmni works in a sensitive medical domain, and we respect the data use agreement of every dataset it supports. No patient data ships with MedOmni: you build tasks from generated dummy data, open datasets such as VitalDB, or your own licensed copy of a dataset such as MIMIC-IV, and what is built from patient data stays on your machine.
-
-## What v0.3.0 includes
-
-The projects and the core they share:
-
-| Project | Does | Package | Command |
-|---|---|---|---|
-| **Bench** | Runs AI agents on built medical tasks and scores them, whoever built the tasks. A task gives an agent one patient's evidence and a clinical question; a fixed verifier scores the answer. It scores the agent as a whole (scaffold and model), as Terminal-Bench and SWE-bench do. | `medomni.bench` | `medomni bench` |
-| **Perception** | Serves medical encoders through an HTTP gateway. Each encoder reads one kind of input, such as a 12-lead ECG, and returns evidence for an agent or your own code. | `medomni.perception` | `medomni perception` |
-| **Studio** | Makes and builds tasks: dataset survey, task proposals from clinicians, review and sign-off, cohort previews, MedOmni's task builder, the audit and reports. | `medomni.studio` | `medomni studio` |
-| **Core** | Shared by every project: the contracts, the `medomni` command, plug-in loading, dataset loading, the family converter interface, the cache, the built-task contract and the testing kit. | `medomni.core` | `medomni` |
-
-Not in v0.3.0: MedOmni Agent (a later project) and a PyPI release.
+MedOmni turns licensed medical data into benchmarks that anyone with the same licence can rebuild. You publish the recipe. The patient data never leaves your machine.
 
 ## Who it is for
 
-| Project | You are | You want to | Start here |
-|---|---|---|---|
-| Bench | **Agent evaluator** | Test your agent on MedOmni tasks and read the scores | [Test your agent](guides/test-your-agent.md) |
-| Perception | **Encoder user** | Call medical encoders over HTTP from your own code | [Use the encoders](guides/use-the-encoders.md) |
-| Bench, Studio or Perception | **Contributor** | Add an agent to Bench, a dataset or a task to Studio, or an encoder to Perception | [Contribute](guides/contribute.md) |
+MedOmni is for benchmark designers. A benchmark designer does one of two jobs:
 
-## How it fits together
+| You want to | Start here |
+|---|---|
+| **Build a benchmark:** turn licensed data into tasks that others can rebuild | [Add a task](guides/add-a-task.md) |
+| **Use a benchmark:** rebuild a published benchmark from your own copy, run it, and compare scores | [Rebuild a task set](guides/rebuild-a-task-set.md) |
 
-Bench and Perception each have their own package and content folder, and depend only on Core. Studio sits above both: its builder writes built tasks, which Bench runs and scores. Inside a task, the agent calls Perception's encoders through the perception service: Perception's gateway, which Bench starts beside the agent, with a call budget and a call log. Tasks, traces and results stay on your machine. [Architecture](learn/architecture.md) shows the layout.
+New to MedOmni? [Get started](get-started.md) runs a first benchmark on generated data, with no licence and no keys.
+
+## What MedOmni does
+
+| Function | What you do |
+|---|---|
+| **Build** | Turn licensed data into tasks with a recipe |
+| **Share** | Publish the recipe and the list of tasks, never the data, so others rebuild the same tasks |
+| **Run** | Run an agent on the tasks and get scores |
+
+## How it works
+
+1. **Data becomes tasks.** MedOmni reads each dataset into one event table. A recipe then selects the patients, the answers and the evidence. Recipe and data together give the tasks.
+2. **Tasks go to what you test.** An agent reads each task and answers. It can call medical encoders for data such as ECGs and images.
+3. **Answers become scores.** A fixed scorer marks every answer, so scores from different labs can be compared.
+
+## Data use and patient privacy
+
+MedOmni respects the data use agreement of every dataset it supports. No patient data ships with MedOmni. What is built from patient data stays on your machine; only recipes and task lists are published.
+
+## What supports the two jobs
+
+- **Encoders:** models that read one kind of medical data for an agent.
+- **Plug-in packages:** your own package for tasks and datasets that cannot be public.
+- **Dummy data:** generated records, so every command can be tried without a licence.
 
 ## Where next
 
 - [Get started](get-started.md): install and score a first run on dummy data.
-- [Design principles](learn/principles.md): how MedOmni treats data, tasks and contributions, and where its design comes from.
 - [Concepts](learn/concepts.md): the terms used across these docs.
-- [Architecture](learn/architecture.md): the repository layout and how the projects fit.
+- [Recipes](learn/studio/recipes.md): how a recipe selects patients, answers and evidence.
+- [Add a task](guides/add-a-task.md): write a task and publish it.

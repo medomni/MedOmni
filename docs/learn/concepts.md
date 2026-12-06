@@ -38,6 +38,9 @@ The ideas behind MedOmni. Each entry links to the page with the details.
 
 ## Evaluation
 
+**Benchmark designer**
+:   The user MedOmni is for. A benchmark designer builds a benchmark from licensed data, or uses a published one. See [Home](../index.md).
+
 **Task template**
 :   A clinical question with its targets, and an `agent` block with the agent's instruction and environment. A frozen template is the end of Make. See [Tasks](studio/tasks.md).
 

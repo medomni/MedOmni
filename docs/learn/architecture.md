@@ -64,8 +64,7 @@ MedOmni/
 
 ![C1: MedOmni v0.3.0 in context](../assets/c1-context.drawio.svg)
 
-- **Agent evaluator**: describes an agent, builds a task set from their own data with Studio, runs the agent on it with Bench, reads the scores.
-- **Encoder user**: calls the encoders through Perception's gateway.
+- **Benchmark designer**: builds a benchmark from licensed data with Studio and shares it, or rebuilds a published one, runs an agent on it with Bench and reads the scores.
 - **Contributor**: adds an agent, a dataset, a task or an encoder through its extension point, and proposes and reviews tasks in Studio.
 - **MedOmni**: one package with one command, holding Core, Bench, Perception and Studio.
 - **Plug-in packages**: outside `medomni-*` packages that add agents, datasets, tasks or encoders without a pull request.

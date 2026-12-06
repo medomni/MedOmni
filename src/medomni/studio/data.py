@@ -172,7 +172,11 @@ def new(dataset: str, stream=None) -> int:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", dataset):
         print(f"'{dataset}' is not a dataset id (lower case, digits, hyphens)", file=stream)
         return 1
-    package = plugins.find_repo() / "studio/datasets" / dataset
+    repo = plugins.find_repo()
+    if repo is None:
+        print("a dataset package is written into a clone of MedOmni: run this inside one (Get started)", file=stream)
+        return 1
+    package = repo / "studio/datasets" / dataset
     if package.exists():
         print(f"{package} already exists", file=stream)
         return 1

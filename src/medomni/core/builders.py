@@ -33,6 +33,12 @@ class TaskBuilder(ABC):
         folders. Refuse, naming the task, anything it cannot build."""
 
 
+    def dummy_data(self, tasks: list[str], workspace, stream=None) -> None:
+        """For a task set marked `data: dummy`: make generated data for each of the tasks' datasets that has no copy
+        connected, and connect it. A builder that cannot make any refuses."""
+        raise TaskError(f"builder {self.name} makes no dummy data")
+
+
 def builder(name: str) -> TaskBuilder:
     pieces = plugins.resolve(plugins.BUILDERS).pieces
     if name not in pieces:

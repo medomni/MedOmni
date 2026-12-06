@@ -273,6 +273,9 @@ def draw(result: Pool, check=None) -> list[str]:
         cells[cell_of(p, cohort)].append(p)
     if not cohort.select.by and not cohort.select.balance:
         cells = {(): list(result.patients.values())}
+    if not result.patients:
+        steps = ", ".join(f"{k} {v}" for k, v in result.counts.items())
+        raise BuildError(f"{result.pair.id}: no patient passes the cohort ({steps}); see `medomni studio preview {result.pair.id}`")
     plan = []
     for key, k in zip(sorted(cells), _split(cohort.select.n, len(cells))):
         ranked = sorted(cells[key], key=lambda p: _rank(cohort.select.seed, p.id, p.time))

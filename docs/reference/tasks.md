@@ -72,7 +72,7 @@ Each `<template>@<cohort>` under each arm, or arm variant, has a config hash: `c
 
 Build writes it to the build manifest, beside the step counts. Run and score records copy it as `config_hash`. The prefix names the algorithm, so published config hashes stay checkable after an upgrade. It covers no data.
 
-`medomni studio task check --release` checks every pinned pair in every task set of the workspace's benchmarks. It fails when a pair's cohort, labels, targets, scoring or dataset release differs from the last release and its N has not risen. It compares config files only. MedOmni runs it before a release; your builds and runs never do.
+`medomni dev studio task check --release` checks every pinned pair in every task set of the workspace's benchmarks. It fails when a pair's cohort, labels, targets, scoring or dataset release differs from the last release and its N has not risen. It compares config files only. MedOmni runs it before a release; your builds and runs never do.
 
 Result records imported from v0.2 runs are version 0 and carry a `v0.2:` config hash instead, over the v0.2 template's config files. Only imported records may carry one. They name the sets `medomni-bench/v0.2-ladder`, `v0.2-forced` and `v0.2-mid`, one per v0.2 task tree with runs.
 
@@ -101,11 +101,13 @@ Contract: task set, `src/medomni/core/contracts/schemas/task-set.schema.json`.
 | `builder` | yes | The [task builder](../learn/core/built-tasks.md#write-your-own-builder) that builds the set, such as `medomni-v1`. |
 | `arms` | yes | The [arms](../learn/bench/runs.md#arms) every pair is built under. |
 | `tasks` | yes | One or more entries `{task: <template>@<cohort>, version: <N>}`, with N an integer. Imported v0.2 sets use 0. |
+| `data` | no | `dummy`: the set is built on generated data. Building or running it writes dummy data for each of its datasets that has no copy connected. |
 
 `medomni-bench`, MedOmni's own benchmark: version 1.0, owner MedOmni team, license CC-BY-4.0, accepts `agent`.
 
 | Task set | Data | Arms | Holds |
 |---|---|---|---|
+| `medomni-bench/first-run` | Dummy data | `no-perception` | Three templates at `n20`, for the first run in [Get started](../get-started.md). |
 | `medomni-bench/smoke-dummy` | Dummy data | `encoders` | One pair per template, on generated data. |
 | `medomni-bench/vitaldb-v2` | VitalDB | `encoders`, `no-perception` | The 5 VitalDB templates at `n20`. The three from v0.3.0 are at version 2: they predict at the end of the case, and the creatinine task keeps its pre-op values. |
 | `medomni-bench/v1` | AI-READI, MIMIC-IV, BDSP | `encoders`, `no-perception` | The 30 credentialed templates at `n20`. |

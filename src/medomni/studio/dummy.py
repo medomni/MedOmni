@@ -36,6 +36,26 @@ def make(package: str | Path, out: str | Path, **kw):
     return make_dataset(package, out, plant=plants(package), **kw)
 
 
+FIRST_RUN_SUBJECTS = 60  # enough for every class of an n20 cohort; about 10 seconds a dataset
+
+
+def connect_dummy(packages: list[Path], ws, stream=None) -> None:
+    """For each package whose dataset has no copy connected: write dummy data to `<workspace>/dummy/<dataset>/` and
+    connect it (R-220). A connected dataset is left alone."""
+    from medomni.bench.data import connect
+    from medomni.core import workspace
+
+    stream = stream or sys.stdout
+    for package in packages:
+        name = Path(package).name
+        if name in ws.datasets:
+            continue
+        out = workspace.home() / "dummy" / name
+        print(f"{name}: no copy connected; writing dummy data (no patient values) to {out}", file=stream)
+        d = make(package, out, subjects=FIRST_RUN_SUBJECTS)
+        connect(name, str(d.root), stream)
+
+
 def add_parser(sub) -> None:
     p = sub.add_parser("dummy", help="make a dummy raw folder for a dataset package",
                        description="Write <out>/raw/ (a data root the package's dataset.yaml can load) and "

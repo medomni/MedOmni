@@ -17,10 +17,8 @@ def connect(dataset: str, path: str, stream=None) -> int:
     if not raw.is_absolute() or not raw.is_dir():
         print(f"{path} is not an absolute path to a folder", file=stream)
         return 1
+    workspace.ensure(stream)
     cfg = workspace.config_path()
-    if not cfg.is_file():
-        print(f"no workspace config at {cfg} (see Get started)", file=stream)
-        return 1
     line = f"  {dataset}: {{path: {raw}}}\n"
     lines = cfg.read_text(encoding="utf-8").splitlines(keepends=True)
     entry = re.compile(rf"^  {re.escape(dataset)}:")

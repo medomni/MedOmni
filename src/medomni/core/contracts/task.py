@@ -2,6 +2,8 @@
 understands; their form is the builder's (R-142, R-147)."""
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import Field, model_validator
 
 from .base import ArmName, Contract, IntelligenceKind, NonEmpty, Slug, TaskId
@@ -36,6 +38,7 @@ class TaskSet(Contract):
     builder: Slug  # the builder that builds its tasks, registered in medomni.builders (R-142)
     arms: tuple[ArmName, ...] = Field(min_length=1)
     tasks: tuple[SetEntry, ...] = Field(min_length=1)
+    data: Literal["dummy"] | None = None  # `dummy`: built on generated data, for a dataset with no copy connected (R-220)
 
     @model_validator(mode="after")
     def _unique(self):

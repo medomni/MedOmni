@@ -183,3 +183,4 @@ def test_an_arm_from_outside_builds_and_runs_with_no_core_or_bench_change(built,
     monkeypatch.setattr(runs_mod, "load_set", lambda name: (task_set, None))
     job = runs_mod.run(SET, "terminus-2-replay", arms=["outside-arm"], ws=ws)[0]
     assert (job / "predictions.jsonl").read_text()
+

@@ -44,6 +44,29 @@ def load(path: Path | None = None):
     return load_contract(p, WorkspaceConfig)
 
 
+DEFAULT = """\
+# MedOmni workspace: where your data copies, cache, built tasks, runs and results are. Nothing here is uploaded.
+datasets: {{}}
+cache: {home}/cache
+tasks: {home}/tasks
+runs: {home}/runs
+results: {home}/results.jsonl
+"""
+
+
+def ensure(stream=None):
+    """The workspace config, written with default paths first when there is none. For the commands that write to the
+    workspace (connect, build, run), so a first run needs no setup."""
+    import sys
+
+    p = config_path()
+    if not p.is_file():
+        p.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        p.write_text(DEFAULT.format(home=p.parent), encoding="utf-8")
+        print(f"workspace: wrote {p} with default paths", file=stream or sys.stderr)
+    return load()
+
+
 def dataset_path(config, dataset: str) -> Path:
     try:
         return Path(config.datasets[dataset].path)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import sys
+from pathlib import Path
 
 import yaml
 
@@ -10,7 +11,7 @@ def _set(name: str):
     from medomni.core.tasks.sets import load_set
 
     task_set, _ = load_set(name)
-    return [e.task for e in task_set.tasks], list(task_set.arms), task_set.builder
+    return [e.task for e in task_set.tasks], list(task_set.arms), task_set.builder, task_set.data
 
 
 def build(pair, set_name, arm, stream=None) -> int:
@@ -25,14 +26,20 @@ def build(pair, set_name, arm, stream=None) -> int:
         return 2
     try:
         if set_name:
-            pairs, arms, name = _set(set_name)
+            pairs, arms, name, data = _set(set_name)
             if arm and set(arm) - set(arms):
                 print(f"{set_name} does not list arm {sorted(set(arm) - set(arms))}", file=stream)
                 return 1
             arms = arm or arms
         else:
-            pairs, arms, name = [pair], arm or ["encoders"], BUILDER
+            pairs, arms, name, data = [pair], arm or ["encoders"], BUILDER, None
+        if data == "dummy":
+            from medomni.core import workspace
+
+            builder(name).dummy_data(pairs, workspace.ensure(), stream)
         if name == BUILDER:
+            if data != "dummy":
+                _warn_dummy(pairs, stream)
             run(pairs, arms, stream=stream)
         else:
             builder(name).build(pairs, arms, None)
@@ -40,6 +47,21 @@ def build(pair, set_name, arm, stream=None) -> int:
         print(f"build refused: {e}", file=stream)
         return 1
     return 0
+
+
+def _warn_dummy(pairs, stream) -> None:
+    """Say so when a real task is about to be built on the dummy data a first run connected."""
+    from medomni.core import workspace
+    from medomni.studio.build import load_pair
+
+    cfg, dummy = workspace.config_path(), workspace.home() / "dummy"
+    if not cfg.is_file():
+        return
+    ws = workspace.load()
+    for ds in sorted({load_pair(p).dataset for p in pairs}):
+        if ds in ws.datasets and dummy in Path(ws.datasets[ds].path).parents:
+            print(f"warning: {ds} is connected to generated dummy data, so scores on it mean nothing. Connect your copy: "
+                  f"`medomni bench data connect {ds} --path <dir>`", file=stream)
 
 
 def check(pair, set_name, release, stream=None) -> int:
@@ -124,6 +146,12 @@ def new(template: str, dataset: str, stream=None) -> int:
         package = find_package(dataset)
     except FileNotFoundError as e:
         print(e, file=stream)
+        return 1
+    from medomni.core import plugins
+
+    if plugins.PACKAGED in package.parts:
+        print(f"{dataset} is a built-in dataset of the installed package: a task for it is written into a clone of "
+              "MedOmni (Get started), or into your own plug-in package", file=stream)
         return 1
     folder = package / "tasks" / f"{dataset}_{template}"
     if folder.exists():

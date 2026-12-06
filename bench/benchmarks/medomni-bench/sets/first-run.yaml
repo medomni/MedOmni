@@ -1,0 +1,9 @@
+name: first-run
+description: Three tasks on generated data, with no encoders. For a first run with no licence and no key.
+builder: medomni-v1
+data: dummy
+arms: [no-perception]
+tasks:
+- {task: aireadi_depression-lifestyle@n20, version: 1}
+- {task: bdsp_depression-sleep@n20, version: 1}
+- {task: bdsp_hf-sleep@n20, version: 1}

@@ -150,9 +150,14 @@ replay = Replay()
 
 
 def load_agent(name: str) -> AgentConfig:
+    """An agent config: a file you wrote (`my-agent.yaml`), or the name of an installed one."""
+    if name.endswith((".yaml", ".yml")):
+        if not Path(name).is_file():
+            raise RunError(f"no agent config file {name}; write one with `medomni bench agent new <name>`")
+        return load(Path(name), AgentConfig)
     agents = plugins.content(plugins.roots(plugins.home())[0])["agents"].pieces
     if name not in agents:
-        raise RunError(f"no agent config {name} (found: {', '.join(sorted(agents))})")
+        raise RunError(f"no agent config {name} (installed: {', '.join(sorted(agents))}; or name a file, such as my-agent.yaml)")
     return load(agents[name].path, AgentConfig)
 
 
@@ -185,9 +190,20 @@ def preflight(tree: Path, task_set, arms: list[str], route: str | None = None, s
         raise RunError(f"{len(problems)} problem(s) in the built tasks; nothing ran:\n  " + "\n  ".join(problems[:20]))
 
 
+def _build_dummy(task_set, arms: list[str], ws, stream):
+    """A set on generated data that is not built yet: make the data and build it, so a first run is one command (R-220)."""
+    from medomni.core.builders import builder
+
+    b, tasks = builder(task_set.builder), [e.task for e in task_set.tasks]
+    b.dummy_data(tasks, ws, stream)
+    ws = workspace.load()
+    b.build(tasks, arms, ws)
+    return ws
+
+
 def run(set_name: str, agent_name: str, arms: list[str] | None = None, ws=None, stream=None) -> list[Path]:
     stream = stream or sys.stdout
-    ws = ws or workspace.load()
+    ws = ws or workspace.ensure()
     agent = load_agent(agent_name)
     task_set, _ = load_set(set_name)
     names = arms or list(task_set.arms)
@@ -195,6 +211,8 @@ def run(set_name: str, agent_name: str, arms: list[str] | None = None, ws=None, 
     if bad:
         raise RunError(f"{set_name} does not list arm {bad}")
     tree = layout.tree(ws)
+    if task_set.data == "dummy" and not all((layout.content_dir(tree, e.task) / "manifest.json").is_file() for e in task_set.tasks):
+        ws = _build_dummy(task_set, names, ws, stream)
     preflight(tree, task_set, names, agent.route, stream)
     out = []
     runner = runner_for(agent)
@@ -220,9 +238,17 @@ def score(set_name: str, ws=None, stream=None) -> int:
     if not jobs:
         print(f"no runs of {set_name} under {ws.runs}", file=stream)
         return 1
-    n = 0
+    table = []
     for job in jobs:
-        rows = score_run(job, layout.tree(ws) / layout.CONTENT, h, Path(ws.results))
-        n += len(rows)
-    print(f"{set_name}: {n} score rows written to {ws.results}", file=stream)
+        for r in score_run(job, layout.tree(ws) / layout.CONTENT, h, Path(ws.results)):
+            value = "refused" if r.get("value") is None else f"{r['value']:.3f}"
+            table.append((r["run_id"].split("/")[1], r["target"], r["intelligence"]["name"], r["arm"], r["metric"], value,
+                          str(r["n_atoms"]), f"{r['n_failed']}/{r['n_atoms']}"))
+    head = ("task", "target", "agent", "arm", "metric", "score", "patients", "failed")
+    widths = [max(len(x[i]) for x in (head, *table)) for i in range(len(head))]
+    for row in (head, *table):
+        print("  ".join(c.ljust(w) for c, w in zip(row, widths)).rstrip(), file=stream)
+    print(f"{set_name}: {len(table)} score rows written to {ws.results}", file=stream)
+    if task_set.data == "dummy":
+        print("These scores are on generated data: they show that the set runs and scores, nothing more.", file=stream)
     return 0

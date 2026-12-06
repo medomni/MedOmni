@@ -15,6 +15,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 
 | Task set | Holds | Arms |
 |---|---|---|
+| `medomni-bench/first-run` | Three templates on generated data: the first run, with no licence and no key. | `no-perception` |
 | `medomni-bench/smoke-dummy` | One pair per template, on generated data: checks that the pipeline works. | `encoders` |
 | `medomni-bench/v1` | The credentialed templates. | `encoders`, `no-perception` |
 | `medomni-bench/vitaldb-v2` | The VitalDB templates, on an open dataset. | `encoders`, `no-perception` |
@@ -24,7 +25,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 
 ## Before you start
 
-- [Get started](../get-started.md) working end to end on `medomni-bench/smoke-dummy`.
+- [Get started](../get-started.md) working end to end on `medomni-bench/first-run`.
 - The task set built from your data. See [Rebuild a task set](rebuild-a-task-set.md).
 
 ## Steps

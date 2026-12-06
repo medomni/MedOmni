@@ -66,3 +66,13 @@ def test_relative_medomni_home_is_refused(monkeypatch):
     monkeypatch.setenv("MEDOMNI_HOME", "ws")
     with pytest.raises(workspace.WorkspaceError, match="absolute"):
         workspace.home()
+
+
+def test_ensure_writes_a_default_config_once(tmp_path, monkeypatch, capsys):
+    home = tmp_path / "ws"
+    monkeypatch.setenv(workspace.ENV, str(home))
+    cfg = workspace.ensure()
+    assert str(cfg.tasks) == str(home / "tasks") and cfg.datasets == {}
+    assert "wrote" in capsys.readouterr().err and (home.stat().st_mode & 0o077) == 0
+    workspace.ensure()
+    assert capsys.readouterr().err == ""

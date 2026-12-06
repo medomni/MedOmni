@@ -67,6 +67,19 @@
       "minItems": 1,
       "title": "Tasks",
       "type": "array"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "const": "dummy",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Data"
     }
   },
   "required": [

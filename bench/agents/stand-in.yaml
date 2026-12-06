@@ -1,0 +1,6 @@
+# The stand-in agent: no model and no key. It answers 0.5 for every target, to show that a set runs and scores.
+kind: agent
+name: stand-in
+model: none
+route: local
+runner: replay

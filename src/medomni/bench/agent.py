@@ -25,10 +25,14 @@ def new_agent(name: str, stream=None) -> int:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
         print(f"'{name}' is not an agent name (lower case, digits, hyphens)", file=stream)
         return 1
-    path = plugins.find_repo() / "bench/agents" / f"{name}.yaml"
+    from pathlib import Path
+
+    repo = plugins.find_repo()  # in a clone: beside MedOmni's own agents; anywhere else: the current folder
+    path = (repo / "bench/agents" if repo else Path.cwd()) / f"{name}.yaml"
     if path.exists():
         print(f"{path} already exists", file=stream)
         return 1
     path.write_text(AGENT.format(name=name), encoding="utf-8")
     print(f"wrote {path}", file=stream)
+    print(f"fill it in, then: medomni bench run --agent {name if repo else path.name} --set <benchmark>/<set>", file=stream)
     return 0

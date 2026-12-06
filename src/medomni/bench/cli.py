@@ -22,7 +22,7 @@ def _parser() -> argparse.ArgumentParser:
     asub.add_parser("new", help="write an agent config to fill in").add_argument("name")
 
     r = sub.add_parser("run", help="run an agent on a task set")
-    r.add_argument("--agent", required=True)
+    r.add_argument("--agent", required=True, help="an installed agent's name (`medomni plugins` lists them), or your agent config file")
     r.add_argument("--set", required=True, help="<benchmark>/<set>")
     r.add_argument("--arm", action="append", help="an arm the set lists (default: every arm it lists)")
     s = sub.add_parser("score", help="score the runs of a task set")

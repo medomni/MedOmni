@@ -97,7 +97,7 @@ def build(pair_ids: list[str], arm_names: list[str], ws=None, source_with=None, 
     the event rows, and `reproduction` skips the pool-wide conversion and keeps v0.2's uncut numerics files: the
     reproduction test only (R-118)."""
     stream = stream or sys.stdout
-    ws = ws or workspace.load()
+    ws = ws or workspace.ensure()
     cache = cache_mod.of(ws)
     tree = _tree(ws)
     arms = [_arm(a) for a in arm_names]
@@ -197,6 +197,11 @@ class MedOmniV1(TaskBuilder):
 
     def build(self, tasks: list[str], arms: list[str], workspace_=None) -> list[Path]:
         return build(tasks, arms, ws=workspace_)
+
+    def dummy_data(self, tasks: list[str], workspace_, stream=None) -> None:
+        from ..dummy import connect_dummy
+
+        connect_dummy(sorted({load_pair(t).package for t in tasks}), workspace_, stream)
 
 
 builder = MedOmniV1()

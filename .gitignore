@@ -17,8 +17,8 @@ perception/var/
 atomtasks/
 runs/
 
-# manuscript working copy
-paper_writing/
+# the private folder: a link to internal work, never committed (the push guard refuses it too)
+/private
 
 # uv environment (rebuild with `uv sync`)
 .venv/

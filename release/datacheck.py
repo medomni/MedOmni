@@ -1,14 +1,12 @@
-"""The data check: no patient ids, key shapes or stray data files in what MedOmni publishes (s4 part 6; step 7 runs
-it before every push and in the local CI script).
+"""The data check: no patient ids, key shapes or stray data files in the repository. The push guard runs it before
+every push, and the CI script runs it on the committed tree.
 
 It reads files as bytes and reports hits by pattern, never the matched text. A hit is resolved by a rule in
 `release/datacheck-allow.yaml` (a path glob, the pattern, and why it isn't patient data); every other hit fails.
 
     python release/datacheck.py tree [<ref>]       # the files at <ref> (default: HEAD)
     python release/datacheck.py history <ref>      # every version of every file reachable from <ref>
-    --release       only the release tree (release/public.yaml), as on the private line
     --extra <file>  more patterns, one regex per line
-    --private-config internal_docs/release/export.yaml   the private line's own patterns (private paths), if present
 """
 from __future__ import annotations
 
@@ -82,13 +80,6 @@ def released(path: str, include: list[str] | None) -> bool:
     return include is None or path.split("/", 1)[0] in include
 
 
-def include_list(repo) -> list[str]:
-    """The top-level entries `release/public.yaml` publishes."""
-    import yaml
-
-    return list(yaml.safe_load((Path(repo) / "release/public.yaml").read_text(encoding="utf-8"))["include"])
-
-
 def versions(repo, ref: str, history: bool, include: list[str] | None = None) -> list[tuple[str, str]]:
     """(path, blob) of every file at <ref>, or of every version reachable from <ref>, each blob once; only the release
     tree's when `include` is given."""
@@ -151,21 +142,8 @@ def main(argv=None) -> int:
     ap.add_argument("ref", nargs="?", default="HEAD")
     ap.add_argument("--repo", default=".")
     ap.add_argument("--extra", type=Path)
-    ap.add_argument("--private-config", type=Path, help="the private line's export config: its private_patterns join in")
-    ap.add_argument("--release", action="store_true", help="only the release tree (release/public.yaml)")
     a = ap.parse_args(argv)
-    extra = a.extra
-    if a.private_config and a.private_config.is_file():
-        import tempfile
-
-        import yaml
-
-        lines = (yaml.safe_load(a.private_config.read_text(encoding="utf-8")) or {}).get("private_patterns", [])
-        if extra is not None:
-            lines = extra.read_text(encoding="utf-8").splitlines() + lines
-        extra = Path(tempfile.mkstemp(prefix="medomni-patterns-")[1])
-        extra.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    r = check(a.repo, a.ref, a.what == "history", extra, include=include_list(a.repo) if a.release else None)
+    r = check(a.repo, a.ref, a.what == "history", a.extra)
     bad = [(p, k) for p, k, why in r["hits"] if why is None]
     print(f"data check: {r['versions']} file version(s), {len(r['hits'])} hit(s), {len(bad)} unresolved")
     for (k, top), n in sorted(Counter((k, p.split("/")[0]) for p, k in bad).items()):

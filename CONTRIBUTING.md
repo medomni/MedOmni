@@ -1,13 +1,11 @@
 # Contributing to MedOmni
 
-MedOmni is developed in a private repository. This public repository is an export of each release, and every commit in it keeps its author.
+MedOmni is developed in the open, in this repository. The full guide is [Contribute](docs/guides/contribute.md); these are the key rules.
 
-A pull request here:
-
-1. is checked by CI and reviewed by the MedOmni team;
-2. once merged here, is brought into development under your name;
-3. ships in the next release.
-
-Contributions add agents, datasets, tasks or encoders. They don't change Core or the contracts: for a contract change, such as a new family, open an issue first. Work that should stay in your own repository can be a plug-in package instead.
-
-The steps for each piece are in [Contribute](docs/guides/contribute.md).
+- **How a change lands.** The MedOmni team pushes to the repository. Everyone else opens a pull request; the checks run, and a team member reviews and squash-merges it.
+- **What a contribution changes.** An agent, a dataset, a task or an encoder. For a change to Core or a contract, open an issue first. Work that cannot be public goes in a plug-in package.
+- **Data.** Never commit patient data, labels, per-record outputs from licensed datasets, keys or machine paths.
+- **Check before you push.** Run the piece's check command, and enable the push guard: `git config core.hooksPath release/hooks`.
+- **Commit subject.** `scope: summary`, imperative, 72 characters or fewer. Scopes: `core`, `bench`, `perception`, `studio`, `docs`, `repo`.
+- **Commit body.** Optional; it says why, with no internal references.
+- **Contracts.** A contract change and its docs change land together.

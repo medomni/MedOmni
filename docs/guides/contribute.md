@@ -62,11 +62,38 @@ Every atom task of `medomni-bench/smoke-dummy` must finish with a run and no inf
 - **One worktree per agent session.** A session commits only the paths it changed.
 - **Decisions are logged** in the roadmap of the release they belong to.
 
-## Not yet decided
+## Commits and releases
 
-- Commit message rules.
-- The checks that run before a push.
-- Release and tag rules.
+A commit subject names the part it changes, then says what the commit does, in the imperative, in 72 characters or fewer:
+
+```text
+core: allow the repository under a blocked prefix
+```
+
+| Scope | Covers |
+|---|---|
+| `core` | `src/medomni/core`, `core/` |
+| `bench` | `src/medomni/bench`, `bench/` |
+| `perception` | `src/medomni/perception`, `perception/` |
+| `studio` | `src/medomni/studio`, `studio/` |
+| `docs` | `docs/`, `mkdocs.yml`, `README.md` |
+| `repo` | Packaging, `release/`, hooks, CI, the root files |
+
+- **Tests** take the scope of what they test. A commit over several parts takes the main part's scope, or is split.
+- **Body.** Optional. It says why the change was needed, wrapped at 72 characters, with no internal references.
+- **Trailers.** Only `Co-Authored-By`.
+- **Merges.** A pull request is squash-merged into one commit. There are no merge commits.
+- **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning.
+
+## Before a push
+
+Enable the push guard once per clone:
+
+```bash
+git config core.hooksPath release/hooks
+```
+
+It refuses a push that brings patient ids, key shapes, a data file outside a `testdata` or `fixtures` folder, or the private folder.
 
 ## Where next
 

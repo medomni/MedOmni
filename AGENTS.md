@@ -1,12 +1,15 @@
 # AGENTS.md
 
-Guidance for coding agents working in this repository. Read these before changing anything:
+Key rules for coding agents working in this repository. The full guide is [Contribute](docs/guides/contribute.md).
 
-- [Design principles](docs/learn/principles.md): data governance, task reproducibility, structure and how the docs are written.
-- [Concepts](docs/learn/concepts.md): one meaning per term. Use these names in code, docs and messages.
-- [Architecture](docs/learn/architecture.md): the projects (Core, Bench, Perception), the repository layout and where each part lives.
-- [Reference](docs/reference/tasks.md): the contracts each project reads and writes. A contract change and its doc change land in the same pull request.
+- **Data.** Never commit patient data, labels, per-record outputs from licensed datasets, keys or machine paths.
+- **Private folder.** Internal work goes in `private/`, which git ignores. Never commit it, and never copy from it into the repository.
+- **One worktree per session.** Commit only the paths you changed.
+- **Commit subject.** `scope: summary`, imperative, 72 characters or fewer. Scopes: `core`, `bench`, `perception`, `studio`, `docs`, `repo`.
+- **Commit body.** Optional; it says why, with no internal references. The only trailer is `Co-Authored-By`.
+- **No merge commits.** Work goes straight onto the release branch; pull requests are squash-merged.
+- **Contracts.** A contract change and its docs change land together.
+- **Decisions.** Log each design decision in the roadmap of the release it belongs to.
+- **Terms.** Use the names in [Concepts](docs/learn/concepts.md), in code, docs and messages.
 
-Core developers in the private repository also read `internal_docs/developing.md`: one `main` branch, what the allowlist publishes, the export, imported pull requests and the push guard. That folder isn't in the public repository.
-
-Never commit patient data, labels or per-record outputs from credentialed datasets.
+Read before changing anything: [Design principles](docs/learn/principles.md), [Architecture](docs/learn/architecture.md) and the [Reference](docs/reference/tasks.md) of the contract you touch.

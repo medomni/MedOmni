@@ -19,7 +19,7 @@ def set_of(pairs, arms=("encoders",)):
 
 
 def test_every_shipped_set_loads_and_its_pins_match_the_cohorts():
-    for name in ("v1", "modality-ladder", "smoke-dummy", "vitaldb"):
+    for name in ("v1", "modality-ladder", "smoke-dummy", "vitaldb-v2"):
         s, _ = sets.load_set(f"medomni-bench/{name}")
         def text(pair):
             package, tid, co = sets.package_of(pair)

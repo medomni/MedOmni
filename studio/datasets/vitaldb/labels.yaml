@@ -1,15 +1,12 @@
 # The label library (Recipes reference page). From S1's p17_labels.yaml and p16_recipes.yaml.
 cr_max_7d:
+  # No guard: the prediction-time cutoff already withholds the label window, and a guard drops every creatinine row,
+  # the pre-op baseline included (15 Nov: 0/20 atoms had one).
   from: anchor
-  guard:
-    codes:
-    - LAB//cr
-    fields:
-    - preop_cr
   include_from: false
   pick: max
   question: Your prediction is the numeric value of the highest blood creatinine (mg/dL) in the 7 days after the end of
-    this operation.
+    this case.
   to: anchor + 7 days
   value: LAB//cr
 death_inhosp:
@@ -34,3 +31,24 @@ icu_stay:
   to: any
   value: VITALDB//ICU_DAYS
   x: 1
+hb_lt8_7d:
+  # No guard, as cr_max_7d: pre-op haemoglobin is evidence; the window lies after the prediction time.
+  from: anchor
+  include_from: false
+  to: anchor + 7 days
+  value: LAB//hb
+  pick: min
+  op: '<'
+  x: 8
+  question: Your prediction is the probability that the patient's haemoglobin falls below 8 g/dL at any point in the 7
+    days after this case ends. Higher values MUST mean more likely positive/higher class — do not invert.
+k_gt55_48h:
+  from: anchor
+  include_from: false
+  to: anchor + 48 hours
+  value: LAB//k
+  pick: max
+  op: '>'
+  x: 5.5
+  question: Your prediction is the probability that the patient's potassium rises above 5.5 mmol/L at any point in the
+    48 hours after this case ends. Higher values MUST mean more likely positive/higher class — do not invert.

@@ -107,7 +107,7 @@ Contract: task set, `src/medomni/core/contracts/schemas/task-set.schema.json`.
 | Task set | Data | Arms | Holds |
 |---|---|---|---|
 | `medomni-bench/smoke-dummy` | Dummy data | `encoders` | One pair per template, on generated data. |
-| `medomni-bench/vitaldb` | VitalDB | `encoders`, `no-perception` | The 3 VitalDB templates at `n20`. |
+| `medomni-bench/vitaldb-v2` | VitalDB | `encoders`, `no-perception` | The 5 VitalDB templates at `n20`. The three from v0.3.0 are at version 2: they predict at the end of the case, and the creatinine task keeps its pre-op values. |
 | `medomni-bench/v1` | AI-READI, MIMIC-IV, BDSP | `encoders`, `no-perception` | The 30 credentialed templates at `n20`. |
 | `medomni-bench/modality-ladder` | AI-READI, MIMIC-IV, BDSP | `modality-ladder` | The 5 ladder templates at their `ladder` cohort. |
 

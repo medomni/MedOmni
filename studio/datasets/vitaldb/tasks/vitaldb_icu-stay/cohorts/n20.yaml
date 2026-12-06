@@ -1,6 +1,6 @@
-version: '1.0'
+version: '2.0'
 source: all
-anchor: {event: OP//END}
+anchor: {event: CASE//END}
 require:
 - files: [ecg-1lead-200hz-uv]
   to: anchor

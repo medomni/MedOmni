@@ -1,0 +1,15 @@
+# n20: patients with a pre-op k value who are not already past the threshold before surgery (hook preop).
+# Same seed at every size, so the smaller draw nests in the larger.
+version: '1.0'
+source: all
+anchor: {event: CASE//END}
+require:
+- any: [LAB//k]
+  to: anchor
+- none: [PREOP//K_GT5_5]
+  to: anchor
+- {has_label: k_gt55_48h}
+select:
+  n: 20
+  by: [k_gt55_48h]
+  seed: 7

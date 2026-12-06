@@ -43,3 +43,5 @@ LAB//sao2,Laboratory result: sao2,labs
 LAB//tbil,Laboratory result: tbil,labs
 LAB//tprot,Laboratory result: tprot,labs
 LAB//wbc,Laboratory result: wbc,labs
+PREOP//HB_LT8,Last haemoglobin before the end of the case below 8 g/dL,hook:preop
+PREOP//K_GT5_5,Last potassium before the end of the case above 5.5 mmol/L,hook:preop

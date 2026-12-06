@@ -72,7 +72,7 @@ It prints one row per task, target, agent and arm: the score, the number of pati
 
 MedOmni hosts no dataset. Download and connect each dataset as in [Connect your data](guides/connect-your-data.md), then build its task set as in [Rebuild a task set](guides/rebuild-a-task-set.md):
 
-- **VitalDB** is open and needs no access request: `medomni-bench/vitaldb`.
+- **VitalDB** is open and needs no access request: `medomni-bench/vitaldb-v2`.
 - **MIMIC-IV, AI-READI and BDSP** need your own access: `medomni-bench/v1`.
 
 ## Where next

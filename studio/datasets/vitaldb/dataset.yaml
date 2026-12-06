@@ -39,3 +39,5 @@ read:
         - {code: FILE//ppg-waveform-uncal, path: "cases/{caseid}.vital", equals: {tname: ["SNUADC/PLETH"]}}
         - {code: FILE//capnography-mmhg, path: "cases/{caseid}.vital", equals: {tname: ["Primus/CO2"]}}
         - {code: FILE//pressure-nonarterial-125hz-mmhg, path: "cases/{caseid}.vital", equals: {tname: ["SNUADC/CVP"]}}
+- reader: hook
+  options: {hook: preop, params: {}}  # pre-op abnormal flags, for the post-op anaemia and hyperkalaemia cohorts

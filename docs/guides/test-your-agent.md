@@ -17,7 +17,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 |---|---|---|
 | `medomni-bench/smoke-dummy` | One pair per template, on generated data: checks that the pipeline works. | `encoders` |
 | `medomni-bench/v1` | The credentialed templates. | `encoders`, `no-perception` |
-| `medomni-bench/vitaldb` | The VitalDB templates, on an open dataset. | `encoders`, `no-perception` |
+| `medomni-bench/vitaldb-v2` | The VitalDB templates, on an open dataset. | `encoders`, `no-perception` |
 | `medomni-bench/modality-ladder` | The ladder templates at their ladder cohort. | `modality-ladder` |
 
 [Runs](../learn/bench/runs.md) explains arms, and [Tasks](../reference/tasks.md) the task sets.

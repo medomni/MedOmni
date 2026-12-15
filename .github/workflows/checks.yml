@@ -1,0 +1,68 @@
+# The checks every pull request must pass. They use generated data only: no licensed data, no keys, no Docker.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, "dev/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # the release check compares task versions with the last release tag
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv sync --locked
+      - name: Tests
+        run: uv run --no-sync pytest -q
+      - name: Contracts
+        run: uv run --no-sync medomni dev contracts check
+      - name: Data check and release check
+        run: sh release/ci.sh
+
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - name: Build the package and the example plug-in
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist" examples/medomni-example
+          uv venv "$RUNNER_TEMP/env" --python 3.11
+          uv pip install --python "$RUNNER_TEMP/env" "$RUNNER_TEMP"/dist/*.whl pytest
+          cp -r examples/medomni-example/tests "$RUNNER_TEMP/example-tests"
+      - name: First run, outside the clone
+        working-directory: ${{ runner.temp }}
+        run: |
+          env/bin/medomni bench run --agent stand-in --set medomni-bench/first-run
+          env/bin/medomni bench score --set medomni-bench/first-run
+      - name: Example plug-in
+        working-directory: ${{ runner.temp }}
+        run: |
+          env/bin/medomni plugins --check
+          env/bin/python -m pytest -q example-tests
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - run: uv run --locked --group docs mkdocs build --strict

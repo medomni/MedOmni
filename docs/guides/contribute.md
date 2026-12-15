@@ -85,6 +85,18 @@ core: allow the repository under a blocked prefix
 - **Merges.** A pull request is squash-merged into one commit. There are no merge commits.
 - **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning.
 
+## What the checks run
+
+CI runs on every pull request, with no licensed data and no keys:
+
+| Job | Runs |
+|---|---|
+| `tests` | The unit tests, `medomni dev contracts check`, the data check and the release check |
+| `package` | The first run from the installed package, and the [example plug-in](../learn/core/plugins.md#steps) |
+| `docs` | The docs build |
+
+Encoder images are not built in CI. A core contributor builds a new encoder's image before merging.
+
 ## Before a push
 
 Enable the push guard once per clone:

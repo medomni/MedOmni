@@ -216,7 +216,9 @@ def user(tmp_path, name, monkeypatch, cache=None):
         for f in (atom / "data/files").iterdir():
             fid = {".png": "cxr-radiograph-2d", ".edf": "spo2-series-10hz-pct"}.get(f.suffix)
             if f.suffix == ".hea":
-                fid = "ecg-12lead-500hz-mv" if "ecg" in str(next(data.root.rglob(f.name))) else "abp-waveform-125hz-mmhg"
+                # an ECG and a pressure record can share a file name, so the staged one is told by its bytes
+                source = next(p for p in data.root.rglob(f.name) if p.read_bytes() == f.read_bytes())
+                fid = "ecg-12lead-500hz-mv" if source.relative_to(data.root).parts[0] == "ecg" else "abp-waveform-125hz-mmhg"
             if fid:
                 assert conforms(families.get(fid, REPO), f) == [], f
 

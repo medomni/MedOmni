@@ -78,7 +78,8 @@ class Progress(Report):
 
     def make(self, target, a, ctx) -> Result:
         run = common.run_dir(ctx.ws, target)
-        jobs = sorted(p for p in run.iterdir() if p.is_dir() and any(c.is_dir() for c in p.iterdir())) or [run]
+        one = any((run / f).is_file() for f in ("runs.jsonl", "job.yaml", "config.json"))  # a job folder itself
+        jobs = [run] if one else sorted(p for p in run.iterdir() if p.is_dir() and any(c.is_dir() for c in p.iterdir())) or [run]
         now = dt.datetime.now(dt.timezone.utc)
         lines = []
         total = [0, 0, 0.0]

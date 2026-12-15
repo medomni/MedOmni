@@ -15,7 +15,8 @@ def connect(dataset: str, path: str, stream=None) -> int:
     stream = stream or sys.stdout
     raw = Path(path).expanduser()
     if not raw.is_absolute() or not raw.is_dir():
-        print(f"{path} is not an absolute path to a folder", file=stream)
+        print(f"{path}: give the full path of a folder that exists" if raw.is_absolute() and not raw.exists() else
+              f"{path} is not an absolute path to a folder", file=stream)
         return 1
     workspace.ensure(stream)
     cfg = workspace.config_path()

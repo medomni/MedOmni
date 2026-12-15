@@ -81,7 +81,7 @@ def group(argv: list[str]) -> int:
         try:
             return {"new": lambda: task.new(a.template, a.dataset), "build": lambda: task.build(a.pair, a.set, a.arm),
                     "check": lambda: task.check(a.pair, a.set, a.release)}[a.sub]()
-        except (WorkspaceError, ContractError) as e:
+        except (WorkspaceError, ContractError, ValueError) as e:  # a LoadError is a ValueError
             print(f"medomni studio task {a.sub}: {e}", file=sys.stderr)
             return 2
     if a.cmd == "data":

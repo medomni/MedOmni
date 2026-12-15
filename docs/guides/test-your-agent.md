@@ -84,7 +84,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 
 ## Check
 
-`medomni bench score` prints the task × target × agent × arm × run table and writes it to the workspace. Each row has the score, patient count, failure rate, cost and encoder use. [Scoring](../learn/bench/scoring.md#refusals-and-failures) lists when a score is refused.
+`medomni bench score` prints the task × target × agent × arm × run table and writes it to the workspace. Each row has the metric, the score, the patient count and how many runs failed. Cost and encoder use are in the score records of the results file. [Scoring](../learn/bench/scoring.md#refusals-and-failures) lists when a score is refused.
 
 ## Results file
 

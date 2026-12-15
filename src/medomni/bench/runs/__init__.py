@@ -187,7 +187,8 @@ def preflight(tree: Path, task_set, arms: list[str], route: str | None = None, s
         for c in conditions:
             print(f"condition: {c}", file=stream or sys.stdout)
     if problems:
-        raise RunError(f"{len(problems)} problem(s) in the built tasks; nothing ran:\n  " + "\n  ".join(problems[:20]))
+        raise RunError(f"{len(problems)} problem(s) in the built tasks; nothing ran. If the set is not built yet, build it "
+                       f"first: `medomni studio task build --set <benchmark>/<set>`\n  " + "\n  ".join(problems[:20]))
 
 
 def _build_dummy(task_set, arms: list[str], ws, stream):
@@ -209,7 +210,7 @@ def run(set_name: str, agent_name: str, arms: list[str] | None = None, ws=None, 
     names = arms or list(task_set.arms)
     bad = sorted(set(names) - set(task_set.arms))
     if bad:
-        raise RunError(f"{set_name} does not list arm {bad}")
+        raise RunError(f"{set_name} does not list arm {bad} (it lists: {', '.join(task_set.arms)})")
     tree = layout.tree(ws)
     if task_set.data == "dummy" and not all((layout.content_dir(tree, e.task) / "manifest.json").is_file() for e in task_set.tasks):
         ws = _build_dummy(task_set, names, ws, stream)

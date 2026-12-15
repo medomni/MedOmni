@@ -83,7 +83,7 @@ core: allow the repository under a blocked prefix
 - **Body.** Optional. It says why the change was needed, wrapped at 72 characters, with no internal references.
 - **Trailers.** Only `Co-Authored-By`.
 - **Merges.** A pull request is squash-merged into one commit. There are no merge commits.
-- **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning.
+- **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning. Pushing the tag publishes the package to PyPI.
 
 ## What the checks run
 

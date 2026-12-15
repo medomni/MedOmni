@@ -1,0 +1,33 @@
+# Publishes the package to PyPI when a release tag is pushed. PyPI trusts this workflow (trusted publishing), so no
+# token is stored: on PyPI, the project's publisher is this repository, this file and the environment `pypi`.
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write  # what PyPI checks
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - name: The tag names the package's version
+        run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
+      - run: uv build
+      - name: The built package runs
+        run: |
+          uv venv "$RUNNER_TEMP/env" --python 3.11
+          uv pip install --python "$RUNNER_TEMP/env" dist/*.whl
+          cd "$RUNNER_TEMP" && env/bin/medomni bench run --agent stand-in --set medomni-bench/first-run
+      - run: uv publish

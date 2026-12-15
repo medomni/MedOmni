@@ -124,5 +124,6 @@ def dataset_path(config, dataset: str) -> Path:
     try:
         return Path(config.datasets[dataset].path)
     except KeyError:
-        raise WorkspaceError(f"dataset '{dataset}' has no path in the workspace config (datasets.{dataset}.path)") \
+        raise WorkspaceError(f"dataset '{dataset}' is not connected: it has no path in the workspace config "
+                             f"(datasets.{dataset}.path). Run `medomni bench data connect {dataset} --path <dir>`") \
             from None

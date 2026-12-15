@@ -28,6 +28,7 @@ def job_stats(job: Path, now: dt.datetime) -> dict:
     for t in trials:
         r = t / "result.json"
         if not r.exists():
+            done += (t / "verifier/submission.csv").is_file()  # an agent that runs without Harbor writes no result.json
             continue
         try:
             d = json.loads(r.read_text(encoding="utf-8"))

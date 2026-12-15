@@ -26,6 +26,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 ## Before you start
 
 - [Get started](../get-started.md) working end to end on `medomni-bench/first-run`.
+- Docker running, and Harbor installed: `pip install harbor`. Harbor runs the agent on each task in a container.
 - The task set built from your data. See [Rebuild a task set](rebuild-a-task-set.md).
 
 ## Steps
@@ -73,7 +74,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
     medomni bench run --agent my-agent.yaml --set medomni-bench/v1 --arm encoders --arm no-perception
     ```
 
-    Without `--arm`, it runs every arm the set lists. `medomni bench run` first checks the built tasks, and resumes if run again. [Runs](../learn/bench/runs.md) explains both. While it runs, it prints one line with the number of finished and failed atom tasks; for a detailed live view, run `medomni studio progress <run>` beside it.
+    Without `--arm`, it runs every arm the set lists. `medomni bench run` first checks the built tasks; [Runs](../learn/bench/runs.md) explains the checks. Each call is a new run. While it runs, it prints one line with the number of finished and failed atom tasks; for a detailed live view, run `medomni studio progress <run>` beside it.
 
 3. Score:
 
@@ -83,7 +84,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 
 ## Check
 
-`medomni bench score` prints the task × target × agent × arm table and writes it to the workspace. Each row has the score, patient count, failure rate, cost and encoder use. [Scoring](../learn/bench/scoring.md#refusals-and-failures) lists when a score is refused.
+`medomni bench score` prints the task × target × agent × arm × run table and writes it to the workspace. Each row has the score, patient count, failure rate, cost and encoder use. [Scoring](../learn/bench/scoring.md#refusals-and-failures) lists when a score is refused.
 
 ## Results file
 

@@ -31,3 +31,22 @@ def test_an_agent_is_a_name_or_a_file_you_wrote(tmp_path, monkeypatch, capsys):
             raise AssertionError(bad)
         except runs_mod.RunError as e:
             assert says in str(e)
+
+
+def test_a_second_run_is_its_own_row(tmp_path, monkeypatch, capsys):
+    """Each call is a new run; the score table tells them apart, and `--agent` keeps one agent's runs."""
+    monkeypatch.setenv(workspace.ENV, str(tmp_path / "ws"))
+    (first,) = runs_mod.run("medomni-bench/first-run", "stand-in")
+    second = first.with_name(first.name[:-1] + ("0" if first.name[-1] != "0" else "1"))
+    first.rename(second)  # as if run a moment apart
+    runs_mod.run("medomni-bench/first-run", "stand-in")
+    capsys.readouterr()
+    assert runs_mod.score("medomni-bench/first-run", agent="stand-in") == 0
+    rows = [line.split() for line in capsys.readouterr().out.splitlines() if line.startswith("bdsp_hf-sleep")]
+    assert len(rows) == 2 and rows[0][4] != rows[1][4]  # the run column
+    assert runs_mod.score("medomni-bench/first-run", agent="nobody") == 1
+    try:
+        runs_mod.load_set("medomni-bench/first-runn")
+        raise AssertionError
+    except Exception as e:
+        assert "first-run, " in str(e) and "site-packages" not in str(e)

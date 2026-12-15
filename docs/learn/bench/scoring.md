@@ -32,7 +32,7 @@ Each target in a template names its metric, a name registered in `medomni.metric
 - `qwk`: ordinal targets
 - `mae`: numeric targets
 
-Each score record holds the scorer version, a hash of the metric code. `medomni bench score --force` rescores under the current version.
+Each score record holds the scorer version, a hash of the metric code. Running `medomni bench score` again rescores under the current version.
 
 ## Behaviour metrics
 

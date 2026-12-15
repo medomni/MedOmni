@@ -3,7 +3,7 @@
   "$id": "agent-config.schema.json",
   "x-contract": "agent config",
   "additionalProperties": false,
-  "description": "An agent config (Run your agent guide): an intelligence of kind `agent` (R-76). What the runner needs beyond the\nmodel is in `settings`, which that runner owns and checks (R-145); Core reads none of it.",
+  "description": "An agent config (Test your agent guide): an intelligence of kind `agent` (R-76). What the runner needs beyond the\nmodel is in `settings`, which that runner owns and checks (R-145); Core reads none of it.",
   "properties": {
     "kind": {
       "const": "agent",

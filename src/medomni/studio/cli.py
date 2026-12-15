@@ -78,8 +78,12 @@ def group(argv: list[str]) -> int:
     if a.cmd == "task":
         from . import task
 
-        return {"new": lambda: task.new(a.template, a.dataset), "build": lambda: task.build(a.pair, a.set, a.arm),
-                "check": lambda: task.check(a.pair, a.set, a.release)}[a.sub]()
+        try:
+            return {"new": lambda: task.new(a.template, a.dataset), "build": lambda: task.build(a.pair, a.set, a.arm),
+                    "check": lambda: task.check(a.pair, a.set, a.release)}[a.sub]()
+        except (WorkspaceError, ContractError) as e:
+            print(f"medomni studio task {a.sub}: {e}", file=sys.stderr)
+            return 2
     if a.cmd == "data":
         from . import data
 

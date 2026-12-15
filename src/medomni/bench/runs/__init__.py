@@ -227,7 +227,7 @@ def run(set_name: str, agent_name: str, arms: list[str] | None = None, ws=None, 
     return out
 
 
-def score(set_name: str, ws=None, stream=None) -> int:
+def score(set_name: str, ws=None, stream=None, agent: str | None = None) -> int:
     from medomni.bench.scoring import score_run
 
     stream = stream or sys.stdout
@@ -235,16 +235,18 @@ def score(set_name: str, ws=None, stream=None) -> int:
     task_set, _ = load_set(set_name)
     h = task_set_hash(task_set)
     jobs = sorted(p for p in Path(ws.runs).glob(f"{set_name.replace('/', '.')}--*") if (p / "runs.jsonl").is_file())
+    if agent:
+        jobs = [p for p in jobs if p.name.split("--")[1] == agent]
     if not jobs:
-        print(f"no runs of {set_name} under {ws.runs}", file=stream)
+        print(f"no runs of {set_name}{f' by {agent}' if agent else ''} under {ws.runs}", file=stream)
         return 1
     table = []
     for job in jobs:
         for r in score_run(job, layout.tree(ws) / layout.CONTENT, h, Path(ws.results)):
             value = "refused" if r.get("value") is None else f"{r['value']:.3f}"
-            table.append((r["run_id"].split("/")[1], r["target"], r["intelligence"]["name"], r["arm"], r["metric"], value,
-                          str(r["n_atoms"]), f"{r['n_failed']}/{r['n_atoms']}"))
-    head = ("task", "target", "agent", "arm", "metric", "score", "patients", "failed")
+            table.append((r["run_id"].split("/")[1], r["target"], r["intelligence"]["name"], r["arm"], job.name.rsplit("--", 1)[1],
+                          r["metric"], value, str(r["n_atoms"]), f"{r['n_failed']}/{r['n_atoms']}"))
+    head = ("task", "target", "agent", "arm", "run", "metric", "score", "patients", "failed")
     widths = [max(len(x[i]) for x in (head, *table)) for i in range(len(head))]
     for row in (head, *table):
         print("  ".join(c.ljust(w) for c, w in zip(row, widths)).rstrip(), file=stream)

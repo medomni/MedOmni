@@ -11,7 +11,7 @@ from .base import (ArmName, ConfigHash, Contract, IntelligenceKind, Intelligence
 
 
 class AgentConfig(Contract):
-    """An agent config (Run your agent guide): an intelligence of kind `agent` (R-76). What the runner needs beyond the
+    """An agent config (Test your agent guide): an intelligence of kind `agent` (R-76). What the runner needs beyond the
     model is in `settings`, which that runner owns and checks (R-145); Core reads none of it."""
 
     kind: IntelligenceKind = "agent"

@@ -27,7 +27,7 @@ def load_set(name: str) -> tuple[TaskSet, Path]:
         raise TaskError(f"no benchmark for '{name}' (write <benchmark>/<set>; found: {', '.join(sorted(folders))})")
     path = folders[bench] / "sets" / f"{sname}.yaml"
     if not path.is_file():
-        raise TaskError(f"no task set {name} at {path}")
+        raise TaskError(f"no task set {name} (in {bench}: {', '.join(sorted(p.stem for p in (folders[bench] / 'sets').glob('*.yaml')))})")
     load(folders[bench] / "benchmark.yaml", BenchmarkCard)
     return load(path, TaskSet), path
 

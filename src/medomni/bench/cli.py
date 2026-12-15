@@ -22,13 +22,14 @@ def _parser() -> argparse.ArgumentParser:
     asub.add_parser("new", help="write an agent config to fill in").add_argument("name", help="the agent's name; the file is <name>.yaml")
 
     r = sub.add_parser("run", help="run an agent on a task set")
-    r.add_argument("--agent", required=True, metavar="<name-or-file>", help="an installed agent's name (`medomni plugins` lists them), or your agent config file")
+    r.add_argument("--agent", required=True, metavar="<name-or-file>", help="an installed agent's name, such as stand-in, or your agent config file")
     r.add_argument("--set", required=True, metavar="<benchmark>/<set>", help="a task set, such as medomni-bench/first-run")
     r.add_argument("--arm", action="append", help="an arm the set lists (default: every arm it lists)")
     s = sub.add_parser("score", help="score the runs of a task set")
     s.add_argument("--set", required=True, metavar="<benchmark>/<set>", help="a task set, such as medomni-bench/first-run")
     from medomni.core import cli
 
+    s.add_argument("--agent", metavar="<name>", help="only this agent's runs (default: every agent's)")
     return cli.polish(ap)
 
 
@@ -49,7 +50,7 @@ def group(argv: list[str]) -> int:
 
         try:
             if a.cmd == "score":
-                return runs.score(a.set)
+                return runs.score(a.set, agent=a.agent)
             runs.run(a.set, a.agent, a.arm)
             return 0
         except (BuildError, RuntimeError, LookupError, FileNotFoundError) as e:

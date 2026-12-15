@@ -47,7 +47,7 @@ Every arm renders its own atom tasks from the same content, and each has its own
     - the agent's route against the policy of each dataset the tasks hold data from: a denied route refuses the run, and a `conditional` route prints the conditions you must meet
 2. checks that the perception service's image is on your machine, when the arm attaches it
 
-Running it again resumes: atom tasks that already have a run are skipped.
+Each call is a new run, in its own run folder. A run that stopped part-way is not resumed: run it again.
 
 ## Run folders
 

@@ -9,7 +9,13 @@ For benchmark designers who build or rebuild tasks on a real dataset. Every data
 
 ## Steps
 
-1. List what to download, then download it:
+1. Tell MedOmni where your copy will be: an existing folder, which may still be empty. The path is recorded in your workspace config.
+
+    ```bash
+    medomni bench data connect mimic-iv --path /path/to/mimic-iv
+    ```
+
+2. List what to download, then download it into that folder:
 
     ```bash
     medomni studio download-list mimic-iv
@@ -23,12 +29,6 @@ For benchmark designers who build or rebuild tasks on a real dataset. Every data
     | AI-READI | FAIRhub | Each participant's files, by the package's folder patterns. |
     | BDSP | BDSP's S3 access point | The index tables, then each source-population patient's latest night. About 349 listed scoring files are not on the server, because those nights were never scored, so a missing scoring file is expected. |
     | VitalDB | VitalDB's open API, `api.vitaldb.net` | The clinical, lab and track tables, then each case's `.vital` file. The package uses the API's file names, which differ from those of VitalDB's copy on PhysioNet. |
-
-2. Tell MedOmni where your copy is. The path is recorded in your workspace config.
-
-    ```bash
-    medomni bench data connect mimic-iv --path /path/to/mimic-iv
-    ```
 
 3. Check your copy against the dataset package, without loading it: the version, the files the package lists, the columns the readers need, and that every raw value a label reads is classified.
 

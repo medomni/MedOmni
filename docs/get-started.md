@@ -14,6 +14,8 @@ pip install medomni
 medomni --version
 ```
 
+If the shell says `medomni: not found`, pip put the command in `~/.local/bin`: open a new shell, or add that folder to your `PATH`.
+
 ## 2. First run
 
 ```bash
@@ -35,11 +37,13 @@ It takes about 20 seconds.
 medomni bench score --set medomni-bench/first-run
 ```
 
-It prints one row per task, target, agent and arm: the score, the number of patients and how many runs failed. Every score here is 0.5, because the stand-in agent gives the same answer for every patient. Scores on dummy data only show that the set runs and scores.
+It prints one row per task, target, agent and arm: the score, the number of patients and how many runs failed. The metric is AUC, and every score here is 0.5, the value of a guess, because the stand-in agent gives the same answer for every patient. Scores on dummy data only show that the set runs and scores.
+
+To see what was built, open one task's `instruction.md` under `~/.medomni/tasks/atomtasks/no-perception/`: it is what the agent is given. Each run has its own folder under `~/.medomni/runs/`. Running the set again makes a new run, with its own rows in the score table.
 
 ## 4. Run your own agent
 
-Your agent needs a model (a local model server, or an API key for a model provider) and Docker, where each task runs.
+Your agent needs a model (a local model server, or an API key for a model provider), Docker, where each task runs, and Harbor, which runs the agent (`pip install harbor`).
 
 Write an agent config and set your model in it. See [Test your agent](guides/test-your-agent.md) for every field.
 

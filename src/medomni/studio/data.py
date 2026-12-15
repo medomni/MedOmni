@@ -113,7 +113,7 @@ def check(dataset: str, stream=None) -> int:
     try:
         raw = workspace.dataset_path(workspace.load(), dataset)
     except workspace.WorkspaceError as e:
-        problems.append(f"{e}; run `medomni bench data connect {dataset} --path <dir>`")
+        problems.append(str(e))
     else:
         if not raw.is_dir():
             problems.append(f"your copy: {raw} is not a folder")

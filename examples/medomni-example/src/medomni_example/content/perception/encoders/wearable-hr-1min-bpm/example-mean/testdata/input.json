@@ -1,0 +1,231 @@
+{
+ "body": {
+  "heart_rate": [
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:00:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 78.6
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:01:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:02:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 71.7
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:03:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 81.0
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:04:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:05:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 78.6
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:06:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:07:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 71.7
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:08:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 81.0
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:09:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:10:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 78.6
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:11:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:12:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 71.7
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:13:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 81.0
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:14:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:15:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 78.6
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:16:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:17:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 71.7
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:18:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 81.0
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:19:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:20:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 78.6
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:21:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 74.8
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:22:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 71.7
+    }
+   },
+   {
+    "effective_time_frame": {
+     "date_time": "2150-01-01T00:23:00Z"
+    },
+    "heart_rate": {
+     "unit": "beats/min",
+     "value": 81.0
+    }
+   }
+  ]
+ },
+ "header": {
+  "schema_id": {
+   "name": "heart-rate",
+   "namespace": "omh",
+   "version": "1.0"
+  },
+  "user_id": "DUMMY-1",
+  "uuid": "73f10617-efb3-5bbd-900b-68db9ab10bab"
+ }
+}

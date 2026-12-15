@@ -229,3 +229,48 @@ def test_builtin_content_is_found_outside_a_repository(tmp_path, monkeypatch):
     home = plugins.home()
     assert home is not None and (home / "core/families").is_dir()
     assert plugins.find_repo() is None  # a clone is still what `find_repo` means
+
+
+# ---------------------------------------------------------------- the testing kit on plug-ins
+
+
+EXAMPLE = Path(__file__).resolve().parents[2] / "examples/medomni-example/src/medomni_example/content"
+
+
+def example(site: Path) -> Path:
+    """The example plug-in's content, installed as a package the tests can break."""
+    import shutil
+
+    make_dist(site, "medomni-one", "fake_one", {plugins.PLUGINS: {"main": "fake_one:content"}})
+    return Path(shutil.copytree(EXAMPLE, site / "fake_one" / "content"))
+
+
+def failures() -> dict[str, str]:
+    from medomni.core.testing import run_checks
+
+    return {r.name: r.message for r in run_checks() if not r.ok}
+
+
+def test_the_example_plugin_passes_every_check(site, capsys):
+    example(site)
+    assert failures() == {}
+    assert main(["plugins", "--check"]) == 0
+    out = capsys.readouterr().out
+    assert "medomni-one:example_aki" in out and "medomni:encoders" in out
+    assert main(["plugins", "--nope"]) == 2
+
+
+@pytest.mark.parametrize("file, old, new, check, says", [
+    ("bench/benchmarks/example/benchmark.yaml", "owner:", "owned_by:", "medomni:contracts", "owned_by"),
+    ("studio/datasets/example/labels.yaml", '"^DIAGNOSIS//ICD//N17"\n', '"^NOTHING"\n', "medomni:datasets", "matches nothing"),
+    ("perception/encoders/wearable-hr-1min-bpm/example-mean/adapter.py", "x.mean()", "x.mean() + 1", "medomni:encoders",
+     "expected 76.2375"),
+    ("perception/encoders/wearable-hr-1min-bpm/example-mean/adapter.py", "def encode", "def encod", "medomni:encoders",
+     "test data:"),
+])
+def test_a_broken_plugin_fails_its_check(site, file, old, new, check, says):
+    f = example(site) / file
+    assert old in f.read_text()
+    f.write_text(f.read_text().replace(old, new))
+    failed = failures()
+    assert says in failed[check] and "medomni-one" in failed[check]

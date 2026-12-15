@@ -1,0 +1,11 @@
+code,description,source_table
+GENDER//F,Female,patients
+GENDER//M,Male,patients
+AGE,Age in years,patients
+ADMISSION,Hospital admission,admissions
+DISCHARGE,Hospital discharge,admissions
+DIAGNOSIS//ICD//N17.9,"Acute kidney failure, unspecified",diagnoses
+DIAGNOSIS//ICD//I10,Essential hypertension,diagnoses
+DIAGNOSIS//ICD//E11.9,Type 2 diabetes without complications,diagnoses
+LAB//90001,Creatinine (invented item id),labs
+LAB//90002,Potassium (invented item id),labs

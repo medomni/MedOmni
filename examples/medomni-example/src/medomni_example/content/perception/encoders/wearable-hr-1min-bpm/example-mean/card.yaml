@@ -1,0 +1,15 @@
+id: wearable-hr-1min-bpm__example-mean
+family: wearable-hr-1min-bpm
+modality: wearable
+summary: The mean of the valid heart-rate readings, and how many there were.
+authors:
+- {name: MedOmni team}
+intended_use: An example to copy. It has no clinical meaning.
+limits: [Readings that are zero, negative or not a number are left out.]
+outputs:
+- {kind: labels, scale: physical, labels: [heart_rate_mean, valid_count]}
+reliability: {status: unmeasured}
+non_training: true
+license: Apache-2.0
+source: {url: 'https://github.com/medomni/MedOmni', rev: null}
+acceptance: pending

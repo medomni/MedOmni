@@ -24,7 +24,7 @@ class RegistryError(RuntimeError):
 def repo_root(start=None) -> Path:
     from medomni.core import plugins
 
-    repo = plugins.find_repo(start) if start is not None else plugins.home()
+    repo = (plugins.find_repo(start) if start is not None else None) or plugins.home()
     if repo is None:
         raise RegistryError("no encoder folders found: reinstall with `pip install medomni`, or run inside a clone")
     return repo

@@ -1,0 +1,9 @@
+# What the agent sees of each table, up to the prediction time.
+tables:
+  admissions: {time: admittime, visit: hadm_id, end: dischtime, blank_after_end: [dischtime]}
+  labs: {time: charttime, drop: guard}
+  diagnoses: {time_from: {table: admissions, key: hadm_id, column: dischtime}, drop: guard}
+static:
+  blank: guard.fields
+  aliases: {age: age, sex: [gender]}
+files: {}

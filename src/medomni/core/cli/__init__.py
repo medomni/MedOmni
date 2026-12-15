@@ -117,8 +117,12 @@ def _list_content(failed: int) -> int:
 def cmd_plugins(argv: list[str]) -> int:
     """List every installed piece, with any errors: Python pieces are imported, content is checked."""
     if argv and argv[0] in ("-h", "--help"):
-        print("usage: medomni plugins\n\n" + HELP["plugins"])
+        print("usage: medomni plugins [--check]\n\n" + HELP["plugins"]
+              + "\n\n  --check  also run the testing kit on what they add: contracts, datasets and encoders")
         return 0
+    if argv not in ([], ["--check"]):
+        print("usage: medomni plugins [--check]", file=sys.stderr)
+        return 2
     failed = 0
     for group in plugins.GROUPS:
         r = plugins.resolve(group)
@@ -139,6 +143,13 @@ def cmd_plugins(argv: list[str]) -> int:
             print(group)
             print("\n".join(rows))
     failed = _list_content(failed)
+    if argv:
+        from medomni.core.testing import run_checks
+
+        print("checks")
+        for r in run_checks():
+            failed += not r.ok
+            print(f"  {r.name:<40} " + ("ok" if r.ok else "error: " + r.message.replace("\n", "\n    ")))
     return 1 if failed else 0
 
 

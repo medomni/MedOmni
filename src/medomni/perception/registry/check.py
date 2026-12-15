@@ -242,6 +242,29 @@ def freeze(edir, results):
     return path
 
 
+def plugin_encoders():
+    """The testing kit's check of every encoder a plug-in adds, with no Docker: the card, the Dockerfile's torch
+    installs, and the test data run in this process. `medomni dev perception check <folder>` also builds the image."""
+    from medomni.core.testing import CheckFailed as KitFailed, plugin_content
+
+    from . import cards
+
+    problems = []
+    for piece in plugin_content("encoders"):
+        edir = piece.path
+        found, _ = cards.check(edir)
+        if not found and (edir / "adapter.py").is_file():
+            found = dockerfile_problems(edir / "Dockerfile", torch_builds())
+            try:
+                card, results = run_case(edir, docker=False)
+                found += testdata_problems(card, results, edir / "testdata" / "expected.json")
+            except Exception as exc:  # an adapter that crashes is a failed check
+                found.append(f"test data: {type(exc).__name__}: {exc}")
+        problems += [f"{piece.full_name}: {p}" for p in found]
+    if problems:
+        raise KitFailed(problems)
+
+
 # ---------------- real family samples ----------------
 
 def manifest_entries(samples_dir):

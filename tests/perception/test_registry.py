@@ -98,13 +98,13 @@ class BuildTests(unittest.TestCase):
             root = Path(directory)
             (root / "lib").mkdir()
             (root / "lib/a.py").write_text("A = 1\n")
-            edir = root / "enc"
-            edir.mkdir()
+            edir = root / "perception/encoders/family/enc"
+            edir.mkdir(parents=True)
             (edir / "Dockerfile").write_text("FROM scratch\n")
             (edir / "Dockerfile.dockerignore").write_text("*\n!lib\n!lib/a.py\n")
             dst = build.stage(edir, root)
             self.assertEqual("A = 1\n", (dst / "lib/a.py").read_text())
-            self.assertTrue((dst / "enc/Dockerfile").exists())
+            self.assertTrue((dst / "perception/encoders/family/enc/Dockerfile").exists())
 
     def _tree(self, directory):
         """The shared runtime and one encoder, outside git, so the key uses its file walk."""
@@ -185,3 +185,22 @@ class IndexTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_plugin_encoder_builds_from_the_repository_layout(tmp_path):
+    """A plug-in's encoder is staged where one in the repository would be, so the same Dockerfile works in both."""
+    import shutil
+
+    family, name = "wearable-hr-1min-bpm", "example-mean"
+    source = REPO / "examples/medomni-example/src/medomni_example/content/perception/encoders" / family / name
+    edir = Path(shutil.copytree(source, tmp_path / "plugin" / family / name))
+    home = f"perception/encoders/{family}/{name}"
+    context = build.stage(edir, REPO)
+    try:
+        assert (context / home / "adapter.py").is_file() and (context / home / "testdata/input.json").is_file()
+        assert (context / "src/medomni/core").is_dir()
+        cmd = build.command(edir, REPO, context=context)
+        assert cmd[cmd.index("-f") + 1] == str(context / home / "Dockerfile")
+    finally:
+        shutil.rmtree(context)
+    assert build.build_key(edir, REPO) == build.build_key(source, REPO)

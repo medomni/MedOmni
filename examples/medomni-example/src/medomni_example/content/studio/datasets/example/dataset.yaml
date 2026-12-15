@@ -1,0 +1,44 @@
+# What the dataset is, and how MedOmni reads its raw files. Every field: the Datasets reference page.
+description: {unit: patient, time: datetime, version: "1"}
+units: {table: patients, column: subject_id}
+source: {salt: example, fraction: 1.0}
+read:
+- reader: csv
+  options:
+    tables:
+      patients:
+        file: patients.csv
+        subject: subject_id
+        subject_type: int
+        events:
+        - code: "GENDER//{gender}"
+        - {code: AGE, value: age}
+      admissions:
+        file: admissions.csv
+        subject: subject_id
+        subject_type: int
+        time: admittime
+        visit: hadm_id
+        events:
+        - code: ADMISSION
+        - {code: DISCHARGE, time: dischtime}
+      diagnoses:
+        file: diagnoses.csv
+        subject: subject_id
+        subject_type: int
+        visit: hadm_id
+        time_from: {table: admissions, key: hadm_id, column: dischtime}
+        events:
+        - code: "DIAGNOSIS//ICD//{icd_code}"
+      labs:
+        file: labs.csv
+        subject: subject_id
+        subject_type: int
+        time: charttime
+        visit: hadm_id
+        events:
+        - {code: "LAB//{itemid}", value: valuenum}
+- reader: tree
+  options:
+    files:
+      wearable-hr-1min-bpm: {pattern: "heart-rate/{subject}/{record}.json"}

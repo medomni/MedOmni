@@ -55,6 +55,7 @@ bench/           benchmarks/ (benchmark cards and task sets), agents/
 perception/      encoders/<family>/<encoder>/, deployed.yaml
 studio/          datasets/<dataset>/ (dataset packages, templates, cohorts)
 tests/           one folder per project
+examples/        medomni-example, a plug-in package to copy
 docs/            the documentation
 ```
 

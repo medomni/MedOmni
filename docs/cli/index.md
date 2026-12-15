@@ -7,7 +7,7 @@ Shared commands are at the top level; each project's commands are under its name
 | Command | Does |
 |---|---|
 | `medomni --version` | Prints the MedOmni version. |
-| `medomni plugins` | Lists the installed plug-in packages and what each adds, arms included. |
+| `medomni plugins` | Lists the installed plug-in packages and what each adds, arms included. `--check` also runs the [testing kit](../learn/core/plugins.md#the-testing-kit) on them. |
 | `medomni cache build <dataset>` | Loads the dataset's event table into the [cache](../learn/core/cache.md). |
 
 ## Bench

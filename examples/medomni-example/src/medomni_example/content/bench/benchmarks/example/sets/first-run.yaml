@@ -1,0 +1,7 @@
+name: first-run
+description: The example task, on generated data.
+builder: medomni-v1
+data: dummy
+arms: [no-perception]
+tasks:
+- {task: example_aki@n20, version: 1}

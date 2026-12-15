@@ -45,32 +45,42 @@ Install the package as a wheel or in editable mode. Zip installs are not support
 
 ## Steps
 
-1. Create a Python package named `medomni-<name>` that depends on `medomni`.
-2. Add a content folder to the package, laid out as above. Create each piece in it as on the Add pages.
+1. Copy the example package, [`examples/medomni-example`](https://github.com/medomni/MedOmni/tree/main/examples/medomni-example), and rename it. It adds one dataset, one task, one encoder and one benchmark, on generated data.
+2. Replace the pieces in its content folder, laid out as above, and delete the kinds you don't need. The Add pages cover each piece.
 3. Register the folder with one entry point, as in the example. Register each Python piece in the group for its kind; see [Python pieces](#python-pieces).
-4. In your package's tests, run the same checks with [the testing kit](#the-testing-kit).
+4. In your package's CI, run [the testing kit](#the-testing-kit).
 5. Install it as a wheel or in editable mode.
 
 ## Check
 
 ```bash
-medomni plugins
+medomni plugins --check
 ```
 
-It reads every installed piece, checks it, and lists each package with what it adds and any errors. Your package and each piece it adds are listed, and the check commands work on them as on built-in pieces.
+It reads every installed piece, checks it, and lists each package with what it adds and any errors. With `--check` it also runs [the testing kit](#the-testing-kit). It exits with an error when anything fails.
 
 ## The testing kit
 
-`medomni.core.testing` runs the same checks as MedOmni's CI. A plug-in package runs them in its own CI, so it passes the same checks as a pull request.
+The testing kit checks everything the installed plug-in packages add, with no data, no keys and no Docker. `medomni plugins --check` runs it:
 
-A plug-in's CI checks out MedOmni and installs it in editable mode (`uv pip install -e .`). MedOmni reads its built-in content (families, and Bench's, Perception's and Studio's content) only from a clone; outside one, it reads only plug-in folders.
+| Check | What must hold |
+|---|---|
+| `contracts` | Every file follows its contract, and no name clashes |
+| `datasets` | Each dataset package passes the checks across its files, and its dummy data can be written and loaded |
+| `encoders` | Each encoder's card and Dockerfile pass, and its adapter gives the responses in `expected.json` on its test data |
 
-<!-- outline (Stage 4 part 5), to be written when it is built:
-- CI: what MedOmni's CI runs on every pull request (the tests, `medomni dev contracts check`, `medomni plugins`, the data check), and on which runner (D3).
-- The data check: a new commit may hold no record id and no data file outside a testdata folder that carries a provenance and licence file.
-- The example plug-in package, `medomni-example`: one task template on dummy data and one rule encoder; where it lives (D2); how its CI installs MedOmni and runs the testing kit; copy it to start a package.
-- The testing kit's public names, as part 5 settles them.
--->
+In your package's tests, call it from Python, then run your own task set on generated data:
+
+```python
+from medomni.core.testing import run_checks
+
+def test_medomni_checks_pass():
+    assert not [f"{r.name}: {r.message}" for r in run_checks() if not r.ok]
+```
+
+Your CI installs `medomni` and your package, then runs the tests; it needs no clone. MedOmni's own CI does the same with the example package on every pull request.
+
+Building an encoder's image is a separate step, with Docker, from a clone of MedOmni: `medomni dev perception check <encoder-folder>`. The perception service starts built-in encoders only, so a plug-in's encoder can be checked and built but not yet used in a run.
 
 ## How it works inside
 
@@ -107,7 +117,7 @@ Pieces that are Python code register one entry point each, in the group for thei
 - **Collisions.** A plug-in command that reuses a built-in command name is skipped with a warning, and the built-in runs. Two other pieces of one kind with the same name are both listed with an error, and neither is loaded.
 - **Lazy loading.** At start, a command reads entry-point names and folder paths only. A piece is read or imported when a command first uses it.
 - **Validation.** Each piece is checked against its [contract](contracts.md) when it is read. A piece that fails is listed with its error and not used.
-- **Same as built-in.** A loaded piece works in every command as a built-in piece does.
+- **Same as built-in.** A loaded piece works in every command as a built-in piece does. The one exception is an encoder, which the perception service does not start yet.
 
 ### Where it lives
 

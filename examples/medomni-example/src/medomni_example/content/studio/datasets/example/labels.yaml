@@ -1,0 +1,7 @@
+# The answers a task may ask for. `guard` is what would give the answer away, so the agent never sees it.
+aki:
+  question: Does the patient develop acute kidney injury within 7 days?
+  exists: "^DIAGNOSIS//ICD//N17"
+  from: anchor
+  to: anchor + 7 days
+  guard: {codes: ["^DIAGNOSIS//ICD//N17"]}

@@ -1,0 +1,37 @@
+{
+ "input-empty.json": {
+  "encoder_id": "wearable-hr-1min-bpm__example-mean",
+  "family": "wearable-hr-1min-bpm",
+  "healthy": false,
+  "outputs": [],
+  "notes": [
+   "cannot read wearable OMH: Expecting value: line 1 column 1 (char 0)"
+  ]
+ },
+ "input.json": {
+  "encoder_id": "wearable-hr-1min-bpm__example-mean",
+  "family": "wearable-hr-1min-bpm",
+  "healthy": true,
+  "outputs": [
+   {
+    "kind": "labels",
+    "scale": "physical",
+    "items": [
+     {
+      "label": "heart_rate_mean",
+      "value": 76.2375,
+      "unit": "bpm"
+     },
+     {
+      "label": "valid_count",
+      "value": 24,
+      "unit": "1"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "Timestamps sorted; gaps preserved without interpolation."
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+template_id: example_aki
+dataset: example
+authors: [{name: MedOmni team}]
+targets:
+- {name: aki, label: "example:aki", metric: auc}
+input: {tables: [patients, admissions, labs], families: [wearable-hr-1min-bpm]}
+agent:
+  statement: Predict whether this patient develops acute kidney injury in the next 7 days.
+  instruction: The prediction is made 24 hours after admission. Every record you are given was taken before then.
+  environment: {cpus: 1, memory_mb: 2048, allow_internet: true, agent_timeout_sec: 600, verifier_timeout_sec: 120}
+  submission_path: /workspace/submission/predictions.csv

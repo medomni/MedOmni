@@ -107,7 +107,11 @@ perception = "medomni.perception.sidecar:SERVICE"
 agent = "medomni.bench.runs.harbor:harness"
 replay = "medomni.bench.runs:replay"
 
+# The testing kit's checks over installed plug-in packages (`medomni plugins --check`)
 [project.entry-points."medomni.checks"]
+contracts = "medomni.core.testing:plugin_contracts"
+datasets = "medomni.studio.testing:plugin_datasets"
+encoders = "medomni.perception.registry.check:plugin_encoders"
 
 [project.entry-points."medomni.commands"]
 bench = "medomni.bench.cli:group"
@@ -135,7 +139,7 @@ only-include = ["src/medomni", "core", "bench", "studio", "perception"]
 "perception" = "medomni/_content/perception"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "core", "bench", "studio", "perception", "tests"]
+only-include = ["src", "core", "bench", "studio", "perception", "tests", "examples"]
 
 [tool.uv]
 package = true

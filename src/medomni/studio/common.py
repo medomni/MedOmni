@@ -161,6 +161,10 @@ def encoder_id(edir: Path) -> str:
 def encoder_dir(eid: str) -> Path:
     family, _, name = eid.partition("__")
     d = encoders_root() / family / name
+    if not (d / "card.yaml").is_file():
+        from medomni.core.testing import plugin_content  # an encoder a plug-in package adds
+
+        d = next((p.path for p in plugin_content("encoders") if p.name == eid), d)
     if not name or not (d / "card.yaml").is_file():
         raise ToolError(f"no such encoder: {eid} (write <family>__<encoder>)")
     return d

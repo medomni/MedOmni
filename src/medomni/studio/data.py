@@ -69,6 +69,11 @@ def _dummy_problems(package: Path) -> list[str]:
     return []
 
 
+def package_problems(package: Path) -> list[str]:
+    """Everything wrong with a package itself, with no copy of the data: its files, then its dummy data."""
+    return _package_problems(package) or _dummy_problems(package)
+
+
 def _copy_problems(package: Path, raw_root: Path) -> list[str]:
     from medomni.core.contracts import DatasetConfig, load
     from medomni.core.loading import LoadError, hooks, missing_columns, verify

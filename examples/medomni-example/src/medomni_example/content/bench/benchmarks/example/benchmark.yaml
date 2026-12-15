@@ -1,0 +1,6 @@
+name: example
+description: The example plug-in's benchmark, on generated data.
+version: "1.0"
+owner: MedOmni team
+license: Apache-2.0
+accepts: [agent]

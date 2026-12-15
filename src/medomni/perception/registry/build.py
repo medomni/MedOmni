@@ -14,7 +14,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import LABEL_NS, RegistryError, encoder_id, repo_root, tag
+from . import ENCODERS, LABEL_NS, RegistryError, encoder_id, repo_root, tag
 
 # What every image copies besides its own folder (the Dockerfiles copy exactly these)
 SHARED = ("src/medomni/__init__.py", "src/medomni/core", "src/medomni/perception/__init__.py",
@@ -22,11 +22,20 @@ SHARED = ("src/medomni/__init__.py", "src/medomni/core", "src/medomni/perception
 _SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 
+def placed(path, edir, repo) -> str:
+    """A file's path in the build context. An encoder's own files sit at `perception/encoders/<family>/<encoder>/`,
+    wherever its folder is: a plug-in's encoder uses the same Dockerfile as one in the repository."""
+    path, edir = Path(path).resolve(), Path(edir).resolve()
+    if path.is_relative_to(edir):
+        home = Path(ENCODERS) / edir.parent.name / edir.name
+        return (home / path.relative_to(edir)).as_posix()
+    return path.relative_to(Path(repo).resolve()).as_posix()
+
+
 def context_files(edir, repo=None):
     repo = Path(repo or repo_root(edir))
     files = []
-    for rel in (*SHARED, Path(edir).resolve().relative_to(repo).as_posix()):
-        base = repo / rel
+    for base in (*(repo / rel for rel in SHARED), Path(edir).resolve()):
         if base.is_file():
             files.append(base)
             continue
@@ -43,14 +52,14 @@ def build_key(edir, repo=None):
     repo = Path(repo or repo_root(edir))
     digest = hashlib.sha256()
     for path in context_files(edir, repo):
-        digest.update(path.relative_to(repo).as_posix().encode() + b"\0")
+        digest.update(placed(path, edir, repo).encode() + b"\0")
         digest.update(path.read_bytes() + b"\0")
     return "sha256:" + digest.hexdigest()
 
 
 def git_rev(paths, repo):
     """The HEAD commit, or 'dev-dirty' when any of the paths has uncommitted changes."""
-    rel = [str(Path(p).resolve().relative_to(repo)) for p in paths]
+    rel = [str(p.relative_to(repo)) for p in (Path(p).resolve() for p in paths) if p.is_relative_to(repo)]
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "--", *rel], cwd=repo,
                            capture_output=True, text=True).stdout.strip()
@@ -72,14 +81,15 @@ def stage(edir, repo=None) -> Path:
     dst = repo / "build/docker-context" / encoder_id(edir)
     if dst.exists():
         shutil.rmtree(dst)
-    for rel in (*allowed(edir), edir.relative_to(repo).as_posix() + "/Dockerfile"):
-        src = repo / rel
+    home = placed(edir, edir, repo)
+    for rel in (*allowed(edir), f"{home}/Dockerfile"):
+        src = edir / Path(rel).relative_to(home) if Path(rel).is_relative_to(home) else repo / rel
         if not src.exists():
             raise RegistryError(f"{encoder_id(edir)}: {rel} is allowed in the build but missing")
         files = [src] if src.is_file() else sorted(p for p in src.rglob("*") if p.is_file()
                                                     and not _SKIP_PARTS & set(p.parts) and p.suffix != ".pyc")
         for f in files:
-            target = dst / f.relative_to(repo)
+            target = dst / placed(f, edir, repo)
             if target.exists():  # allowed twice, e.g. a folder and a file inside it
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -106,7 +116,7 @@ def command(edir, repo=None, image_tag="dev", context=None):
             *(["--label", f"{LICENSE_LABEL}={card['license']}"] if (card or {}).get("license") else []),
             "--label", f"{LABEL_NS}.build_key={build_key(edir, repo)}",
             "--label", f"{LABEL_NS}.source_rev={git_rev([repo / p for p in SHARED] + [edir], repo)}",
-            "-f", str(context / edir.relative_to(repo) / "Dockerfile"), str(context)]
+            "-f", str(context / placed(edir, edir, repo) / "Dockerfile"), str(context)]
 
 
 def image_labels(image):

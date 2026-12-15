@@ -1,0 +1,8 @@
+# Who is in the task and when the prediction is made. A change here raises the version.
+version: "1.0"
+source: all
+anchor: {event: ADMISSION, pick: first, plus: 24 hours}
+require:
+- {any: [ADMISSION], to: anchor}
+- {has_label: aki}
+select: {n: 20, by: [aki], seed: example}

@@ -36,15 +36,17 @@ MedOmni works in a sensitive medical domain, and we respect the data use agreeme
 
 ## Install
 
-Python 3.11 or later, Docker and [uv](https://docs.astral.sh/uv/).
+Python 3.11 or later.
 
 ```bash
-git clone --branch v0.3.0 https://github.com/medomni/MedOmni medomni && cd medomni
-uv venv && source .venv/bin/activate && uv pip install -e .
-medomni --version
+pip install medomni
 ```
 
-Then follow [Get started](docs/get-started.md) to build, run and score a first task set on dummy data.
+```bash
+medomni bench run --agent stand-in --set medomni-bench/first-run
+```
+
+That first run needs no licence, no key and no Docker: it builds three tasks on generated data and runs a stand-in agent on them. [Get started](docs/get-started.md) goes on from there to your own agent and real data. To change MedOmni itself, clone it; see [Contributing](CONTRIBUTING.md).
 
 ## Repository
 
@@ -72,4 +74,4 @@ MedOmni's code is under the Apache License 2.0; see [LICENSE](LICENSE). Each enc
 
 ## Releases
 
-This is v0.3.0, the first public release, a beta. Releases are tags on [github.com/medomni/MedOmni](https://github.com/medomni/MedOmni); there is no PyPI release.
+This is v0.3.3, a beta. Releases are tags on [github.com/medomni/MedOmni](https://github.com/medomni/MedOmni), and each is published on [PyPI](https://pypi.org/project/medomni/). A task's config hash names the MedOmni release, so rebuild tasks after an upgrade before comparing scores.

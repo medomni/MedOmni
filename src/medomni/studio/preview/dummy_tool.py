@@ -10,9 +10,10 @@ class Dummy(Preview):
     target = "dataset"
 
     def options(self, p) -> None:
-        p.add_argument("--subjects", type=int, default=10)
-        p.add_argument("--seed", type=int, default=0)
-        p.add_argument("--level", choices=("physiology", "format"), default="physiology")
+        p.add_argument("--subjects", type=int, default=10, help="how many patients to generate (default: 10)")
+        p.add_argument("--seed", type=int, default=0, help="the same seed gives the same files (default: 0)")
+        p.add_argument("--level", choices=("physiology", "format"), default="physiology",
+                       help="physiology: signals that look like the signal (default); format: values that only pass the family checks")
 
     def make(self, target, a, ctx) -> Result:
         from pathlib import Path

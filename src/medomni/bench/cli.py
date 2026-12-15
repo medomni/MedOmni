@@ -14,20 +14,22 @@ def _parser() -> argparse.ArgumentParser:
     data = sub.add_parser("data", help="record where your copy of a dataset is")
     dsub = data.add_subparsers(dest="sub", metavar="<data command>", required=True)
     c = dsub.add_parser("connect", help="record where your copy of a dataset is")
-    c.add_argument("dataset")
-    c.add_argument("--path", required=True)
+    c.add_argument("dataset", help="a dataset MedOmni has a package for, such as vitaldb")
+    c.add_argument("--path", required=True, metavar="<dir>", help="the folder your copy is in")
 
     agent = sub.add_parser("agent", help="write an agent config")
     asub = agent.add_subparsers(dest="sub", metavar="<agent command>", required=True)
-    asub.add_parser("new", help="write an agent config to fill in").add_argument("name")
+    asub.add_parser("new", help="write an agent config to fill in").add_argument("name", help="the agent's name; the file is <name>.yaml")
 
     r = sub.add_parser("run", help="run an agent on a task set")
-    r.add_argument("--agent", required=True, help="an installed agent's name (`medomni plugins` lists them), or your agent config file")
-    r.add_argument("--set", required=True, help="<benchmark>/<set>")
+    r.add_argument("--agent", required=True, metavar="<name-or-file>", help="an installed agent's name (`medomni plugins` lists them), or your agent config file")
+    r.add_argument("--set", required=True, metavar="<benchmark>/<set>", help="a task set, such as medomni-bench/first-run")
     r.add_argument("--arm", action="append", help="an arm the set lists (default: every arm it lists)")
     s = sub.add_parser("score", help="score the runs of a task set")
-    s.add_argument("--set", required=True, help="<benchmark>/<set>")
-    return ap
+    s.add_argument("--set", required=True, metavar="<benchmark>/<set>", help="a task set, such as medomni-bench/first-run")
+    from medomni.core import cli
+
+    return cli.polish(ap)
 
 
 def group(argv: list[str]) -> int:

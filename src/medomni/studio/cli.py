@@ -6,6 +6,11 @@ import argparse
 import sys
 
 
+# What a tool's argument means, when the tool does not say
+TARGETS = {"dataset": "a dataset name", "template": "a task template's id, <dataset>_<name>", "family": "a family id",
+           "encoder": "<family>__<encoder>", "set": "<benchmark>/<set>", "pair": "<template>@<cohort>"}
+
+
 def _parser(loaded: dict) -> argparse.ArgumentParser:
     from medomni.core import cli
 
@@ -16,30 +21,30 @@ def _parser(loaded: dict) -> argparse.ArgumentParser:
     task = sub.add_parser("task", help="check every pinned task for a release" if cli.DEV else "write, build and check tasks")
     tsub = task.add_subparsers(dest="sub", metavar="<task command>", required=True)
     n = tsub.add_parser("new", help="write a task template and an n20 cohort to fill in")
-    n.add_argument("template")
-    n.add_argument("--dataset", required=True)
+    n.add_argument("template", help="a name for the task; its id is <dataset>_<template>")
+    n.add_argument("--dataset", required=True, help="the dataset it is built on")
     b = tsub.add_parser("build", help="build a pair, or rebuild a published set with the builder it names")
-    b.add_argument("pair", nargs="?", help="<template>@<cohort>")
-    b.add_argument("--set", help="<benchmark>/<set>")
+    b.add_argument("pair", nargs="?", metavar="<template>@<cohort>", help="one task")
+    b.add_argument("--set", metavar="<benchmark>/<set>", help="every task of a task set")
     b.add_argument("--arm", action="append", help="an arm the set lists (default: every arm it lists)")
     k = tsub.add_parser("check", help="check a pair, every pair a set pins, or every pinned pair for a release")
-    k.add_argument("pair", nargs="?", help="<template>@<cohort>")
-    k.add_argument("--set", help="<benchmark>/<set>")
+    k.add_argument("pair", nargs="?", metavar="<template>@<cohort>", help="one task")
+    k.add_argument("--set", metavar="<benchmark>/<set>", help="every task of a task set")
     k.add_argument("--release", action="store_true",
                    help="every pinned pair in every set (MedOmni releases)" if cli.DEV else argparse.SUPPRESS)
     data = sub.add_parser("data", **cli.shown("check your copy of a dataset against its package; write a new dataset package"))
     dsub = data.add_subparsers(dest="sub", metavar="<data command>", required=True)
-    dsub.add_parser("check", help="check your copy against its dataset package").add_argument("dataset")
-    dsub.add_parser("new", help="write a dataset package to fill in").add_argument("dataset")
+    dsub.add_parser("check", help="check your copy against its dataset package").add_argument("dataset", help="a connected dataset")
+    dsub.add_parser("new", help="write a dataset package to fill in").add_argument("dataset", help="an id for the new dataset")
     for name, tool in sorted(loaded.items()):
-        p = sub.add_parser(name, description=tool.summary, **cli.shown(tool.summary, dev=tool.dev))
+        p = sub.add_parser(name, **cli.shown(tool.summary, dev=tool.dev))
         if tool.target:
-            p.add_argument("target", metavar=tool.target, help=tool.target_help or None)
-        p.add_argument("--out", help="write here instead of the tool's folder in the workspace")
+            p.add_argument("target", metavar=f"<{tool.target}>", help=tool.target_help or TARGETS.get(tool.target))
+        p.add_argument("--out", metavar="<dir>", help="write here instead of the tool's folder in the workspace")
         tool.options(p)
     c = sub.add_parser("check", **cli.shown("check a tool against its kind's interface", dev=True))
-    c.add_argument("tool", metavar="<tool>")
-    return ap
+    c.add_argument("tool", metavar="<tool>", help="a tool's command name")
+    return cli.polish(ap)
 
 
 def group(argv: list[str]) -> int:

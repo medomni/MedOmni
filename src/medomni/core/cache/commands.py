@@ -65,10 +65,11 @@ def main(argv: list[str]) -> int:
                                  description="List and clean the cache." if cli.DEV else "Load a dataset's event table into the cache.")
     sub = ap.add_subparsers(dest="cmd", required=True, metavar="<command>")
     b = sub.add_parser("build", **cli.shown("load a dataset's event table into the cache"))
-    b.add_argument("dataset")
+    b.add_argument("dataset", help="a connected dataset")
     sub.add_parser("status", **cli.shown("results per dataset and step, with size and whether a current step uses them", dev=True))
     g = sub.add_parser("gc", **cli.shown("remove results no current step uses, and unfinished folders", dev=True))
-    g.add_argument("--dry-run", action="store_true")
+    g.add_argument("--dry-run", action="store_true", help="list what would be removed, and remove nothing")
+    cli.polish(ap)
     try:
         a = ap.parse_args(argv)
     except SystemExit as e:

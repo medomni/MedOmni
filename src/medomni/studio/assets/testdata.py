@@ -27,8 +27,9 @@ class Testdata(Assets):
     target_help = "<family>__<encoder>"
 
     def options(self, p) -> None:
-        p.add_argument("--seed", type=int, default=0)
-        p.add_argument("--level", choices=("format", "physiology"), default="format")
+        p.add_argument("--seed", type=int, default=0, help="the same seed gives the same files (default: 0)")
+        p.add_argument("--level", choices=("format", "physiology"), default="format",
+                       help="format: values that only pass the family checks (default); physiology: signals that look like the signal")
         p.add_argument("--force", action="store_true", help="overwrite existing test inputs")
         p.add_argument("--strip-checkpoint", nargs=2, metavar=("IN", "OUT"), help="keep only a checkpoint's model tensors")
 

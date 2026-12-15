@@ -30,7 +30,31 @@ DEV_ONLY = ("contracts",)  # Core commands that are developer commands as a whol
 
 def shown(text: str, dev: bool = False) -> dict:
     """`help=` for a sub-command's parser: listed in the help of the side it belongs to, still parsed on the other."""
-    return {"help": text} if dev == DEV else {}
+    return {"description": _sentence(text), **({"help": text} if dev == DEV else {})}
+
+
+def _sentence(text: str) -> str:
+    return text[:1].upper() + text[1:] + ("" if text.endswith(".") else ".")
+
+
+def polish(parser):
+    """Finish a command's help (R-226): every sub-command describes itself with its one-line help, every value is
+    shown as `<name>`, and the headings say `commands` and `arguments`."""
+    import argparse
+
+    commands = False
+    for a in parser._actions:
+        if isinstance(a, argparse._SubParsersAction):
+            commands = True
+            helps = {c.dest: c.help for c in a._choices_actions}
+            for name, sub in a.choices.items():
+                if not sub.description and helps.get(name):
+                    sub.description = _sentence(helps[name])
+                polish(sub)
+        elif a.metavar is None and a.nargs != 0 and not a.choices:
+            a.metavar = f"<{a.dest.replace('_', '-')}>"
+    parser._positionals.title = "commands" if commands else "arguments"
+    return parser
 
 
 def moved(command: str) -> None:

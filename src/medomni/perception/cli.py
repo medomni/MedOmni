@@ -23,19 +23,19 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("targets", nargs="*", metavar="<family-or-encoder>", help="default: the workspace's encoder set")
     p.add_argument("--tag", default="dev", help="image tag (default: dev)")
     u = sub.add_parser("up", **cli.shown("start the gateway on the pulled encoders"))
-    u.add_argument("--data-root", required=True, help="host folder mounted read-only at /data")
-    u.add_argument("--host", default="127.0.0.1")
-    u.add_argument("--port", type=int, default=8000)
-    u.add_argument("--max-live", type=int, dest="max_live_containers", help="how many containers may run at once")
+    u.add_argument("--data-root", required=True, metavar="<dir>", help="host folder mounted read-only at /data")
+    u.add_argument("--host", default="127.0.0.1", help="the address to listen on (default: 127.0.0.1, this machine only)")
+    u.add_argument("--port", type=int, default=8000, help="the port to listen on (default: 8000)")
+    u.add_argument("--max-live", type=int, dest="max_live_containers", metavar="<n>", help="how many containers may run at once")
     n = sub.add_parser("new", **cli.shown("write an encoder folder to fill in, with an empty testdata/", dev=True))
-    n.add_argument("encoder", metavar="<family>/<encoder>")
+    n.add_argument("encoder", metavar="<family>/<encoder>", help="the family it reads, and a name for it")
     c = sub.add_parser("check", **cli.shown("check an encoder folder: card, image build, testdata, real samples", dev=True))
-    c.add_argument("folder", type=Path, metavar="<encoder-folder>")
-    c.add_argument("--samples", type=Path, help="a folder of family samples, one sub-folder per family")
+    c.add_argument("folder", type=Path, metavar="<encoder-folder>", help="the folder holding card.yaml")
+    c.add_argument("--samples", type=Path, metavar="<dir>", help="a folder of family samples, one sub-folder per family")
     c.add_argument("--freeze", action="store_true", help="write testdata/expected.json instead of comparing")
     c.add_argument("--tol", type=float, help="number tolerance (default 1e-3)")
     c.add_argument("--record", action="store_true", help="write a passing encoder into perception/deployed.yaml, the record the perception service starts images from")
-    return ap
+    return cli.polish(ap)
 
 
 def _targets(names):

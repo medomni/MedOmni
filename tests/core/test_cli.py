@@ -107,3 +107,33 @@ def test_a_developer_command_still_runs_by_its_old_name_and_says_where_it_lives(
     old, new = run("contracts", "check", "families"), run("dev", "contracts", "check", "families")
     assert old.returncode == new.returncode == 0 and old.stdout == new.stdout
     assert "medomni dev contracts" in old.stderr and "note:" not in new.stderr
+
+
+@pytest.mark.parametrize("dev", [False, True])
+def test_every_command_and_option_has_help(dev, monkeypatch):
+    """R-226: each command describes itself, and each argument says what it takes."""
+    import argparse
+
+    from medomni.bench.cli import _parser as bench
+    from medomni.core import cli
+    from medomni.perception.cli import _parser as perception
+    from medomni.studio import cli as studio, tools
+
+    monkeypatch.setattr(cli, "DEV", dev)
+    found = tools.found()
+    loaded = {name: tools.load(target, name) for name, target in found.targets.items()}
+
+    def gaps(parser, path):
+        for a in parser._actions:
+            if isinstance(a, argparse._SubParsersAction):
+                listed = {c.dest for c in a._choices_actions}
+                for name, sub in a.choices.items():
+                    if name in listed:
+                        if not sub.description:
+                            yield f"{path} {name}: no description"
+                        yield from gaps(sub, f"{path} {name}")
+            elif not isinstance(a, argparse._HelpAction) and not a.help:
+                yield f"{path}: {'/'.join(a.option_strings) or a.dest} has no help"
+
+    parsers = {"bench": bench(), "perception": perception(), "studio": studio._parser(loaded)}
+    assert [g for name, p in parsers.items() for g in gaps(p, name)] == []

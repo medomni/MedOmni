@@ -76,3 +76,54 @@ def test_ensure_writes_a_default_config_once(tmp_path, monkeypatch, capsys):
     assert "wrote" in capsys.readouterr().err and (home.stat().st_mode & 0o077) == 0
     workspace.ensure()
     assert capsys.readouterr().err == ""
+
+
+def _open(*paths, mode=0o755):
+    for p in paths:
+        p.mkdir(parents=True, exist_ok=True)
+        p.chmod(mode)
+
+
+@pytest.fixture
+def shared(monkeypatch):
+    """A folder every user can reach. pytest's own temp folder is private, so one is made beside it."""
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    d = Path(tempfile.mkdtemp(dir="/tmp")).resolve()
+    d.chmod(0o755)
+    monkeypatch.setattr(workspace, "_warned", set())
+    yield d
+    shutil.rmtree(d)
+
+
+def test_a_workspace_others_can_read_is_named_once(shared, monkeypatch, capsys):
+    ws, tasks = shared / "ws", shared / "big disk" / "tasks"
+    _open(ws, tasks.parent, tasks)
+    _write(ws, dict(FULL, cache=str(ws / "cache"), tasks=str(tasks), runs=str(ws / "runs"), results=str(ws / "r.jsonl")))
+    _open(ws / "cache")  # inside the workspace: closing the workspace closes it
+    monkeypatch.setenv(workspace.ENV, str(ws))
+    workspace.load()
+    assert capsys.readouterr().err.endswith(f"chmod go-rwx {ws} '{tasks}'\n")
+    workspace.load()
+    assert capsys.readouterr().err == ""
+
+
+def test_a_private_workspace_says_nothing(shared, monkeypatch, capsys):
+    ws = shared / "home" / "ws"
+    _open(ws)
+    _open(ws.parent, mode=0o700)  # open itself, but nobody else can reach it
+    _write(ws, dict(FULL, cache=str(ws / "cache"), tasks=str(ws / "tasks"), runs=str(ws / "runs"), results=str(ws / "r.jsonl")))
+    monkeypatch.setenv(workspace.ENV, str(ws))
+    workspace.load()
+    assert capsys.readouterr().err == "" and not workspace.exposed(shared / "missing")
+
+
+def test_a_shared_group_counts_as_other_users(shared, monkeypatch):
+    ws = shared / "ws"
+    _open(ws, mode=0o750)
+    monkeypatch.setattr(workspace, "_private_group", lambda gid: False)
+    assert workspace.exposed(ws)
+    monkeypatch.setattr(workspace, "_private_group", lambda gid: True)
+    assert not workspace.exposed(ws)

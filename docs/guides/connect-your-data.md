@@ -54,7 +54,7 @@ For benchmark designers who build or rebuild tasks on a real dataset. Every data
 Fix your copy and run it again. When it passes, build a task set as in [Rebuild a task set](rebuild-a-task-set.md).
 
 !!! warning "Keep data local"
-    The cache, built atom tasks, answers, traces and the results file contain patient data. Do not commit, upload or share them.
+    The cache, built atom tasks, answers, traces and the results file contain patient data. Do not commit, upload or share them. `medomni` warns when other users of the machine can read your workspace, and prints the command that closes it.
 
 ## Where next
 

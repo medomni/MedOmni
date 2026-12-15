@@ -32,6 +32,56 @@ def config_path() -> Path:
     return home() / FILE
 
 
+def _private_group(gid: int) -> bool:
+    """Whether a file's group is the user's own: named after them, with nobody else in it."""
+    import grp
+    import pwd
+
+    try:
+        user, group = pwd.getpwuid(os.getuid()).pw_name, grp.getgrgid(gid)
+    except KeyError:  # a user or group this machine has no name for
+        return False
+    return group.gr_name == user and set(group.gr_mem) <= {user}
+
+
+def exposed(path: Path) -> bool:
+    """Whether other users of this machine can open a folder: its own permissions let them in, and so do those of
+    every folder above it. Permissions only; access control lists are not read."""
+    if os.name != "posix":
+        return False
+    path = Path(path).resolve()
+    try:
+        st = path.stat()
+        above = [p.stat() for p in path.parents]
+    except OSError:  # it does not exist yet, or a folder above can't be read
+        return False
+    if st.st_mode & 0o005 and all(p.st_mode & 0o001 for p in above):
+        return True
+    return bool(st.st_mode & 0o050) and not _private_group(st.st_gid) and all(
+        p.st_mode & 0o001 or (p.st_gid == st.st_gid and p.st_mode & 0o010) for p in above)
+
+
+_warned: set[str] = set()
+
+
+def _warn_exposed(config, p: Path) -> None:
+    """Name, once per command, each workspace folder (or results file) other users can open: built tasks and runs hold patient data."""
+    import shlex
+    import sys
+
+    cache = getattr(config.cache, "path", config.cache)  # a backend may have no folder
+    folders = [p.parent, *(Path(x) for x in (cache, config.tasks, config.runs, config.results) if x)]
+    found = []
+    for f in dict.fromkeys(folders):
+        if str(f) not in _warned and not any(x in f.parents for x in found) and exposed(f):
+            found.append(f)
+    _warned.update(map(str, folders))
+    if found:
+        names = " ".join(shlex.quote(str(f)) for f in found)
+        print(f"warning: other users of this machine can read your workspace, which may hold patient data. Close it: "
+              f"chmod go-rwx {names}", file=sys.stderr)
+
+
 def load(path: Path | None = None):
     """The workspace config, checked against its contract (`WorkspaceConfig`)."""
     from medomni.core.contracts import WorkspaceConfig, load as load_contract
@@ -41,7 +91,10 @@ def load(path: Path | None = None):
         where = f"set {ENV}, or write ~/.medomni/{FILE}" if path is None and not os.environ.get(ENV) else \
             f"write {p}"
         raise WorkspaceError(f"no workspace config at {p}; {where} (see Get started)")
-    return load_contract(p, WorkspaceConfig)
+    config = load_contract(p, WorkspaceConfig)
+    if path is None:
+        _warn_exposed(config, p)
+    return config
 
 
 DEFAULT = """\

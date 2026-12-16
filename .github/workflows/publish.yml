@@ -1,4 +1,4 @@
-# Publishes the package to PyPI when a release tag is pushed. PyPI trusts this workflow (trusted publishing), so no
+# Publishes the package to PyPI and creates the GitHub release when a release tag is pushed. PyPI trusts this workflow (trusted publishing), so no
 # token is stored: on PyPI, the project's publisher is this repository, this file and the environment `pypi`.
 name: publish
 
@@ -24,6 +24,8 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - name: The tag names the package's version
         run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
+      - name: The changelog has this version
+        run: sh release/notes.sh "${GITHUB_REF_NAME#v}"
       - run: uv build
       - name: The built package runs
         run: |
@@ -31,3 +33,20 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/env" dist/*.whl
           cd "$RUNNER_TEMP" && env/bin/medomni bench run --agent stand-in --set medomni-bench/first-run
       - run: uv publish
+
+  github:
+    needs: pypi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write  # to create the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Create the release from the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sh release/notes.sh "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "MedOmni ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"

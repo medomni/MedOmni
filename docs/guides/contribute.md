@@ -55,6 +55,16 @@ Every atom task of `medomni-bench/smoke-dummy` must finish with a run and no inf
 - **Data.** Never commit patient data, labels, per-record outputs from licensed datasets, keys or machine paths.
 - **Contracts.** A contract change and its docs change land together.
 - **Authors.** Every model card and task template lists its `authors`.
+- **Changelog.** A change that users notice adds a line to `CHANGELOG.md`, in the section of the next version.
+
+## Writing styles
+
+Write for the person or agent who will read it.
+
+| Reader | Used for | Style |
+|---|---|---|
+| A person | Docs, README, release notes, command help | Succinct. Short sentences, easy to read. |
+| A coding agent | `AGENTS.md`, briefs, handoffs, logs, ledgers | Complete and honest. Records the details. |
 
 ## Core contributors
 
@@ -83,7 +93,7 @@ core: allow the repository under a blocked prefix
 - **Body.** Optional. It says why the change was needed, wrapped at 72 characters, with no internal references.
 - **Trailers.** Only `Co-Authored-By`.
 - **Merges.** A pull request is squash-merged into one commit. There are no merge commits.
-- **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning. Pushing the tag publishes the package to PyPI.
+- **Releases.** A release is the tag `vX.Y.Z` on `main`, numbered by semantic versioning. Pushing the tag publishes the package to PyPI and creates the GitHub release. [Development pipeline](../project/development-pipeline.md) has the steps.
 
 ## What the checks run
 
@@ -109,5 +119,6 @@ It refuses a push that brings patient ids, key shapes, a data file outside a `te
 
 ## Where next
 
+- [Developer roadmap](../project/roadmap.md): every page for developers.
 - [Design principles](../learn/principles.md): what Core and the extension points are.
 - [Plug-ins](../learn/core/plugins.md): ship work that cannot be public.

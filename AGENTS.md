@@ -12,4 +12,13 @@ Key rules for coding agents working in this repository. The full guide is [Contr
 - **Decisions.** Log each design decision in the roadmap of the release it belongs to.
 - **Terms.** Use the names in [Concepts](docs/learn/concepts.md), in code, docs and messages.
 
-Read before changing anything: [Design principles](docs/learn/principles.md), [Architecture](docs/learn/architecture.md) and the [Reference](docs/reference/tasks.md) of the contract you touch.
+## Writing
+
+Before you write, ask who will read it.
+
+- **A person** (docs, README, release notes, command help): be succinct. Use short sentences and everyday words. Put the point first.
+- **A coding agent** (`AGENTS.md`, briefs, handoffs, logs, ledgers): be complete and honest. Record the details, including what failed and what was not checked.
+
+## Read first
+
+Every developer page is linked from the [Developer roadmap](docs/project/roadmap.md). Read before changing anything: [Design principles](docs/learn/principles.md), [Architecture](docs/learn/architecture.md) and the [Reference](docs/reference/tasks.md) of the contract you touch.

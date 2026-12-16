@@ -43,6 +43,8 @@ markdown_extensions:
   - def_list
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.snippets:  # docs/release-notes.md shows CHANGELOG.md
+      check_paths: true
 
 validation:
   anchors: warn
@@ -77,6 +79,7 @@ nav:
           - Commands: cli/index.md
           - Python API: api/index.md
   - Develop MedOmni:
+      - Developer roadmap: project/roadmap.md
       - Design:
           - Design principles: learn/principles.md
           - Architecture: learn/architecture.md
@@ -99,5 +102,7 @@ nav:
           - Add an encoder: guides/add-an-encoder.md
       - Project:
           - Product plan: project/product-plan.md
+          - Development pipeline: project/development-pipeline.md
       - Reference:
           - Audit: reference/audit.md
+  - Release notes: release-notes.md

@@ -1,6 +1,6 @@
 # Contributing to MedOmni
 
-MedOmni is developed in the open, in this repository. The full guide is [Contribute](docs/guides/contribute.md); these are the key rules.
+MedOmni is developed in the open, in this repository. Start at the [Developer roadmap](docs/project/roadmap.md), which links to every developer page. The full guide is [Contribute](docs/guides/contribute.md); these are the key rules.
 
 - **How a change lands.** The MedOmni team pushes to the repository. Everyone else opens a pull request; the checks run, and a team member reviews and squash-merges it.
 - **What a contribution changes.** An agent, a dataset, a task or an encoder. For a change to Core or a contract, open an issue first. Work that cannot be public goes in a plug-in package.

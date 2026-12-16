@@ -4,7 +4,7 @@ From install to a scored run in two commands, with no licence, no key and no Doc
 
 ## 1. Install
 
-Python 3.11 or later.
+Python 3.11 or later. To run your own agent in step 4, use Python 3.12 or later.
 
 ```bash
 pip install medomni

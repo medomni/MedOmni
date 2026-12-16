@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from medomni.core import workspace
+from medomni.core.loading import dataset_packages, find_package
 
 
 def connect(dataset: str, path: str, stream=None) -> int:
@@ -17,6 +18,11 @@ def connect(dataset: str, path: str, stream=None) -> int:
     if not raw.is_absolute() or not raw.is_dir():
         print(f"{path}: give the full path of a folder that exists" if raw.is_absolute() and not raw.exists() else
               f"{path} is not an absolute path to a folder", file=stream)
+        return 1
+    try:
+        find_package(dataset)
+    except FileNotFoundError:
+        print(f"no dataset package '{dataset}' (there are: {', '.join(sorted(p.name for p in dataset_packages()))})", file=stream)
         return 1
     workspace.ensure(stream)
     cfg = workspace.config_path()

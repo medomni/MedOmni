@@ -6,6 +6,7 @@ For a new openly licensed dataset, such as VitalDB, read by MedOmni's builder, `
 
 - The dataset's license allows redistribution of samples (for example CC BY 4.0).
 - Its recordings map to existing families. See [Families](../reference/families.md).
+- You work in a clone of MedOmni. [Get started](../get-started.md) shows how to clone.
 
 ## Steps
 

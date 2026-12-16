@@ -13,7 +13,7 @@ A YAML file, `template.yaml`, that states:
 
 - **targets**: one or more, each naming a label from the dataset's library and its metric, and optionally its own question
 - **input**: the tables and families the proposal named, kept as a record; the evidence is the patient's whole record minus the targets' guards
-- **evidence**: the evidence variants; v0.3.0 builds `default` only
+- **evidence**: the evidence variants; only `default` is built
 - **agent**: what an agent needs to run the task:
     - **statement**: the clinical question, which opens every atom task's instruction
     - **instruction**: the template's own paragraph on the prediction time

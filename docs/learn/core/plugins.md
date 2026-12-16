@@ -124,7 +124,7 @@ Pieces that are Python code register one entry point each, in the group for thei
 | `medomni.metrics` | A metric a target may name | Bench's scorer |
 
 - Bench, Perception and Studio register their own pieces in the same groups, such as Bench's four built-in arms and Studio's builder, `medomni-v1`.
-- In v0.3.0, `medomni.runners` and `medomni.metrics` hold only MedOmni's own pieces: the agent runner, and `auc`, `qwk` and `mae`.
+- `medomni.runners` and `medomni.metrics` hold only MedOmni's own pieces for now: the agent runner, and `auc`, `qwk` and `mae`.
 
 ### How MedOmni loads them
 

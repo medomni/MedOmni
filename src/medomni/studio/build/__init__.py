@@ -169,7 +169,7 @@ def run_checks(pair_id: str, ws=None, arm_names=None) -> list[str]:
     pair, tree, cache = load_pair(pair_id), _tree(ws), cache_mod.of(ws)
     folder = layout.content_dir(tree, pair_id)
     if not (folder / "content.json").is_file():
-        return [f"{pair_id}: nothing built yet; run `medomni studio task build {pair_id}`"]
+        return [f"{pair_id}: nothing built yet; run `medomni studio task build {pair_id}`, or `--set <benchmark>/<set>` for a whole set"]
     meta = json.loads((folder / "content.json").read_text(encoding="utf-8"))
     drawn = [a["subject"] for a in meta["atoms"]]
     _, events_path = _dataset_events(pair, ws, cache)

@@ -4,12 +4,12 @@ The task template, the built files, the config hash, and the benchmarks and thei
 
 Format: task template, `src/medomni/studio/schemas/task-template.schema.json`, read by `medomni-v1`. The cohort fields are in [Recipes](recipes.md#cohort-file).
 
-## Tasks in v0.3.0
+## Available tasks
 
 One folder per template in `studio/datasets/<dataset>/tasks/`, with its cohorts.
 
 - 30 templates on credentialed data: 15 on AI-READI, 9 on MIMIC-IV, 6 on BDSP
-- 3 templates on VitalDB, on open data
+- 5 templates on VitalDB, on open data
 - an `n20` cohort for every template, and a `ladder` cohort for the 5 templates of the modality ladder, whose rungs are in each template's `arms/modality-ladder.yaml`
 
 ## Task template
@@ -23,7 +23,7 @@ One folder per template in `studio/datasets/<dataset>/tasks/`, with its cohorts.
 | `authors` | yes | Who wrote the template: name and GitHub handle for each. |
 | `targets` | yes | One or more. Each has a `name`, a `label` from the dataset's library, and its `metric`: `auc`, `qwk` or `mae`. An optional `question` replaces the label's. |
 | `input` | yes | The tables and families the proposal named. A record only: the evidence is the patient's whole record minus the targets' guards. |
-| `evidence` | no | The evidence variants: `[default]` (default). v0.3.0 builds only `default` and refuses `<template>:full@<cohort>`. |
+| `evidence` | no | The evidence variants: `[default]` (default). Build accepts only `default` and refuses `<template>:full@<cohort>`. |
 | `exclude` | no | Codes or fields the proposal asked to remove. A record only, like `input`. |
 | `agent` | yes | What an agent needs to run the task: the four fields below. |
 | `agent.statement` | yes | The clinical question alone. Every atom task's instruction opens with it. |
@@ -108,7 +108,7 @@ Contract: task set, `src/medomni/core/contracts/schemas/task-set.schema.json`.
 | Task set | Data | Arms | Holds |
 |---|---|---|---|
 | `medomni-bench/first-run` | Dummy data | `no-perception` | Three templates at `n20`, for the first run in [Get started](../get-started.md). |
-| `medomni-bench/smoke-dummy` | Dummy data | `encoders` | One pair per template, on generated data. |
+| `medomni-bench/smoke-dummy` | Dummy data | `encoders` | One pair per template, on generated data. It does not build in 0.3.3. |
 | `medomni-bench/vitaldb-v2` | VitalDB | `encoders`, `no-perception` | The 5 VitalDB templates at `n20`. The three from v0.3.0 are at version 2: they predict at the end of the case, and the creatinine task keeps its pre-op values. |
 | `medomni-bench/v1` | AI-READI, MIMIC-IV, BDSP | `encoders`, `no-perception` | The 30 credentialed templates at `n20`. |
 | `medomni-bench/modality-ladder` | AI-READI, MIMIC-IV, BDSP | `modality-ladder` | The 5 ladder templates at their `ladder` cohort. |

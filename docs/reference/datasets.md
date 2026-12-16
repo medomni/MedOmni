@@ -1,13 +1,13 @@
 # Datasets
 
-Every dataset v0.3.0 builds tasks from, with how to get access and what its policy allows, and the fields of a dataset package.
+Every dataset MedOmni builds tasks from, with how to get access and what its policy allows, and the fields of a dataset package.
 
 Contracts: dataset config, `dataset-config.schema.json`, and dataset policy, `dataset-policy.schema.json`, in `src/medomni/core/contracts/schemas/`. Each dataset has one package, in `studio/datasets/<dataset>/`, which MedOmni's builder, `medomni-v1`, reads with its own stricter `v1-dataset-config.schema.json`, in `src/medomni/studio/schemas/`.
 
 !!! note "Not legal advice"
     Each policy summarises the data owner's license and data use agreement. You are responsible for following your agreement. Before a run, Bench checks the agent's route against the policy of each dataset in the task set, but it cannot check a route's conditions for you.
 
-## Datasets in v0.3.0
+## Available datasets
 
 | Dataset | Access | License | What may be published | Routes |
 |---|---|---|---|---|
@@ -163,7 +163,7 @@ Two more hooks are found by their names, and no reader runs them:
 - `views`, which the [evidence rules](recipes.md#evidence-file) name: it gives the forms the agent reads. When the package has `verify.unit_files`, it may also define `dummy_unit(path, rng)`, which writes one unit's file for dummy data.
 - `download`, at `hooks/download.py`: it tells `medomni studio download-list` where the dataset's files come from. `index_files()` gives the index tables to fetch first, and `files(raw_root, params, rows)` the files of the source population's patients, chosen from those tables. Each entry is a source, the path in your copy, and how to fetch it: `file`, `folder` or `gunzip`. A package with no `download` hook is listed by its `tree` patterns.
 
-The hooks in v0.3.0:
+The hooks:
 
 | Dataset | Hook | Does |
 |---|---|---|

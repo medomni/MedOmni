@@ -1,6 +1,6 @@
 # Encoders
 
-The model card fields and every encoder in v0.3.0. [Encoders](../learn/perception/encoders.md) explains the encoder folder, images and the check.
+The model card fields and every encoder. [Encoders](../learn/perception/encoders.md) explains the encoder folder, images and the check.
 
 ## Model card
 
@@ -27,7 +27,7 @@ Contract: model card, `src/medomni/core/contracts/schemas/model-card.schema.json
 
 A model card has no extra keys, its family exists, and an encoder never returns a label outside its declared vocabulary.
 
-## Encoders in v0.3.0
+## Available encoders
 
 44 encoders. Each is built as an image on your machine with `medomni dev perception check`; see [Check and freeze](../learn/perception/encoders.md#check-and-freeze).
 

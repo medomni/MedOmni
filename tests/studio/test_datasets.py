@@ -250,3 +250,8 @@ def test_bedside_numerics_are_cut_at_the_prediction_time(tmp_path):
 def test_a_numerics_table_with_nothing_before_the_cutoff_is_not_staged(tmp_path):
     rel = _numerics(tmp_path)
     assert hook("mimic-iv", "views").crop_file(rel, tmp_path, {}, "2149-12-31 00:00:00") is None
+
+
+def test_connect_refuses_a_name_with_no_package(tmp_path, capsys):
+    assert connect_data.connect("vitldb", str(tmp_path)) == 1
+    assert "vitaldb" in capsys.readouterr().out

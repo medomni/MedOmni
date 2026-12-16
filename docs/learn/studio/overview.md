@@ -15,7 +15,7 @@ Studio holds MedOmni's task builder, `medomni-v1`, with its inputs: the [dataset
 ```bash
 medomni studio data new my-dataset                     # a dataset package to fill in
 medomni studio data check mimic-iv                     # the package and your copy
-medomni studio task new vitaldb_my-task --dataset vitaldb   # a template and an n20 cohort to fill in
+medomni studio task new my-task --dataset vitaldb           # a template and an n20 cohort to fill in
 medomni studio task build --set medomni-bench/v1       # build a published set, or name one <template>@<cohort>
 medomni studio task check --set medomni-bench/v1       # the correctness checks on what was built
 ```
@@ -32,7 +32,7 @@ With Studio removed, anyone can still run an agent on a built task set, score it
 
 Every Studio tool is one of six kinds. Each kind has one interface, so a new tool of that kind works with the same commands.
 
-| Kind | Does | In v0.3.0 |
+| Kind | Does | Tools |
 |---|---|---|
 | **survey** | Reports what a dataset has: codes, families, time spans, counts. Reads the event table. | The dataset survey, the target census |
 | **propose** | Makes content for a pull request: task proposals from clinicians, and the files people write by hand. | Intake form and task catalogue, the relevance table scoring reads |
@@ -52,7 +52,7 @@ A task proposal moves through four states, recorded in its file:
 
 A change to a frozen template is a new proposal, and raises the [version](tasks.md#version) of each of its cohorts.
 
-## Commands in v0.3.0
+## Commands
 
 ```bash
 medomni studio survey mimic-iv                     # codes, families, time spans and counts

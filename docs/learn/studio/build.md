@@ -76,7 +76,7 @@ Both are written to the build manifest, and both are hashes and counts only.
 
 The evidence of each patient is the whole record up to the prediction time, minus the guards of every target. The template's `input` and `exclude` do not narrow it: they record what the task's proposal asked for.
 
-v0.3.0 builds one evidence variant, `default`. Build refuses a pair written `<template>:full@<cohort>`.
+Build makes one evidence variant, `default`. Build refuses a pair written `<template>:full@<cohort>`.
 
 ## Where it lives
 

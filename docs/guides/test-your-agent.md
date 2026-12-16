@@ -16,7 +16,6 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 | Task set | Holds | Arms |
 |---|---|---|
 | `medomni-bench/first-run` | Three templates on generated data: the first run, with no licence and no key. | `no-perception` |
-| `medomni-bench/smoke-dummy` | One pair per template, on generated data: checks that the pipeline works. | `encoders` |
 | `medomni-bench/v1` | The credentialed templates. | `encoders`, `no-perception` |
 | `medomni-bench/vitaldb-v2` | The VitalDB templates, on an open dataset. | `encoders`, `no-perception` |
 | `medomni-bench/modality-ladder` | The ladder templates at their ladder cohort. | `modality-ladder` |
@@ -55,7 +54,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
     | `kind` | The kind of intelligence: `agent`. |
     | `name` | The agent's name, as records show it. |
     | `model` | The model to request. |
-    | `route` | `local` for a model served on your machine, `cloud` for a provider's API. Bench refuses a run on a route a dataset's policy denies, and prints the conditions of a `conditional` route, which you must meet; see [Datasets](../reference/datasets.md#datasets-in-v030). |
+    | `route` | `local` for a model served on your machine, `cloud` for a provider's API. Bench refuses a run on a route a dataset's policy denies, and prints the conditions of a `conditional` route, which you must meet; see [Datasets](../reference/datasets.md#available-datasets). |
     | `runner` | Optional: a runner other than the kind's own. MedOmni's tests use `runner: replay`. |
     | `settings` | What the runner reads. For the agent runner, on Harbor, the fields below; the runner checks them. |
     | `settings.scaffold` | The Harbor agent that drives the model. |
@@ -74,7 +73,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
     medomni bench run --agent my-agent.yaml --set medomni-bench/v1 --arm encoders --arm no-perception
     ```
 
-    Without `--arm`, it runs every arm the set lists. `medomni bench run` first checks the built tasks; [Runs](../learn/bench/runs.md) explains the checks. Each call is a new run. While it runs, it prints one line with the number of finished and failed atom tasks; for a detailed live view, run `medomni studio progress <run>` beside it.
+    Without `--arm`, it runs every arm the set lists. `medomni bench run` first checks the built tasks; [Runs](../learn/bench/runs.md) explains the checks. Each call is a new run. While it runs, it prints one line with the number of finished and failed atom tasks; for a detailed live view, run `medomni studio progress <run>` beside it, with the run name it prints at the start.
 
 3. Score:
 

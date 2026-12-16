@@ -1,6 +1,6 @@
 # Architecture
 
-MedOmni v0.3.0 in five views:
+MedOmni in five views:
 
 - the repository layout
 - who uses it ([C4](https://c4model.com) C1)
@@ -62,7 +62,7 @@ MedOmni/
 
 ## Context (C1)
 
-![C1: MedOmni v0.3.0 in context](../assets/c1-context.drawio.svg)
+![C1: MedOmni in context](../assets/c1-context.drawio.svg)
 
 - **Benchmark designer**: builds a benchmark from licensed data with Studio and shares it, or rebuilds a published one, runs an agent on it with Bench and reads the scores.
 - **Contributor**: adds an agent, a dataset, a task or an encoder through its extension point, and proposes and reviews tasks in Studio.

@@ -21,7 +21,7 @@ SHIPPED_LIST = "docs/reference/encoders.md"
 def shipped(repo: Path) -> list[str]:
     """The encoder ids the Encoders reference page lists under 'Encoders in v0.3.0'."""
     text = (Path(repo) / SHIPPED_LIST).read_text(encoding="utf-8")
-    section = text.split("## Encoders in v0.3.0", 1)[1].split("\n## ", 1)[0]
+    section = text.split("## Available encoders", 1)[1].split("\n## ", 1)[0]
     return sorted(set(re.findall(r"`([a-z0-9-]+__[a-z0-9-]+)`", section)))
 
 

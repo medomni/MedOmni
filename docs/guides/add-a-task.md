@@ -2,13 +2,19 @@
 
 For a task on a supported dataset, using labels and families MedOmni already has, or labels you add to the dataset's library.
 
+## Before you start
+
+`medomni studio task new` needs a clone of MedOmni, or [your own plug-in package](../learn/core/plugins.md), to write into. [Get started](../get-started.md) shows how to clone.
+
 ## Steps
 
 1. Create the template and a first cohort:
 
     ```bash
-    medomni studio task new vitaldb_my-task --dataset vitaldb
+    medomni studio task new my-task --dataset vitaldb
     ```
+
+    The task's full name is `vitaldb_my-task`.
 
 2. Fill in `template.yaml`: the targets with each one's label and metric, the input, and the `agent` block with the statement, the prediction-time paragraph, environment and submission path. Give each label a `question`, or give the target its own. The agent sees the patient's whole record minus the labels' guards, so do not list leaking evidence again. The fields are in [Tasks reference](../reference/tasks.md#task-template).
 3. Write a cohort in `cohorts/`: source population, prediction time, requirements and cohort selection (`select`). Add its test patients. See [Recipes reference](../reference/recipes.md#cohort-file).
@@ -18,8 +24,6 @@ For a task on a supported dataset, using labels and families MedOmni already has
     medomni studio preview vitaldb_my-task@n20
     medomni studio task build vitaldb_my-task@n20
     ```
-
-5. Open a pull request with the template folder.
 
 ## Check
 

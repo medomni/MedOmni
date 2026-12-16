@@ -5,7 +5,7 @@ The ideas behind MedOmni. Each entry links to the page with the details.
 ## Projects
 
 **Project**
-:   A part of MedOmni with its own package, content folder, command and docs section. v0.3.0 has three: Bench, Perception and Studio. Bench and Perception depend on Core and not on each other; Studio may also use them.
+:   A part of MedOmni with its own package, content folder, command and docs section. There are three: Bench, Perception and Studio. Bench and Perception depend on Core and not on each other; Studio may also use them.
 
 **Core**
 :   What every project uses: the contracts, the `medomni` command, plug-in loading, dataset loading, families, the cache, the built-task contract and the testing kit. Projects register with it; it imports none of them. Only the MedOmni team changes it. See [Architecture](architecture.md).
@@ -69,7 +69,7 @@ The ideas behind MedOmni. Each entry links to the page with the details.
 :   The results of slow steps, kept only to save time: a build with no cache gives the same atom tasks. See [Cache](core/cache.md).
 
 **Intelligence**
-:   The system being evaluated, with a kind. v0.3.0 has one kind, `agent`: a scaffold driving a model, described in an agent config. Records name it as `intelligence: {kind, name}`. See [Runs](bench/runs.md).
+:   The system being evaluated, with a kind. There is one kind, `agent`: a scaffold driving a model, described in an agent config. Records name it as `intelligence: {kind, name}`. See [Runs](bench/runs.md).
 
 **Arm**
 :   One way of giving the same tasks to the intelligence, compared side by side, as in a clinical trial: with encoders, without them, or adding input families rung by rung. A builder implements what the arm hides or shows; Bench implements what the run attaches. See [Runs](bench/runs.md#arms).

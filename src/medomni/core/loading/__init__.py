@@ -72,7 +72,8 @@ def verify(config, readers, raw_root: Path, package: Path | None = None) -> None
         elif kind == "hook" and package is not None:
             missing += [f for f in hooks.inputs(package, o.hook, raw_root, o.params) if not (raw_root / f).exists()]
     if missing:
-        raise LoadError(f"verify: missing {len(missing)} listed file(s): {', '.join(sorted(missing))}")
+        raise LoadError(f"verify: missing {len(missing)} listed file(s): {', '.join(sorted(missing))}. "
+                        "`medomni studio download-list <dataset>` lists what to download")
     unknown = sorted(set(config.verify) - set(VERIFY))
     if unknown:
         raise LoadError(f"verify: unknown check {', '.join(unknown)} (known: {', '.join(VERIFY)})")

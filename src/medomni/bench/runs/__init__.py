@@ -186,6 +186,8 @@ def preflight(tree: Path, task_set, arms: list[str], route: str | None = None, s
         problems += refused
         for c in conditions:
             print(f"condition: {c}", file=stream or sys.stdout)
+        if conditions and getattr(task_set, "data", None) == "dummy":
+            print("These conditions are for real data. On the generated data this set makes, you need none of them.", file=stream or sys.stdout)
     if problems:
         raise RunError(f"{len(problems)} problem(s) in the built tasks; nothing ran. If the set is not built yet, build it "
                        f"first: `medomni studio task build --set <benchmark>/<set>`\n  " + "\n  ".join(problems[:20]))
@@ -221,6 +223,7 @@ def run(set_name: str, agent_name: str, arms: list[str] | None = None, ws=None, 
         for variant in sorted({v for e in task_set.tasks for v in layout.variants(tree, e.task, arm.name)}, key=lambda v: v or ""):
             job = Job(ws, set_name, agent, arm, variant)
             runner.prepare(job)
+            print(f"{job.name}: started", file=stream)
             runner.run(job)
             runner.collect(job)
             print(f"{job.name}: done", file=stream)

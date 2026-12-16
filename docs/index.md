@@ -37,7 +37,7 @@ MedOmni respects the data use agreement of every dataset it supports. No patient
 
 - **Encoders:** models that read one kind of medical data for an agent.
 - **Plug-in packages:** your own package for tasks and datasets that cannot be public.
-- **Dummy data:** generated records, so every command can be tried without a licence.
+- **Dummy data:** generated records, so you can do your first run without a licence.
 
 ## Where next
 

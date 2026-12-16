@@ -134,7 +134,7 @@ class Harness:
         if shutil.which("harbor") is None:
             shutil.rmtree(job.folder, ignore_errors=True)  # nothing ran: leave no empty run folder
             raise RuntimeError("this agent runs in Harbor, and the `harbor` command isn't installed here. Install it "
-                               "(`pip install harbor`) and make sure Docker is running; see the Test your agent guide")
+                               "(`pip install harbor`, on Python 3.12 or later) and make sure Docker is running; see the Test your agent guide")
         require_services(job.arm)
         subprocess.run(["harbor", "run", "-c", str(job.folder / "job.yaml")], check=True)
 

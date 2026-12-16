@@ -26,7 +26,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 ## Before you start
 
 - [Get started](../get-started.md) working end to end on `medomni-bench/first-run`.
-- Docker running, and Harbor installed: `pip install harbor`. Harbor runs the agent on each task in a container.
+- Docker running, and Harbor installed: `pip install harbor`, on Python 3.12 or later. Harbor runs the agent on each task in a container.
 - The task set built from your data. See [Rebuild a task set](rebuild-a-task-set.md).
 
 ## Steps

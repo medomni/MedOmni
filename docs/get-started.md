@@ -43,7 +43,7 @@ To see what was built, open one task's `instruction.md` under `~/.medomni/tasks/
 
 ## 4. Run your own agent
 
-Your agent needs a model (a local model server, or an API key for a model provider), Docker, where each task runs, and Harbor, which runs the agent (`pip install harbor`).
+Your agent needs a model (a local model server, or an API key for a model provider), Docker, where each task runs, and Harbor, which runs the agent (`pip install harbor`, on Python 3.12 or later).
 
 Write an agent config and set your model in it. See [Test your agent](guides/test-your-agent.md) for every field.
 

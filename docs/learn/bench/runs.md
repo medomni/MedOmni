@@ -92,7 +92,7 @@ A prediction record is one answer for one target of one atom task: `run_id`, `at
 - `src/medomni/bench/runs/assets/harbor/`: the Harbor runner's job config
 - `src/medomni/bench/runs/routes.py`: the route check
 - `src/medomni/perception/sidecar/`: the perception service, with its call budget, family filter and call log; Perception owns it
-- `bench/agents/`: contributed agent configs
+- `bench/agents/`: built-in agent configs
 - your workspace: the run folders and the results file
 
 ## Where next

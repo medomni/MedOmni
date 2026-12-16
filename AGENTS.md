@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Key rules for coding agents working in this repository. The full guide is [Contribute](docs/guides/contribute.md).
+Key rules for coding agents working in this repository. The full rules are in the [Development pipeline](docs/project/development-pipeline.md) pages.
 
 - **Data.** Never commit patient data, labels, per-record outputs from licensed datasets, keys or machine paths.
 - **Private folder.** Internal work goes in `private/`, which git ignores. Never commit it, and never copy from it into the repository.

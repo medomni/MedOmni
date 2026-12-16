@@ -45,7 +45,7 @@ Studio defines its own formats. `medomni dev contracts check` checks them, and r
 
 Contracts follow the MedOmni release, such as v0.3.0. They have no version numbers of their own.
 
-- A contract changes only in a minor release (v0.3 to v0.4), never in a patch release.
+- A patch release may only add to a contract, such as a new optional field. Any other change waits for a minor release (v0.3 to v0.4). See [Releases](../../project/releases.md).
 - Every change is listed in the changelog, with what to do about it.
 - Files from the previous minor release still load, with a warning.
 - Files that MedOmni writes, such as built tasks and result records, record the release that wrote them.
@@ -78,4 +78,4 @@ It validates every contract file in the repository and in the installed plug-in 
 ## Where next
 
 - [Families](families.md): the registry both projects share.
-- [Extend MedOmni](../extend.md): what you can add, and the contract each piece follows.
+- [Plug-ins](plugins.md#what-a-package-can-add): what you can add, and how each piece is checked.

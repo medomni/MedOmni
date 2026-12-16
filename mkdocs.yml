@@ -80,6 +80,14 @@ nav:
           - Python API: api/index.md
   - Develop MedOmni:
       - Developer roadmap: project/roadmap.md
+      - Contribute:
+          - guides/contribute.md
+          - Add an encoder: guides/add-an-encoder.md
+      - Development pipeline:
+          - project/development-pipeline.md
+          - Commits: project/commits.md
+          - Pull requests: project/pull-requests.md
+          - Releases: project/releases.md
       - Design:
           - Design principles: learn/principles.md
           - Architecture: learn/architecture.md
@@ -96,13 +104,8 @@ nav:
           - Perception:
               - Encoders: learn/perception/encoders.md
               - Gateway: learn/perception/gateway.md
-      - Contribute:
-          - Contribute: guides/contribute.md
-          - Extend MedOmni: learn/extend.md
-          - Add an encoder: guides/add-an-encoder.md
       - Project:
           - Product plan: project/product-plan.md
-          - Development pipeline: project/development-pipeline.md
       - Reference:
           - Audit: reference/audit.md
   - Release notes: release-notes.md

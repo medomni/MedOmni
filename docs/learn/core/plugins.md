@@ -1,6 +1,6 @@
 # Plug-ins
 
-A plug-in package is an outside Python package, named `medomni-<name>`, that adds agents, datasets, tasks, benchmarks, encoders, arms, task builders, Studio tools or family converters without a pull request. Use one when the work should stay in your repository, for example tasks on data that cannot leave your institution. [Extend MedOmni](../extend.md) compares it with the other ways to add things.
+A plug-in package is an outside Python package, named `medomni-<name>`, that adds agents, datasets, tasks, benchmarks, encoders, arms, task builders, Studio tools or family converters without a pull request. Use one when the work should stay in your repository, for example tasks on data that cannot leave your institution. [Contribute](../../guides/contribute.md) compares it with a pull request.
 
 ## Content folder
 
@@ -58,6 +58,21 @@ medomni plugins --check
 ```
 
 It reads every installed piece, checks it, and lists each package with what it adds and any errors. With `--check` it also runs [the testing kit](#the-testing-kit). It exits with an error when anything fails.
+
+## What a package can add
+
+| Piece | Start with | Check with |
+|---|---|---|
+| A dataset | `medomni studio data new` | `medomni studio data check` |
+| A task | `medomni studio task new` | `medomni studio task check` |
+| An encoder | `medomni dev perception new` | `medomni dev perception check` |
+| A benchmark | A card and its task sets in `bench/benchmarks/<benchmark>/` | `medomni studio task check --set <benchmark>/<set>` |
+| An arm | [Arms](../bench/runs.md#arms) | `medomni studio task build --set <benchmark>/<set>`, on a set that lists it |
+| A task builder | [Write your own builder](built-tasks.md#write-your-own-builder) | `medomni bench run --set <benchmark>/<set>`, on what it builds |
+| A cache backend | [Backends](cache.md#backends) | `medomni cache build <dataset>` |
+| A Studio tool | Its kind's interface | `medomni dev studio check` |
+
+A package cannot add a metric or a runner yet, or give the agent tools beyond the perception service.
 
 ## The testing kit
 
@@ -126,5 +141,4 @@ Pieces that are Python code register one entry point each, in the group for thei
 
 ## Where next
 
-- [Extend MedOmni](../extend.md): every way to add to MedOmni.
-- [Contribute](../../guides/contribute.md): pull requests and the rules for contributors.
+- [Contribute](../../guides/contribute.md): what you can add, and where it can live.

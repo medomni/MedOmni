@@ -46,13 +46,13 @@ Once the check passes, publish the task so that others can rebuild it. You publi
 
 | Route | For | How |
 |---|---|---|
-| Pull request | A task on openly licensed data | Open a pull request on the MedOmni repository. See [Contribute](contribute.md). |
+| Pull request | A task on openly licensed data | Open a pull request on the MedOmni repository. See [Pull requests](../project/pull-requests.md). |
 | Plug-in package | A task on licensed or private data, or a benchmark of your own | Ship your own `medomni-<name>` package. See [Plug-ins](../learn/core/plugins.md). |
 
 A published task is listed in a task set of its benchmark. [Tasks](../learn/studio/tasks.md) explains versions, hashes and task sets.
 
 ## Where next
 
-- [Contribute](contribute.md): pull requests, plug-in packages and how MedOmni is developed.
+- [Contribute](contribute.md): what else you can add.
 - [Tasks reference](../reference/tasks.md): the task template contract.
 - [Recipes reference](../reference/recipes.md): the cohort, label and evidence fields.

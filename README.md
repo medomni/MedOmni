@@ -28,7 +28,7 @@ MedOmni is a shared Core with projects built on it. Each project depends on Core
 | **Studio** | The rest of the workflow: survey a dataset, preview and select cohorts, build tasks, and audit them. | `medomni studio` |
 | **Core** | What every project shares: the contracts, the `medomni` command, plug-in loading, dataset loading, the cache and the testing kit. | `medomni` |
 
-Anyone can add a dataset, an encoder, a task or an agent without changing Core: by pull request, or as a plug-in package in their own repository. See [Contributing](CONTRIBUTING.md).
+Anyone can add a dataset, an encoder or a task without changing Core: by pull request, or as a plug-in package in their own repository. See [Contributing](CONTRIBUTING.md).
 
 ## Data use and patient privacy
 

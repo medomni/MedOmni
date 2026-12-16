@@ -38,10 +38,10 @@ medomni studio data check my-dataset
 
 It checks the package's files and policy, writes and loads its dummy data, and checks that every code is in `codes.csv`.
 
-Submit it as a pull request, or ship it in your own plug-in package. [Contribute](contribute.md) covers both.
+Submit it as a [pull request](../project/pull-requests.md), or ship it in your own [plug-in package](../learn/core/plugins.md).
 
 ## Where next
 
-- [Contribute](contribute.md): pull requests, plug-in packages and how MedOmni is developed.
+- [Contribute](contribute.md): what else you can add.
 - [Add a task](add-a-task.md): a template and cohort on the new dataset.
 - [Datasets reference](../reference/datasets.md): every field of a dataset package.

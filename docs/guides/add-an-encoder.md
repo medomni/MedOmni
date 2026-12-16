@@ -52,10 +52,10 @@ medomni dev perception check perception/encoders/<family>/<encoder>
 
 It validates the model card with `medomni dev contracts check`, checks the Dockerfile's torch installs against the list, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: it runs the image on the test data and compares the responses with `expected.json`. See [Check and freeze](../learn/perception/encoders.md#check-and-freeze). GPU encoders may run on a self-hosted runner.
 
-Submit it as a pull request, or ship it in your own plug-in package. [Contribute](contribute.md) covers both.
+Submit it as a [pull request](../project/pull-requests.md), or ship it in your own [plug-in package](../learn/core/plugins.md).
 
 ## Where next
 
-- [Contribute](contribute.md): pull requests, plug-in packages and how MedOmni is developed.
+- [Contribute](contribute.md): what else you can add.
 - [Encoders](../learn/perception/encoders.md): how an encoder is checked, recorded and served.
 - [Encoders reference](../reference/encoders.md): the model card fields.

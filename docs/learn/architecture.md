@@ -116,7 +116,7 @@ Gateway and encoder images are tagged with the MedOmni release that built them. 
 
 The projects meet in contracts: Studio's builder writes built tasks that Bench reads, and Bench starts Perception's perception service through the `medomni.services` entry point and talks to it only through the Gateway API. Bench imports no Perception code and no Studio code.
 
-Contributors and plug-in packages add agents, datasets, tasks and encoders to the projects; [Extend MedOmni](extend.md) lists each extension point with its template and check.
+Contributors add datasets, tasks and encoders to the projects. [Plug-ins](core/plugins.md#what-a-package-can-add) lists everything a package can add, with its check.
 
 ## How Core finds the projects
 

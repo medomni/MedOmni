@@ -72,7 +72,7 @@ The other arms give the agent encoders, which run as images on your machine. See
 
 ## Work on MedOmni itself
 
-To change MedOmni, clone it and install the clone instead. See [Contribute](guides/contribute.md).
+To change MedOmni, clone it and install the clone instead. See [Developer roadmap](project/roadmap.md).
 
 ```bash
 git clone https://github.com/medomni/MedOmni medomni && cd medomni && uv sync

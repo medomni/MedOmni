@@ -1,0 +1,28 @@
+{#-
+  Material for MkDocs 9.5.39's partials/tabs.html, plus the institute logos.
+-#}
+{% import "partials/tabs-item.html" as item with context %}
+<nav class="md-tabs" aria-label="{{ lang.t('tabs') }}" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      {% for nav_item in nav %}
+        {{ item.render(nav_item) }}
+      {% endfor %}
+    </ul>
+    <div class="tabs-logos" aria-label="Participating institutes">
+      <img src="{{ 'assets/institutes/griffith.png' | url }}" alt="Griffith University" title="Griffith University">
+      <img src="{{ 'assets/institutes/aionic.svg' | url }}" alt="Aionic Labs" title="Aionic Labs">
+      <img src="{{ 'assets/institutes/ucla.png' | url }}" alt="University of California, Los Angeles" title="University of California, Los Angeles">
+      <img src="{{ 'assets/institutes/emory.png' | url }}" alt="Emory University" title="Emory University">
+      <img src="{{ 'assets/institutes/stanford.png' | url }}" alt="Stanford University" title="Stanford University">
+      <img src="{{ 'assets/institutes/eth.png' | url }}" alt="ETH Zurich" title="ETH Zurich">
+      <img src="{{ 'assets/institutes/tue.png' | url }}" alt="Eindhoven University of Technology" title="Eindhoven University of Technology">
+      <img src="{{ 'assets/institutes/gchf.png' | url }}" alt="Gold Coast Hospital Foundation" title="Gold Coast Hospital Foundation">
+      <img src="{{ 'assets/institutes/ntu.png' | url }}" alt="Nanyang Technological University" title="Nanyang Technological University">
+      <img src="{{ 'assets/institutes/singhealth.png' | url }}" alt="SingHealth" title="SingHealth">
+      <img src="{{ 'assets/institutes/dukenus.png' | url }}" alt="Duke-NUS Medical School" title="Duke-NUS Medical School">
+      <img src="{{ 'assets/institutes/nus.png' | url }}" alt="National University of Singapore" title="National University of Singapore">
+      <img src="{{ 'assets/institutes/sgh.png' | url }}" alt="Singapore General Hospital" title="Singapore General Hospital">
+    </div>
+  </div>
+</nav>

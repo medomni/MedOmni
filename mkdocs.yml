@@ -1,13 +1,14 @@
 site_name: MedOmni
-site_description: A benchmark for medical multimodal agents
-site_url: https://medomni.ai/
+site_description: The infrastructure for benchmarking medical intelligence
+site_url: https://medomni.ai/docs/
 repo_url: https://github.com/medomni/MedOmni
 repo_name: medomni/MedOmni
 
 theme:
   name: material
   custom_dir: docs/overrides
-  logo: assets/logo.png
+  logo: assets/logo-full.png
+  favicon: assets/logo-emblem.png
   features:
     - navigation.tabs
     - navigation.sections
@@ -18,12 +19,23 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle: {icon: material/brightness-7, name: Dark mode}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle: {icon: material/brightness-4, name: Light mode}
 
+extra_css:
+  - stylesheets/medomni.css
+
+hooks:
+  - docs/overrides/version.py
+
 extra:
+  homepage: /  # the logo leads to the MedOmni home page
   version:
     provider: mike
 

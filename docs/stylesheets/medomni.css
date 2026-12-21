@@ -1,0 +1,42 @@
+/* MedOmni site colours: navy, sky and mint from the logo (same as medomni.ai). */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #111d4a;
+  --md-primary-fg-color--light: #1c2d6e;
+  --md-primary-fg-color--dark: #0b1333;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #1769a8;
+  --md-typeset-a-color: #1769a8;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #111d4a;
+  --md-primary-fg-color--dark: #0b1333;
+  --md-default-bg-color: #0b1333;
+  --md-default-fg-color--light: #a9b5d6;
+  --md-accent-fg-color: #6bf5c0;
+  --md-typeset-a-color: #4cc3f0;
+}
+.md-header, .md-tabs { background-color: #111d4a; }
+.md-banner { background-color: #0b1333; }
+.md-banner a, .md-banner a:hover { color: #4cc3f0; text-decoration: underline; }
+
+/* Header: the full MedOmni logo, larger, in place of the text title. */
+.md-header__button.md-logo { padding: .3rem .4rem; }
+.md-header__button.md-logo img { height: 2.2rem; width: auto; }
+.md-header__title { visibility: hidden; }
+@media screen and (max-width: 76.2344em) { .md-header__title { visibility: visible; } }
+
+/* Docs home: monochrome logo wall of the institutes. */
+.logo-wall {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .6rem 1.1rem; margin: .8rem 0 1.2rem;
+}
+.logo-wall img { height: 1.1rem; max-width: 5.5rem; width: auto; object-fit: contain;
+  filter: grayscale(1); opacity: .5; }
+[data-md-color-scheme="slate"] .logo-wall img { filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .6; }
+
+/* Institute logos on the right of the tabs bar, on every docs page. */
+.md-tabs .md-grid { display: flex; align-items: center; }
+.md-tabs__list { flex-shrink: 0; }
+.tabs-logos { margin-left: auto; display: flex; align-items: center; gap: .7rem; padding-left: 1.2rem; min-width: 0; overflow: hidden; }
+.tabs-logos img { height: .75rem; max-width: 3.4rem; flex-shrink: 1; min-width: 0; width: auto; object-fit: contain;
+  filter: grayscale(1) invert(1); mix-blend-mode: screen; opacity: .55; }

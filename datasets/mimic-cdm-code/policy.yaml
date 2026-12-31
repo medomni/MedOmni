@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# The MIMIC-CDM framework's own files, downloaded from the authors' repository at one commit.
+dataset: mimic-cdm-code
+version: "e1b4a522"
+access: open
+license:
+  id: MIT
+  url: https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/blob/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/tree/e1b4a522

@@ -1,0 +1,23 @@
+# The clinic plays the patient and the measurement reader, with an LLM. Only the clinic has the key and a way out; the
+# agent reaches the clinic and nothing else. The key is not in task.toml, because Harbor would give it to the agent too.
+services:
+  main:
+    init: true  # so that it stops at once
+    depends_on:
+      clinic: {condition: service_healthy}
+  clinic:
+    build: {context: ./clinic}
+    init: true
+    environment:
+      MODEL: ${SIMULATOR_MODEL:-gpt-4-turbo-preview}
+      URL: ${SIMULATOR_URL:-https://api.openai.com/v1}
+      KEY: ${SIMULATOR_KEY:?the simulated patient is an LLM and needs a key}
+    networks: [default, outside]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=4)"]
+      interval: 2s
+      timeout: 6s
+      retries: 60
+networks:
+  default: {internal: true}
+  outside: {}

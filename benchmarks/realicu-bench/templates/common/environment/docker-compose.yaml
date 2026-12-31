@@ -1,0 +1,16 @@
+# The monitor holds the whole stay. The agent reaches it by HTTP only.
+# Under Harbor's no-network mode every service shares one network namespace, so the address is localhost.
+services:
+  main:
+    depends_on:
+      monitor:
+        condition: service_healthy
+  monitor:
+    build:
+      context: ./monitor
+    init: true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

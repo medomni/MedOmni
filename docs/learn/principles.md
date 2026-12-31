@@ -1,31 +1,52 @@
 # Design principles
 
-## Data governance
+MedOmni is the infrastructure for benchmarking medical intelligence. Every change is checked against the rules on this page.
 
-- **Licenses.** Every use of a dataset follows its license and data use agreement. Source data never leaves the machine that holds the access.
-- **Derived data.** Tasks, answers, traces and results built from a dataset count as patient data. They stay in the workspace. The repository holds only code, contracts, dataset packages, templates and recipes.
-- **Policies.** Each dataset has a policy read from its license. `medomni bench run` refuses a model route the policy does not allow.
+## The rules
 
-## Task reproducibility
+1. **Protected Core.** The foundations live only in the Core. Other parts cite them and keep no copy.
+2. **Shared only.** MedOmni takes care only of what benchmarks share. A benchmark with a special case changes its own folder.
+3. **Harbor, unchanged.** Harbor has one job: evaluating an agent. MedOmni does not rebuild it or wrap it.
+4. **Only what is needed.** The Core holds what every benchmark needs. The Pipeline holds what someone needs to build and run their own benchmark. What a benchmark can run without goes in Tools.
+5. **One direction.** The Core knows no other part. The Pipeline knows only the Core. A benchmark follows the Core, runs through the Pipeline and may use Tools.
+6. **One way.** Every benchmark is made, run and scored the same way, MedOmni-Bench included.
+7. **One hub.** `benchmarks/` holds every benchmark. We encourage new ones designed in MedOmni.
+8. **Data stays local.** MedOmni hosts no data, no built tasks and no leaderboard.
+9. **Compatible.** Each version keeps every function of the previous one. A function may move or change its name, and is removed only when MedOmni's owner says so. Old commands and task sets still run, and saved runs keep their scores.
 
-- **Determinism.** The same template and cohort on the same data build the same atom tasks, byte for byte.
-- **Rules, not lists.** Cohorts are published as recipes, never as lists of patients.
-- **Verification.** Anyone with the data can rebuild a task from its config. The config hash shows whether two results used the same config; it doesn't show they used the same data. A local copy that differs under the same release name isn't detected.
+## Privacy
 
-## Structure
+- **Licences.** Every use of a dataset follows its licence and data use agreement.
+- **Derived data.** Tasks, answers, traces and results built from a licensed dataset count as patient data. They stay in the workspace.
+- **Policies.** Each dataset has a policy, written from its licence. MedOmni refuses a model route the policy does not allow.
+- **Licensed by default.** Data counts as licensed until there is proof that it is open.
 
-The last column names the projects each principle comes from.
+## Parity
+
+- **Rules in place of lists.** A recipe holds the rules that pick patients. It never holds a patient's id.
+- **Same tasks.** The same recipe and data build the same tasks, byte for byte.
+- **Fingerprint.** Each built task set has one. It shows whether two labs used the same recipe, and whether they got the same tasks.
+
+[Benchmark protocol](core/protocol.md#the-two-promises) lists the checks behind both promises.
+
+## Who decides what
+
+| Question | Decided by |
+|---|---|
+| What a recipe is, and what is promised | The Core. A change comes alone, and MedOmni's owner approves it |
+| How the promises are checked | The Pipeline |
+| How tasks are made, whether they are fair, and how they are scored | The benchmark's authors |
+| What a dataset's licence allows | The dataset's policy |
+
+## Engineering
 
 | Principle | In MedOmni | Learned from |
 |---|---|---|
-| **One command** | Every user task is a `medomni` subcommand, grouped by project: `medomni bench …`, `medomni perception …`. | Terminal-Bench, SWE-bench |
-| **Projects in one repository** | Bench, Perception and Studio each have their own package under `src/medomni/` and their own content folder. Bench and Perception depend only on Core; Studio may also use them. A project moves to its own repository, with its history, when it has its own owner, users and release schedule. | HELM and MedHELM, PyHealth; MONAI and OpenMMLab, which merged repositories back |
-| **Versioned contracts** | Projects and plug-in packages depend only on contracts. A patch release only adds to a contract; other changes wait for a minor release. Files from the previous minor release still load. | MONAI bundles, scverse AnnData, `langchain-core`, the Harbor task format |
-| **Locked core** | Only the MedOmni team changes Core. Core imports no project; projects register with it through entry points. Contributors add datasets, tasks and encoders, each started by a `new` command and checked by one check command. | pytest and MkDocs plug-ins, OpenMMLab registries |
-| **Plug-in packages** | An outside `medomni-*` package adds agents, datasets, tasks or encoders without a pull request, in a content folder laid out like the repository and read by the same loader. Tasks on data that cannot leave an institution join this way. | HELM, Inspect, lm-eval-harness, Harbor registries |
-| **Shared checks** | `medomni.core.testing` runs the same checks in MedOmni's CI and in a plug-in package's CI. | `langchain-tests`, `nf-core lint`, MONAI bundle CI |
-| **Harbor as the runner** | Bench runs agents on Harbor. | Terminal-Bench |
-| **Credit** | Each merged change keeps its contributor as the author, and a `CONTRIBUTORS` file names everyone and what they built. Every model card and task template lists its authors. | MONAI bundles, MTEB, Terminal-Bench |
+| **One command** | Everything a user does is a `medomni` subcommand. | Terminal-Bench, SWE-bench |
+| **Versioned contracts** | A patch release only adds to a contract. Files from the previous minor release still load. | MONAI bundles, scverse AnnData, `langchain-core`, the Harbor task format |
+| **Plug-in packages** | An outside `medomni-*` package adds agents, benchmarks, datasets, tasks or encoders without a pull request. Work on data that cannot leave an institution joins this way. | HELM, Inspect, lm-eval-harness, Harbor registries |
+| **Shared checks** | The same checks run in MedOmni's CI and in a plug-in package's CI. | `langchain-tests`, `nf-core lint`, MONAI bundle CI |
+| **Credit** | Each merged change keeps its contributor as the author. Every benchmark and model card names its authors. | MONAI bundles, MTEB, Terminal-Bench |
 
 ## Docs composition
 
@@ -48,15 +69,15 @@ The last column names the projects each principle comes from.
 - **Train models.** No training data export.
 - **Host data or results.** No datasets and no leaderboard.
 - **Serve as an encoder library.** Encoders are kept as tools for runs.
-- **Run clinical review for others.** Each benchmark's designers review their own tasks.
+- **Judge a task for its authors.** Leaked answers, unfair scores and clinical review are the work of each benchmark's authors. MedOmni offers optional searches that help.
 
 ## Acknowledgements
 
-MedOmni builds on other open projects. The Structure table above names the source of each principle; this section says what MedOmni takes from each.
+MedOmni builds on other open projects. The Engineering table above names the source of each principle; this section says what MedOmni takes from each.
 
 | Project | What MedOmni takes from it |
 |---|---|
-| Harbor | Bench runs agents on Harbor. MedOmni also follows its path: running comes first and publishing later, one short command for each function, and a reference agent that must score perfectly checks every published benchmark. |
+| Harbor | Harbor runs every agent, unchanged. MedOmni's folders follow the layout of Harbor's repository. A reference agent that must score perfectly checks every published benchmark, as in Harbor. |
 | Terminal-Bench, SWE-bench | Every user task is one subcommand, and an agent is scored as a whole. |
 | MONAI | Versioned contracts, and the same checks for the repository and for outside packages. |
 | MEDS | The event table follows the Medical Event Data Standard. |

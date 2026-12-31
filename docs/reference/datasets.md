@@ -2,7 +2,7 @@
 
 Every dataset MedOmni builds tasks from, with how to get access and what its policy allows, and the fields of a dataset package.
 
-Contracts: dataset config, `dataset-config.schema.json`, and dataset policy, `dataset-policy.schema.json`, in `src/medomni/core/contracts/schemas/`. Each dataset has one package, in `studio/datasets/<dataset>/`, which MedOmni's builder, `medomni-v1`, reads with its own stricter `v1-dataset-config.schema.json`, in `src/medomni/studio/schemas/`.
+Contracts: dataset config, `dataset-config.schema.json`, and dataset policy, `dataset-policy.schema.json`, in `src/medomni/pipeline/contracts/schemas/`. Each dataset has one package, in `datasets/<dataset>/`, which MedOmni's builder, `medomni-v1`, reads with its own stricter `v1-dataset-config.schema.json`, in `src/medomni/pipeline/construct/schemas/`.
 
 !!! note "Not legal advice"
     Each policy summarises the data owner's license and data use agreement. You are responsible for following your agreement. Before a run, Bench checks the agent's route against the policy of each dataset in the task set, but it cannot check a route's conditions for you.
@@ -141,7 +141,7 @@ Hidden files and empty files are skipped.
 
 ## Hooks
 
-A hook is Python for what no reader option can express, at `studio/datasets/<dataset>/hooks/<name>.py`. A `hook` reader names it; hooks run after the other readers, in the order listed.
+A hook is Python for what no reader option can express, at `datasets/<dataset>/hooks/<name>.py`. A `hook` reader names it; hooks run after the other readers, in the order listed.
 
 ```yaml
 read:
@@ -158,9 +158,10 @@ read:
 
 Every code a hook emits is listed in `codes.csv` with `source_table` `hook:<name>`.
 
-Two more hooks are found by their names, and no reader runs them:
+Three more hooks are found by their names, and no reader runs them:
 
 - `views`, which the [evidence rules](recipes.md#evidence-file) name: it gives the forms the agent reads. When the package has `verify.unit_files`, it may also define `dummy_unit(path, rng)`, which writes one unit's file for dummy data.
+- `dummy`, at `hooks/dummy.py`: `complete(raw_root, subjects, rng)` writes whole invented patients over the general dummy tables, for `medomni studio dummy --complete`. `subjects` maps each subject id to its start time. Make every value up in the file: copy nothing from the real dataset, and fit nothing to it.
 - `download`, at `hooks/download.py`: it tells `medomni studio download-list` where the dataset's files come from. `index_files()` gives the index tables to fetch first, and `files(raw_root, params, rows)` the files of the source population's patients, chosen from those tables. Each entry is a source, the path in your copy, and how to fetch it: `file`, `folder` or `gunzip`. A package with no `download` hook is listed by its `tree` patterns.
 
 The hooks:
@@ -216,11 +217,14 @@ verify:
 | `route_conditions` | no | What a `conditional` route requires, such as verified zero retention. |
 | `use` | yes | Whether commercial use is allowed, and any restriction on purpose. |
 | `attribution` | no | The notice a published sample must carry. |
+| `ids` | no | What a patient's id looks like here, as patterns. No recipe may hold one. |
+| `id_files` | no | The files of your copy that list every patient, as patterns, such as `participants.tsv`. |
 | `sources` | yes | The license, agreement and FAQ pages the policy was read from. |
 
 ## Rules
 
 - Use only a route the policy allows. Before a run, Bench refuses a route the policy denies, and prints the `route_conditions` of a `conditional` route: it runs, and you must meet each condition. A dataset with no policy allows only `local`.
+- A number in a recipe that matches `ids` is refused only if it is a patient of your copy. MedOmni looks it up in the files `id_files` names, and over the whole copy where the policy names none. Data it cannot read as text, such as images or Parquet tables, has to name them: without them nothing can be looked up, and the build stops.
 - Nothing marked `deny` under `publish` is ever uploaded or published. For credentialed datasets, templates, recipes and config hashes ship instead of data.
 - MedOmni's public Hugging Face repository holds dummy data only. No real record is published there, whatever the policy allows.
 

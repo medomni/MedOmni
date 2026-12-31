@@ -1,0 +1,6 @@
+# The tables are mounted read-only from the set's shared folder, never copied into an image.
+services:
+  main:
+    volumes:
+      - {type: bind, source: ../../../shared/hosp, target: /m4_data/parquet/mimic-iv/hosp, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../../shared/icu, target: /m4_data/parquet/mimic-iv/icu, read_only: true, bind: {create_host_path: false}}

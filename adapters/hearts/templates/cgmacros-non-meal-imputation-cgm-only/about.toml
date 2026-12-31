@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "non_meal_imputation_cgm_only"
+category = "generation"
+kind = "Imputation"

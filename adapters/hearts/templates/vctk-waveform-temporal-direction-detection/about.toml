@@ -1,0 +1,4 @@
+dataset = "vctk"
+task = "waveform_temporal_direction_detection"
+category = "deduction"
+kind = "Time-irreversibility"

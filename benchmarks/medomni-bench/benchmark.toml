@@ -1,0 +1,22 @@
+protocol = 2
+kind = "native"
+name = "medomni-bench"
+version = "1.0"
+title = "MedOmni-Bench"
+authors = "MedOmni team"
+license = "CC-BY-4.0"
+measure = "each question's own: AUC, QWK or MAE. There is no overall number"
+
+[sets.first-run]
+about = "three questions on generated data, for a first run"
+tasks = 60
+
+[[data]]
+name = "aireadi"
+version = "1.0.0"
+get = "MedOmni generates it."
+
+[[data]]
+name = "bdsp"
+version = "3.0"
+get = "MedOmni generates it."

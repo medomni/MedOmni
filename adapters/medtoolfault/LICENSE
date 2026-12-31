@@ -1,0 +1,48 @@
+The authors' prompt (templates/common/system.txt) is from MedToolFault, under this licence:
+
+MedToolFault–MedGuard Attribution and Citation License, version 1.0
+
+Copyright (c) 2026 the MedToolFault and MedGuard contributors.
+
+You may use, copy, modify and distribute the authors' original code,
+documentation and result exports in this repository, for any purpose, without
+charge, provided that:
+
+1. Copies and distributions retain this license and the authors' attribution.
+2. Publications and public research reports that use this work cite:
+   Zaifu Zhan et al. MedToolFault and MedGuard: evaluating and improving
+   clinical agent reliability. arXiv:2611.09942 (2026).
+   https://arxiv.org/abs/2611.09942
+   See CITATION.cff and CITATION.bib.
+
+Third-party code, data, model weights and other materials retain their own
+licenses and terms. This license grants no additional rights to those
+materials. See THIRD_PARTY_NOTICES.md.
+
+The work is provided as is, without warranties. To the extent permitted by
+applicable law, the authors are not liable for claims or damages arising from
+its use.
+
+The questions (templates/task*/question.md) are from MedAgentBench, as MedToolFault words them, under this licence:
+
+MIT License
+
+Copyright (c) 2025 Stanford Machine Learning Group
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

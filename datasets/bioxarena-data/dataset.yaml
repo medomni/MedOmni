@@ -1,0 +1,3 @@
+# BioXArena's public chemical-biology tables: one train.csv per task.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: molecule, time: none, version: "2026-10-07"}

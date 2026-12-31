@@ -6,14 +6,14 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.bench import metrics, runs as runs_mod, scoring
-from medomni.studio import build as b
-from medomni.studio.build import checks
-from medomni.core import workspace
-from medomni.core.contracts import RunRecord, ScoreRecord, TaskSet, load_data, load_lines
-from medomni.core.families.dummy.datasets import make_dataset
+from medomni.pipeline.evaluate import metrics, runs as runs_mod, scoring
+from medomni.pipeline.construct import build as b
+from medomni.pipeline.construct.build import checks
+from medomni.pipeline import workspace
+from medomni.pipeline.contracts import RunRecord, ScoreRecord, TaskSet, load_data, load_lines
+from medomni.pipeline.families.dummy.datasets import make_dataset
 
-pool_mod = importlib.import_module("medomni.studio.build.pool")
+pool_mod = importlib.import_module("medomni.pipeline.construct.build.pool")
 REPO = Path(__file__).resolve().parents[2]
 PAIR = "aireadi_crp-white-cell-count@n20"
 SET = "medomni-bench/smoke-dummy"
@@ -57,7 +57,7 @@ def built(tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setattr(checks, "MIN_PER_CLASS", 1)
     mp.setattr(pool_mod, "label", lambda rule, ctx, hooks=None: int(ctx.events[0]["subject_id"][-1]) % 2)
-    copy = make_dataset(REPO / "studio/datasets/aireadi", root / "aireadi", subjects=30)
+    copy = make_dataset(REPO / "datasets/aireadi", root / "aireadi", subjects=30)
     cfg = root / "workspace.yaml"
     cfg.write_text(f"datasets: {{aireadi: {{path: {copy.root}}}}}\ncache: {root}/cache\ntasks: {root}/tasks\nruns: {root}/runs\n"
                    f"results: {root}/results.jsonl\nhf_cache: {root}/hf\n")
@@ -105,7 +105,7 @@ def test_an_infrastructure_failure_refuses_the_cell_with_no_number(built, tmp_pa
 
 def test_a_score_row_without_a_value_still_reads(tmp_path):
     """Rows `bench score` wrote before 0.3.0 dropped a None value; the contract reads them as None."""
-    from medomni.core.contracts import ResultRecord
+    from medomni.pipeline.contracts import ResultRecord
     from pydantic import TypeAdapter
 
     row = {"kind": "score", "run_id": "j/p/t", "release": "0.3.0", "task_set": "medomni-bench/v1",
@@ -124,9 +124,9 @@ def test_mixed_config_hashes_are_flagged_in_a_table():
 
 # ---- the Harbor runner's records (nothing launched)
 def test_harbor_job_file_and_collect(built, tmp_path):
-    h = importlib.import_module("medomni.bench.runs.harbor")
+    h = importlib.import_module("medomni.pipeline.evaluate.runs.harbor")
     agent = runs_mod.load_agent("terminus-2-luna")
-    from medomni.studio.build import _arm
+    from medomni.pipeline.construct.build import _arm
 
     ws = built.model_copy(update={"runs": str(tmp_path)})
     job = runs_mod.Job(ws, SET, agent, _arm("encoders"), None, stamp="20261109-000000")
@@ -147,7 +147,7 @@ def test_harbor_job_file_and_collect(built, tmp_path):
 
 
 def test_error_classes():
-    from medomni.bench.runs.harbor import classify_error
+    from medomni.pipeline.evaluate.runs.harbor import classify_error
 
     assert classify_error(None) is None
     assert classify_error({"exception_type": "AgentTimeoutError"}) == "agent"
@@ -157,9 +157,9 @@ def test_error_classes():
 def test_an_arm_from_outside_builds_and_runs_with_no_core_or_bench_change(built, tmp_path, monkeypatch):
     """Check 6, R-85, R-143: an arm is one registered name; its run side is in medomni.arms, and its build side for the
     v1 builder in medomni.arm_builds. Nothing lists arm names."""
-    from medomni.bench.arms import Arm
-    from medomni.core import plugins
-    from medomni.studio.build.arms import ArmBuild
+    from medomni.pipeline.evaluate.arms import Arm
+    from medomni.pipeline import plugins
+    from medomni.pipeline.construct.build.arms import ArmBuild
 
     outside = Arm("outside-arm", "Registered by an outside package.", perception="off", max_calls=None)
     outside_build = ArmBuild("outside-arm", tools_block="tools.noenc.md")

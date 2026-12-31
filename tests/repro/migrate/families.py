@@ -1,4 +1,4 @@
-"""v0.2 family files (`data_task/families/*.yaml`) -> v0.3 family files (`core/families/<id>.yaml`).
+"""v0.2 family files (`data_task/families/*.yaml`) -> v0.3 family files (`datasets/families/<id>.yaml`).
 
 - `reader` becomes `read_by` (R-51); `protocol.unit` becomes `units`; `protocol.valid_range` becomes `range` (R-59).
 - `protocol.dtype` is kept where stated (spelled as numpy names), else derived from the first data format (R-56).
@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 SOURCE = "data_task/families"
-DEST = "core/families"
+DEST = "datasets/families"
 
 DTYPE_SPELLING = {"u8": "uint8", "u16": "uint16", "f32": "float32", "f64": "float64", "i16": "int16", "text": "text"}
 # dtype by first declared format, for families that don't state one (U2.2): EDF and WFDB store int16 samples
@@ -86,7 +86,7 @@ ALIAS_HEADER = """\
 # Prefixes are literal supply-label prefixes, trailing space included ("eeg " matches "EEG F3-M2", not "EEGC3"),
 # stripped from the lowercased label before it is normalised.
 # The order and spelling of each `accepts` list are part of the bridge's cache key: do not reorder or respell them.
-# Schema: medomni.core.contracts.AliasFile. Resolver: medomni.core.families.aliases.
+# Schema: medomni.pipeline.contracts.AliasFile. Resolver: medomni.pipeline.families.aliases.
 
 """
 

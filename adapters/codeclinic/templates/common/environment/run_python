@@ -1,0 +1,51 @@
+#!/usr/local/bin/python
+"""Run Python in the authors' session, which stays open between calls: run_python 'code', or run_python < code.py"""
+import os
+import socket
+import sys
+
+PATH = "/tmp/run_python.sock"
+
+
+def serve(door):
+    sys.path.insert(0, "/opt/codeclinic")
+    from duckdb_session import DuckDBCodeSession
+
+    session = DuckDBCodeSession(db_path="/data/mimic-iv-demo.duckdb")
+    while True:
+        call, _ = door.accept()
+        with call:
+            try:
+                code = b"".join(iter(lambda: call.recv(65536), b"")).decode(errors="replace")
+                call.sendall(session.execute(code).encode(errors="replace"))
+            except OSError:  # the caller has gone
+                pass
+
+
+def start():
+    door = socket.socket(socket.AF_UNIX)
+    try:
+        door.bind(PATH)
+    except OSError:  # another call has just started it
+        return
+    door.listen()
+    if os.fork() == 0:
+        os.setsid()
+        null = os.open(os.devnull, os.O_RDWR)
+        for n in (0, 1, 2):
+            os.dup2(null, n)
+        try:
+            serve(door)
+        finally:
+            os.unlink(PATH)
+            os._exit(1)
+
+
+code = " ".join(sys.argv[1:]) if len(sys.argv) > 1 else sys.stdin.read()
+if not os.path.exists(PATH):
+    start()
+with socket.socket(socket.AF_UNIX) as call:
+    call.connect(PATH)
+    call.sendall(code.encode())
+    call.shutdown(socket.SHUT_WR)
+    print(b"".join(iter(lambda: call.recv(65536), b"")).decode())

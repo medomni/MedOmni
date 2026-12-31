@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 (in development)
+
+Rebuild published medical benchmarks from your own licensed data, and run your agent on them.
+
+**New**
+
+- One folder per benchmark, in `benchmarks/`. MedOmni-Bench is one of them.
+- Ten outside benchmarks, converted from their authors' work.
+- The [benchmark protocol](https://medomni.ai/learn/core/protocol/): three files make a benchmark.
+- A fingerprint on every score, so two labs can tell whether they used the same tasks.
+- Dummy datasets, to try a licensed benchmark before you have the licence. Always labelled "dummy test".
+
+**Before you upgrade**
+
+- Folders and Python modules have moved. See [Architecture](https://medomni.ai/learn/architecture/#where-the-03-folders-went).
+- The 0.3 commands, task sets and plug-in packages keep working, and saved runs keep their scores.
+
 ## 0.3.3
 
 Try MedOmni in about a minute. Install it, then run your first benchmark with one command. No licence, key or Docker needed.

@@ -1,0 +1,52 @@
+name = "bioxarena"
+version = "1.0"
+title = "BioXArena: Benchmarking LLM Agents on Multi-Modal Biomedical Machine Learning Tasks"
+authors = "Li, Zhang, Du, Song, Wang, Aukenov, Thomas, Sailaukan, Yang, Chen, Dong, Zhang, Zhang, Song (MBZUAI)"
+paper = "https://arxiv.org/abs/2605.15766"
+source = "https://github.com/mbzuai-ai4bio/BioXArena/tree/83f287ef"
+license = "MIT (code); the data is CC BY-NC 4.0 plus each task's own source terms"
+measure = "Task Avg, % (mean normalised score over the tasks of the set)"
+
+[sets]
+chemistry = "the three chemical-biology tasks that run on a CPU: 3 of the authors' 76"
+
+[[data]]
+name = "bioxarena-data"
+version = "2026-10-07"
+get = "Download Data-Public-by-Domain/chemical-biology-*-all.tar.gz (23.7 MB) from Hugging Face, mbzuai-ai4bio/BioXArena-Data-Public, and extract it so that chemical-biology/<task>/public/train.csv is inside the folder. Check it against the archive's MANIFEST.txt. CC BY-NC 4.0."
+licensed = false
+
+[[data]]
+name = "bioxarena-code"
+version = "83f287ef"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/LICENSE"
+sha256 = "a995696c8971b4c269307563a90e7e2fbb2fe6c5039b78363fca69b6993a2f32"
+to = "LICENSE"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/tasks/__init__.py"
+sha256 = "448483e914abcd6df057817c43fe8d86dfe7f3ba49375a853ef47d40e5a92332"
+to = "tasks/__init__.py"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/tasks/utils.py"
+sha256 = "654f9b5431608d0b78b88070496f384e6f30c46db4f9ab481ed5b3d70ee7947c"
+to = "tasks/utils.py"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/evaluation/evaluate_llm_agents.py"
+sha256 = "2d7c32f99bf1279df837c913397f3af81262e3975d8d295e14aa99ac8732ecba"
+to = "evaluation/evaluate_llm_agents.py"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/tasks/chemical-biology/bace1-binding-affinity/grade.py"
+sha256 = "28ef51311a1c184cf41afe703c775fa96bb1935f3b8180938fcc5e3238e52224"
+to = "tasks/chemical-biology/bace1-binding-affinity/grade.py"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/tasks/chemical-biology/herg-binding-affinity/grade.py"
+sha256 = "28ef51311a1c184cf41afe703c775fa96bb1935f3b8180938fcc5e3238e52224"
+to = "tasks/chemical-biology/herg-binding-affinity/grade.py"
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/mbzuai-ai4bio/BioXArena/83f287ef/tasks/chemical-biology/tox21-sr-are/grade.py"
+sha256 = "19e072994c7837d171f39861de8c7706545d2c46d4c4165c8c82a8e8fec1521f"
+to = "tasks/chemical-biology/tox21-sr-are/grade.py"

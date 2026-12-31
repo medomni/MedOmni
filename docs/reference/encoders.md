@@ -4,7 +4,7 @@ The model card fields and every encoder. [Encoders](../learn/perception/encoders
 
 ## Model card
 
-Contract: model card, `src/medomni/core/contracts/schemas/model-card.schema.json`. One per encoder, at `perception/encoders/<family>/<encoder>/card.yaml`, and published to Hugging Face.
+Contract: model card, `src/medomni/pipeline/contracts/schemas/model-card.schema.json`. One per encoder, at `tools/perception/encoders/<family>/<encoder>/card.yaml`, and published to Hugging Face.
 
 | Field | Required | Meaning |
 |---|---|---|

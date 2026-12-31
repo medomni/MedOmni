@@ -1,0 +1,3 @@
+# MedAgentsBench's hard question sets, nine .jsonl files from the authors' repository.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: case, time: none, version: "2e0ee957"}

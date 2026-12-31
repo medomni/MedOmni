@@ -4,12 +4,23 @@ Where MedOmni is going, who it is for, and how each step is tested.
 
 ## Where we are going
 
-MedOmni is the infrastructure for benchmarking medical intelligence. The ecosystem we are building has four parts:
+MedOmni is the infrastructure for benchmarking medical intelligence. Recipes are shared and patient data never is. Each part has a long-term goal:
 
-- **Data:** recipes turn licensed datasets into tasks. Recipes are shared; patient data never is.
-- **Medical intelligence:** agents and foundation models are tested on the same tasks.
-- **Evaluation:** results from different labs can be compared and explained.
-- **Community:** benchmark designers outside the team build and publish their own benchmarks.
+| Part | Long-term goal |
+|---|---|
+| Core | A small base that rarely changes, so MedOmni stays robust and easy to review |
+| Pipeline | The way licensed medical benchmarks are made and run |
+| Hub | 100 benchmarks and more, with new ones designed in MedOmni |
+| MedOmni-Bench | The example of how to design a benchmark |
+| Tools | The usual extras for medical benchmarks and agents |
+
+## Versions
+
+| Version | Delivers |
+|---|---|
+| 0.4 | The protected Core, one Pipeline, and the Hub with MedOmni-Bench and ten outside benchmarks |
+| 0.5 | Tools that work for other benchmarks |
+| Later | More benchmarks, designed by groups outside the team |
 
 ## Stages
 
@@ -23,8 +34,8 @@ MedOmni is the infrastructure for benchmarking medical intelligence. The ecosyst
 
 | Asset | Where | What it is |
 |---|---|---|
-| MedOmni repository | GitHub | The code, the recipes and the first benchmark, MedOmni-Bench |
-| MedOmni user test repository | GitHub | The scenarios that test MedOmni as a new user would |
+| MedOmni repository | GitHub | The code and the Hub, with MedOmni-Bench and the outside benchmarks |
+| [Simulated users](https://github.com/medomni/medomni-simulated-users) | GitHub | The scenarios that test MedOmni as a new user would |
 | MedOmni package | PyPI | The installable release |
 | MedOmni docs | Website | The guides and reference for benchmark designers |
 
@@ -37,16 +48,16 @@ MedOmni is for benchmark designers, who build a benchmark or use one. [Home](../
 | # | Step | What it means | Tested by |
 |---|---|---|---|
 | B1 | Prepare the data | Bring a dataset into the form MedOmni reads | Scenario 6 |
-| B2 | Define the tasks | Write the recipe: who is included, the answer, and what the model may see | Scenario 4 |
-| B3 | Check the tasks | Confirm the tasks are correct and leak no answer | Scenario 4 |
+| B2 | Define the tasks | Write the recipe: the facts, the builder and the scorer | Scenario 4 |
+| B3 | Check the tasks | Confirm the recipe keeps privacy and parity, and that the tasks are correct and leak no answer | Scenario 4 |
 | B4 | Share the benchmark | Publish the recipe and the list of tasks, never the data | Scenario 5 |
 
 ### Use a benchmark
 
 | # | Step | What it means | Tested by |
 |---|---|---|---|
-| U1 | Get the benchmark | Set up MedOmni and rebuild the tasks from your own copy of the data | Scenarios 1, 2 |
-| U2 | Run it | Run what you want to test on the tasks | Scenarios 1, 3 |
+| U1 | Get the benchmark | Set up MedOmni and rebuild the tasks from your own copy of the data | Scenarios 1, 2, 7 |
+| U2 | Run it | Run what you want to test on the tasks | Scenarios 1, 3, 7 |
 | U3 | Read the results | See the scores and why a case failed | Scenario 3 |
 | U4 | Compare | Set your results beside those of other systems and other labs | Scenario 3 |
 
@@ -62,14 +73,15 @@ A scenario is one specific situation. Scenarios differ in the data held, the goa
 | 4 | A licensed copy of AI-READI | A new diabetes task on it | B2, B3 |
 | 5 | Tasks built on licensed data | To publish them as a plug-in package | B4 |
 | 6 | A dataset MedOmni does not support | To add it | B1 |
+| 7 | No licence | To rebuild an outside benchmark on a dummy dataset | U1, U2 |
 
 ## How a scenario is tested
 
-A dummy user, an AI agent, works through the scenario with only the public docs and writes down where it gets stuck. The tests live in the MedOmni user test repository, so the dummy user is an outsider who sees nothing internal.
+A simulated user, an AI agent, works through the scenario with only the public docs and writes down where it gets stuck. The tests live in the simulated users repository, so the simulated user is an outsider who sees nothing internal.
 
 1. **Clean environment.** A fresh container, a fresh clone, no memory of earlier runs.
-2. **Public docs only.** Each time the dummy user has to read the source code, that is a finding.
-3. **Dummy data only.** Licensed records are never given to a dummy user. A run on real data is done by a person who holds the licence.
+2. **Public docs only.** Each time the simulated user has to read the source code, that is a finding.
+3. **Dummy data only.** Licensed records are never given to a simulated user. A run on real data is done by a person who holds the licence.
 4. **Pinned version.** The run records the MedOmni version it tested.
 
 The output of a run is a friction log: each step with one mark.
@@ -82,7 +94,7 @@ The output of a run is a friction log: each step with one mark.
 | Docs gap | The docs did not say what was needed | Fixed in the docs |
 | Wrong | The docs or the command output were incorrect | Fixed in the docs or the code |
 
-A dummy user is more patient and more skilled than most people. So one real benchmark designer also tries one scenario for each release and fills the same friction log.
+A simulated user is more patient and more skilled than most people. So one real benchmark designer also tries one scenario for each release and fills the same friction log.
 
 ## Where next
 

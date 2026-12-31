@@ -5,7 +5,7 @@ from pathlib import Path
 import pydicom
 from pydicom.data import get_testdata_file
 
-ROOT = Path(__file__).resolve().parents[2] / "perception"
+ROOT = Path(__file__).resolve().parents[2] / "tools/perception"
 from ._runtime import contract  # noqa: E402
 DATA = ROOT/'encoders/fundus-photography-2d/retfound/testdata'
 

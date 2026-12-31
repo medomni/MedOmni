@@ -21,8 +21,8 @@ medomni bench score --set example/first-run
 
 | Folder in `content/` | Holds |
 |---|---|
-| `studio/datasets/example/` | The dataset: how its files are read, its labels, its policy and its task |
-| `perception/encoders/wearable-hr-1min-bpm/example-mean/` | The encoder: adapter, model card, Dockerfile and test data |
-| `bench/benchmarks/example/` | The benchmark card and its task set |
+| `datasets/example/` | The dataset: how its files are read, its labels, its policy and its task |
+| `tools/perception/encoders/wearable-hr-1min-bpm/example-mean/` | The encoder: adapter, model card, Dockerfile and test data |
+| `benchmarks/example/` | The benchmark card and its task set |
 
 Never put patient data in a plug-in package. It ships recipes; everyone builds the task from their own copy of the data.

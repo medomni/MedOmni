@@ -1,0 +1,22 @@
+# Only what the Dockerfile beside this file copies (BuildKit reads <Dockerfile>.dockerignore).
+*
+!datasets/families
+!tools/perception/encoders/ecg-1lead-200hz-uv/ecgfounder/adapter.py
+!tools/perception/encoders/ecg-1lead-200hz-uv/ecgfounder/assets
+!tools/perception/encoders/ecg-1lead-200hz-uv/ecgfounder/assets.json
+!tools/perception/encoders/ecg-1lead-200hz-uv/ecgfounder/card.yaml
+!tools/perception/encoders/ecg-1lead-200hz-uv/ecgfounder/testdata
+!src/medomni/__init__.py
+!src/medomni/pipeline
+src/medomni/pipeline/benchmarks.py
+src/medomni/pipeline/checks
+src/medomni/pipeline/construct
+src/medomni/pipeline/data
+src/medomni/pipeline/evaluate
+src/medomni/pipeline/review
+!src/medomni/tools/__init__.py
+!src/medomni/tools/perception/__init__.py
+!src/medomni/tools/perception/runtime
+!src/medomni/tools/perception/runtime/assets.py
+**/__pycache__
+**/*.pyc

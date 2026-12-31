@@ -1,0 +1,3 @@
+# The 200 invented ICU stays AgentRx is run on here. Everything in them is made up: no real patient is described.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: stay, time: datetime, version: "1"}

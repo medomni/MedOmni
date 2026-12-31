@@ -1,0 +1,36 @@
+name = "abra"
+version = "1.0"
+title = "ABRA: Agent Benchmark for Radiology Applications"
+authors = "Maksudov, Kurenkov, Curran and Mileo, Dublin City University"
+paper = "https://arxiv.org/abs/2605.11224"
+source = "https://github.com/Luab/ABRA/tree/688814615dc368a66276798cb864fe9a587d7e6c"
+license = "MIT; the images keep their own: LIDC-IDRI CC BY 3.0, NLST CC BY 4.0, Duke breast MRI CC BY-NC 4.0"
+measure = "composite average score: 0.2 planning + 0.3 execution + 0.5 outcome, 0 to 1"
+
+[sets]
+full = "all 655 tasks the authors' generator writes"
+small = "26 tasks: every kind of question, on 12 studies"
+
+[[data]]
+name = "abra"
+version = "68881461"
+licensed = false
+get = "Open. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://github.com/Luab/ABRA/archive/688814615dc368a66276798cb864fe9a587d7e6c.tar.gz"
+sha256 = "0dd996944e616d315c6a00226b6bfff8071f82ce2673efd39226d828e5339fd0"
+to = "repo.tar.gz"
+
+# Duke's table of clinical features: the answers to the breast MRI tasks
+[[data.downloads]]
+url = "https://www.cancerimagingarchive.net/wp-content/uploads/Clinical_and_Other_Features.xlsx"
+sha256 = "8ef0945c9f7513acd2d9c6e8866d98f2234dd78443110d9496c24a82dbbc7e6f"
+to = "clinical.xlsx"
+
+# Too many files for a list of downloads here, so fetch.py gets them, and checks each series against series.tsv.
+[[data]]
+name = "abra-images"
+version = "1"
+licensed = false
+get = "Open. Run `python fetch.py <folder> small` (1.5 GB) or `python fetch.py <folder> full` (42 GB) in the adapter's folder."

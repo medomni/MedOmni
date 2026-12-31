@@ -1,0 +1,29 @@
+name = "healthadminbench"
+version = "1.0"
+title = "HealthAdminBench"
+authors = "Bedi et al., Stanford University and Kinetic Systems"
+paper = "https://arxiv.org/abs/2604.09937"
+source = "https://github.com/som-shahlab/health-admin-bench/tree/795605f2678bfdf496a5279ade46eaf8d7f43a16"
+license = "Apache-2.0"
+measure = "end-to-end task success, %"
+
+[sets]
+full = "all 135 tasks of the authors' frozen task set v3.0"
+small = "21 tasks: every kind of prompt, easy to hard"
+
+# The authors' judge is gpt-5.4, through OpenRouter as their leaderboard allows.
+[judge]
+model = "${JUDGE_MODEL:-openai/gpt-5.4}"
+url = "${JUDGE_URL:-https://openrouter.ai/api/v1/chat/completions}"
+
+# The data is made up by the authors: no real patient is in it.
+[[data]]
+name = "healthadminbench"
+version = "795605f2"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://github.com/som-shahlab/health-admin-bench/archive/795605f2678bfdf496a5279ade46eaf8d7f43a16.tar.gz"
+sha256 = "bb9991b98aa0f8f6a9a8cde736c3b7531b15bd447c74f53e952112ce4295c956"
+to = "repo.tar.gz"

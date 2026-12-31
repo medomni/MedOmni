@@ -56,7 +56,7 @@ The release tree is the repository's tracked files, less the folders that stay p
 
 ## Where it lives
 
-- `src/medomni/studio/review/`: the matrix, the runner and the report writer
+- `src/medomni/pipeline/construct/review/`: the matrix, the runner and the report writer
 - each project's audit checks, registered through Core's plug-in loading: data and tasks from Studio, runs from Bench, encoders from Perception
 
 ## Where next

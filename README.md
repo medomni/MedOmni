@@ -9,30 +9,31 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-green" alt="Licence: Apache-2.0"></a>
 </p>
 
-### The ecosystem for omni-modality medical intelligence
+### The infrastructure for benchmarking medical intelligence
 
-MedOmni is open infrastructure for medical AI on any data modality: tables, waveforms, images, volumes and notes.
+Licensed medical data can't be shared, so benchmarks made from it can't be shared either. MedOmni shares the recipe instead:
 
-## Goal
+**recipe + your licensed data = the complete tasks**
 
-A clinician reads lab tables, ECGs, sleep recordings, X-rays, retinal scans and notes side by side. MedOmni aims to be the shared, open infrastructure where agents and models learn to do the same: take in any medical data modality, be tested on it, and improve. A dataset or encoder added to MedOmni once can be used by every agent and model tested on it.
+Anyone who holds the same data gets the same tasks back, and scores from different labs can be compared.
 
 ## Overview
 
-MedOmni is a shared Core with projects built on it. Each project depends on Core, and the projects exchange data only through Core's contracts, so each can be used and changed on its own.
+| Part | What it is |
+|---|---|
+| **Core** | The protected foundation: the form of a recipe, and the promises of privacy and parity. |
+| **Pipeline** | The path every benchmark takes: construct the tasks, then evaluate an agent on them. |
+| **Hub** | `benchmarks/`, one folder per benchmark. Some are designed here, others are converted from published work. |
+| **MedOmni-Bench** | Our own benchmark in the Hub, and the example to learn from. |
+| **Tools** | Optional extras that a benchmark can run without, such as encoders that read ECGs and images. |
 
-| Project | What you get | Command |
-|---|---|---|
-| **Bench** | Test your agent, or a foundation model behind one, on built medical tasks, and score it. | `medomni bench` |
-| **Perception** | Give your agent perception across medical modalities: encoders behind one HTTP gateway, each reading one kind of input, such as a 12-lead ECG. | `medomni perception` |
-| **Studio** | The rest of the workflow: survey a dataset, preview and select cohorts, build tasks, and audit them. | `medomni studio` |
-| **Core** | What every project shares: the contracts, the `medomni` command, plug-in loading, dataset loading, the cache and the testing kit. | `medomni` |
+[Harbor](https://github.com/harbor-framework/harbor) runs the agents. MedOmni uses it unchanged.
 
-Anyone can add a dataset, an encoder or a task without changing Core: by pull request, or as a plug-in package in their own repository. See [Contributing](CONTRIBUTING.md).
+Anyone can add a benchmark, a dataset or an encoder without changing the Core: by pull request, or as a plug-in package in their own repository. See [Contributing](CONTRIBUTING.md).
 
 ## Data use and patient privacy
 
-MedOmni works in a sensitive medical domain, and we respect the data use agreement of every dataset it supports. No patient data ships with MedOmni: you build tasks from generated dummy data, open datasets such as VitalDB, or your own licensed copy of a dataset such as MIMIC-IV, and what is built from patient data stays on your machine.
+MedOmni works in a sensitive medical domain, and we respect the data use agreement of every dataset it supports. No patient data ships with MedOmni. You build tasks from generated dummy data, from open datasets such as VitalDB, or from your own licensed copy of a dataset such as MIMIC-IV. What is built from licensed data goes only where the licence allows.
 
 ## Install
 
@@ -51,13 +52,12 @@ That first run needs no licence, no key and no Docker: it builds three tasks on 
 ## Repository
 
 ```text
-src/medomni/     the package: core/, bench/, perception/, studio/
-core/families/   one file per input family, and aliases.yaml
-bench/           benchmarks/ (benchmark cards and task sets), agents/
-perception/      encoders/<family>/<encoder>/, deployed.yaml
-studio/          datasets/<dataset>/ (dataset packages, templates, cohorts)
-tests/           one folder per project
-examples/        medomni-example, a plug-in package to copy
+benchmarks/      the Hub: one folder per benchmark
+datasets/        one folder per dataset: how to read it, and what its licence allows
+tools/           optional tools, such as encoders that read ECGs and images
+examples/        files to copy, such as agent settings and a sample plug-in
+src/medomni/     the software: core/, pipeline/, tools/
+tests/           one folder per part
 docs/            the documentation
 ```
 
@@ -65,6 +65,7 @@ docs/            the documentation
 
 The documentation is at [medomni.ai](https://medomni.ai). To start:
 
+- [Benchmark protocol](docs/learn/core/protocol.md): what a recipe is.
 - [Test your agent](docs/guides/test-your-agent.md), [Use the encoders](docs/guides/use-the-encoders.md), [Contribute](docs/guides/contribute.md).
 - [Developer roadmap](docs/project/roadmap.md): where to start if you want to build MedOmni.
 

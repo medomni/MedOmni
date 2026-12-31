@@ -1,0 +1,17 @@
+# The record server runs beside the agent. Neither can reach the internet.
+# Every task reads the same records, from the set's shared folder. Only the server sees that folder.
+services:
+  main:
+    depends_on:
+      ehr: {condition: service_healthy}
+  ehr:
+    build: {context: ./ehr}
+    volumes:
+      - {type: bind, source: ../../../shared/records, target: /records, read_only: true, bind: {create_host_path: false}}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=4)"]
+      interval: 2s
+      timeout: 6s
+      retries: 60
+networks:
+  default: {internal: true}

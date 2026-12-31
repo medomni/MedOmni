@@ -11,15 +11,15 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.studio.dummy import make as make_dataset
-from medomni.studio.testing import DATASETS
+from medomni.pipeline.construct.dummy import make as make_dataset
+from medomni.pipeline.construct.testing import DATASETS
 
 PAIR = "dummy-mimic_aki@n10"
 RUN = "run-1"
 
 
 def _copy_package(root: Path) -> Path:
-    pkg = root / "studio/datasets/dummy-mimic"
+    pkg = root / "datasets/dummy-mimic"
     shutil.copytree(DATASETS / "dummy-mimic", pkg)
     labels = yaml.safe_load((pkg / "labels.yaml").read_text())
     for rule in labels.values():
@@ -64,7 +64,7 @@ def _run_records(ws_path: dict) -> None:
 def package(t1_guard):
     pkg = _copy_package(t1_guard / f"pkg-{uuid.uuid4().hex[:6]}")
     mp = pytest.MonkeyPatch()
-    import medomni.core.loading as loading
+    import medomni.pipeline.loading as loading
 
     real = loading.find_package
     mp.setattr(loading, "find_package", lambda name: pkg if str(name) == "dummy-mimic" else real(name))
@@ -75,8 +75,8 @@ def package(t1_guard):
 @pytest.fixture(scope="session")
 def built(t1_guard, package):
     """(workspace config, built pair): the dummy dataset built under encoders and no-perception, with one run."""
-    from medomni.studio import build
-    from medomni.core import workspace
+    from medomni.pipeline.construct import build
+    from medomni.pipeline import workspace
 
     root = t1_guard / "studio"
     copy = make_dataset(package, root / "raw", subjects=40)

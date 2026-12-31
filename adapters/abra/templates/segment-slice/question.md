@@ -1,0 +1,1 @@
+Navigate to slice {{slice}} of the CT series and place a segmentation annotation on the pulmonary nodule ("{{nodule}}") in this {{patient}} chest CT. Apply a lung window (WW: 1500, WC: -600) for optimal visualization. Use a circle or polygon region to outline the nodule.

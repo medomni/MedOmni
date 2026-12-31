@@ -2,11 +2,11 @@
 
 The task template, the built files, the config hash, and the benchmarks and their task sets. Templates and cohorts are the input of MedOmni's builder, `medomni-v1`; the built files and task sets are Core contracts that Bench reads. [Tasks](../learn/studio/tasks.md) explains how they fit together.
 
-Format: task template, `src/medomni/studio/schemas/task-template.schema.json`, read by `medomni-v1`. The cohort fields are in [Recipes](recipes.md#cohort-file).
+Format: task template, `src/medomni/pipeline/construct/schemas/task-template.schema.json`, read by `medomni-v1`. The cohort fields are in [Recipes](recipes.md#cohort-file).
 
 ## Available tasks
 
-One folder per template in `studio/datasets/<dataset>/tasks/`, with its cohorts.
+One folder per template in `datasets/<dataset>/tasks/`, with its cohorts.
 
 - 30 templates on credentialed data: 15 on AI-READI, 9 on MIMIC-IV, 6 on BDSP
 - 5 templates on VitalDB, on open data
@@ -14,7 +14,7 @@ One folder per template in `studio/datasets/<dataset>/tasks/`, with its cohorts.
 
 ## Task template
 
-`studio/datasets/<dataset>/tasks/<template>/template.yaml`
+`datasets/<dataset>/tasks/<template>/template.yaml`
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -78,9 +78,9 @@ Result records imported from v0.2 runs are version 0 and carry a `v0.2:` config 
 
 ## Benchmarks and task sets
 
-A benchmark is one folder, `bench/benchmarks/<benchmark>/`: its card in `benchmark.yaml`, and its task sets in `sets/<set>.yaml`. A task set is named `<benchmark>/<set>`.
+A benchmark is one folder, `benchmarks/<benchmark>/`: its card in `benchmark.yaml`, and its task sets in `sets/<set>.yaml`. A task set is named `<benchmark>/<set>`.
 
-Contract: benchmark card, `src/medomni/core/contracts/schemas/benchmark.schema.json`.
+Contract: benchmark card, `src/medomni/pipeline/contracts/schemas/benchmark.schema.json`.
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -92,7 +92,7 @@ Contract: benchmark card, `src/medomni/core/contracts/schemas/benchmark.schema.j
 
 A task set pins each `<template>@<cohort>` at its version N, and nothing else. Task sets only grow, and an entry never changes: a new N enters only a new task set. The set's content hash, `task_set_hash`, covers the pairs and their N.
 
-Contract: task set, `src/medomni/core/contracts/schemas/task-set.schema.json`.
+Contract: task set, `src/medomni/pipeline/contracts/schemas/task-set.schema.json`.
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -101,14 +101,15 @@ Contract: task set, `src/medomni/core/contracts/schemas/task-set.schema.json`.
 | `builder` | yes | The [task builder](../learn/core/built-tasks.md#write-your-own-builder) that builds the set, such as `medomni-v1`. |
 | `arms` | yes | The [arms](../learn/bench/runs.md#arms) every pair is built under. |
 | `tasks` | yes | One or more entries `{task: <template>@<cohort>, version: <N>}`, with N an integer. Imported v0.2 sets use 0. |
-| `data` | no | `dummy`: the set is built on generated data. Building or running it writes dummy data for each of its datasets that has no copy connected. |
+| `data` | no | `dummy` or `dummy-complete`: the set is built on generated data. Building or running it writes dummy data for each of its datasets that has no copy connected. `dummy-complete` writes whole invented patients, enough of each answer for every task of the dataset. |
 
 `medomni-bench`, MedOmni's own benchmark: version 1.0, owner MedOmni team, license CC-BY-4.0, accepts `agent`.
 
 | Task set | Data | Arms | Holds |
 |---|---|---|---|
 | `medomni-bench/first-run` | Dummy data | `no-perception` | Three templates at `n20`, for the first run in [Get started](../get-started.md). |
-| `medomni-bench/smoke-dummy` | Dummy data | `encoders` | One pair per template, on generated data. It does not build in 0.3.3. |
+| `medomni-bench/smoke-dummy` | Dummy data | `encoders` | All 35 templates at `n20`. |
+| `medomni-bench/mimic-iv-dummy` | Dummy data | `no-perception` | The 9 MIMIC-IV templates at `n20`, on a dummy MIMIC-IV. |
 | `medomni-bench/vitaldb-v2` | VitalDB | `encoders`, `no-perception` | The 5 VitalDB templates at `n20`. The three from v0.3.0 are at version 2: they predict at the end of the case, and the creatinine task keeps its pre-op values. |
 | `medomni-bench/v1` | AI-READI, MIMIC-IV, BDSP | `encoders`, `no-perception` | The 30 credentialed templates at `n20`. |
 | `medomni-bench/modality-ladder` | AI-READI, MIMIC-IV, BDSP | `modality-ladder` | The 5 ladder templates at their `ladder` cohort. |

@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MedMisBench's own scorer, downloaded from the authors' repository at one commit.
+dataset: medmisbench-code
+version: "f5a45f00"
+access: open
+license:
+  id: none stated by the authors
+  url: https://github.com/AI-in-Health/MedMisBench/tree/f5a45f00
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: false
+  restriction: no licence is stated on the code; research evaluation only
+sources:
+- https://github.com/AI-in-Health/MedMisBench/tree/f5a45f00

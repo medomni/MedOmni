@@ -1,0 +1,1 @@
+Use the external pathology detection model to identify and segment all pulmonary nodules in this {{patient}} chest CT. Query the model for an overview of all findings, then for each finding request the precise contour, navigate to the slice, and place an annotation. Annotate all findings.

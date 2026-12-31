@@ -5,13 +5,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.core import contracts as c
-from medomni.core import families
-from medomni.studio.build import contracts as v1
-from medomni.studio.build.recipes import check_cohort, check_package
-from medomni.studio.testing import DATASETS
+from medomni.pipeline import contracts as c
+from medomni.pipeline import families
+from medomni.pipeline.construct.build import contracts as v1
+from medomni.pipeline.construct.build.recipes import check_cohort, check_package
+from medomni.pipeline.construct.testing import DATASETS
 
-FIXTURES = Path(__file__).parents[1] / "core" / "fixtures" / "recipes"  # where the v0.2 template converter reads them
+FIXTURES = Path(__file__).parents[1] / "pipeline" / "fixtures" / "recipes"  # where the v0.2 template converter reads them
 REPO = Path(__file__).resolve().parents[2]
 
 

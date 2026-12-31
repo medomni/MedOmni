@@ -1,0 +1,308 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "set_window_level",
+   "description": "Set the display window width and center (Hounsfield Units) for the active viewport. Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "window_width": {
+      "type": "number",
+      "description": "Window width in HU"
+     },
+     "window_center": {
+      "type": "number",
+      "description": "Window center in HU"
+     }
+    },
+    "required": [
+     "window_width",
+     "window_center"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_viewport_slice",
+   "description": "Navigate to a specific slice index in the current series (0-based). Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "slice_index": {
+      "type": "integer",
+      "description": "0-based slice index"
+     }
+    },
+    "required": [
+     "slice_index"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_zoom",
+   "description": "Set the zoom level of the active viewport. Scale is a factor where smaller values zoom in and larger values zoom out. Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "scale": {
+      "type": "number",
+      "description": "Zoom scale factor"
+     }
+    },
+    "required": [
+     "scale"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "select_series",
+   "description": "Select a series in the active viewport by SeriesInstanceUID. Returns the updated viewport state for the newly selected series.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "series_uid": {
+      "type": "string",
+      "description": "DICOM SeriesInstanceUID"
+     }
+    },
+    "required": [
+     "series_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_viewport_state",
+   "description": "Get the current viewport state. Returns: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID, displaySetInstanceUIDs}.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_study_metadata",
+   "description": "Retrieve study-level DICOM metadata. Returns: {StudyInstanceUID, StudyDate, StudyDescription, PatientID, PatientName, Modality, seriesCount, series: [{SeriesInstanceUID, SeriesDescription, Modality, SeriesNumber, instanceCount}]}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_study_series",
+   "description": "List all series in a study with detailed metadata. Returns: {StudyInstanceUID, series: [{SeriesInstanceUID, SeriesDescription, Modality, SeriesNumber, BodyPartExamined, instanceCount, instances: [{SOPInstanceUID, InstanceNumber}]}]}. Only the first 3 instances per series are included.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_series_metadata",
+   "description": "Retrieve detailed metadata for a single series by SeriesInstanceUID. Returns: {SeriesInstanceUID, StudyInstanceUID, SeriesDescription, Modality, SeriesNumber, BodyPartExamined, instanceCount, SliceThickness, PixelSpacing, ImageOrientationPatient, Rows, Columns, instances: [{SOPInstanceUID, InstanceNumber}]}. Only the first 3 instances are included.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "series_uid": {
+      "type": "string",
+      "description": "SeriesInstanceUID"
+     }
+    },
+    "required": [
+     "series_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_instance_metadata",
+   "description": "Retrieve instance-level DICOM tags for a specific SOP instance. Returns key DICOM tag values as a flat object.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     },
+     "series_uid": {
+      "type": "string",
+      "description": "SeriesInstanceUID"
+     },
+     "sop_uid": {
+      "type": "string",
+      "description": "SOPInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid",
+     "series_uid",
+     "sop_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_answer",
+   "description": "Submit your final answer to the metadata question. This is a terminal action — calling it ends the task.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "description": "Your answer to the task question"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "query_birads_model",
+   "description": "Query an external breast MRI CAD model for BI-RADS findings in the loaded MRI series. Returns structured findings including laterality, lesion count, BI-RADS category, enhancement status, and lesion quadrant when available.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "series_uid": {
+      "type": "string",
+      "description": "SeriesInstanceUID of the MRI series to analyze"
+     }
+    },
+    "required": [
+     "series_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_birads_report",
+   "description": "Submit a structured BI-RADS report after evaluating a breast MRI study. Navigate through available sequences (pre-contrast, post-contrast DCE phases) to identify enhancing lesions before submitting. Returns {received: true}. This is a terminal action — calling it ends the task.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "laterality": {
+      "type": "string",
+      "enum": [
+       "left",
+       "right",
+       "bilateral"
+      ],
+      "description": "Side of the breast with the primary finding"
+     },
+     "lesion_count": {
+      "type": "integer",
+      "description": "Number of distinct lesions identified"
+     },
+     "birads_category": {
+      "type": "integer",
+      "enum": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "description": "BI-RADS assessment category: 0=incomplete, 1=negative, 2=benign, 3=probably benign, 4=suspicious, 5=highly suggestive of malignancy, 6=known malignancy"
+     },
+     "enhancement_present": {
+      "type": "boolean",
+      "description": "Whether enhancing lesion(s) were identified on DCE sequences"
+     },
+     "findings": {
+      "type": "array",
+      "description": "Per-lesion findings (optional but recommended)",
+      "items": {
+       "type": "object",
+       "properties": {
+        "location_quadrant": {
+         "type": "string",
+         "description": "Quadrant: UOQ, UIQ, LOQ, LIQ, central, subareolar"
+        },
+        "type": {
+         "type": "string",
+         "enum": [
+          "mass",
+          "non_mass",
+          "focus"
+         ],
+         "description": "Lesion type per BI-RADS MRI lexicon"
+        },
+        "size_mm": {
+         "type": "number",
+         "description": "Estimated lesion size in mm"
+        },
+        "shape": {
+         "type": "string",
+         "description": "Shape: round, oval, lobulated, irregular"
+        },
+        "margin": {
+         "type": "string",
+         "description": "Margin: smooth, irregular, spiculated"
+        },
+        "enhancement": {
+         "type": "string",
+         "description": "Enhancement pattern: homogeneous, heterogeneous, rim, dark_septations, enhancing_septations"
+        }
+       }
+      }
+     },
+     "recommendation": {
+      "type": "string",
+      "description": "Clinical management recommendation based on BI-RADS category"
+     }
+    },
+    "required": [
+     "laterality",
+     "lesion_count",
+     "birads_category",
+     "enhancement_present"
+    ]
+   }
+  }
+ }
+]

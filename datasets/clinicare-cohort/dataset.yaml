@@ -1,0 +1,3 @@
+# full750.csv, the authors' cohort of 750 stays. It is a list of patients, so it is never published.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: stay, time: none, version: "full750"}

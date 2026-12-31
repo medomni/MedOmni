@@ -1,0 +1,3 @@
+# RealICU-Bench's window rules, prompts and scorers, from the authors' repository.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: none, time: none, version: "11ad4f27202a681f4c64bd066ed97397cbc114b6"}

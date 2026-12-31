@@ -87,12 +87,12 @@ A prediction record is one answer for one target of one atom task: `run_id`, `at
 
 ### Where it lives
 
-- `src/medomni/bench/runs/`: the runner interface, the agent runner on Harbor, the replay agent, and run and prediction records
-- `src/medomni/bench/arms/`: the run side of the four built-in arms
-- `src/medomni/bench/runs/assets/harbor/`: the Harbor runner's job config
-- `src/medomni/bench/runs/routes.py`: the route check
-- `src/medomni/perception/sidecar/`: the perception service, with its call budget, family filter and call log; Perception owns it
-- `bench/agents/`: built-in agent configs
+- `src/medomni/pipeline/evaluate/runs/`: the runner interface, the agent runner on Harbor, the replay agent, and run and prediction records
+- `src/medomni/pipeline/evaluate/arms/`: the run side of the four built-in arms
+- `src/medomni/pipeline/evaluate/assets/harbor/`: the Harbor runner's job config
+- `src/medomni/pipeline/evaluate/runs/routes.py`: the route check
+- `src/medomni/tools/perception/sidecar/`: the perception service, with its call budget, family filter and call log; Perception owns it
+- `examples/agents/`: built-in agent configs
 - your workspace: the run folders and the results file
 
 ## Where next

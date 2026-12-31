@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "meal_time_localization"
+category = "inference"
+kind = "Localization"

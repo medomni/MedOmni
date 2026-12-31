@@ -1,0 +1,3 @@
+# BioXArena's own graders and helpers, downloaded from the authors' repository at one commit.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: none, time: none, version: "83f287ef"}

@@ -1,0 +1,18 @@
+schema_version = "1.2"
+artifacts = [{ source = "/workspace/answer.txt" }]
+
+[agent]
+timeout_sec = 300.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 60.0
+
+[verifier.environment]
+network_mode = "no-network"
+
+[environment]
+build_timeout_sec = 300.0
+network_mode = "no-network"
+cpus = 1
+memory_mb = 512

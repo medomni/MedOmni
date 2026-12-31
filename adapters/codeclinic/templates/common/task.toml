@@ -1,0 +1,24 @@
+version = "1.0"
+artifacts = ["/workspace/answer.txt"]
+
+[metadata]
+{{about.toml}}
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+workdir = "/workspace"

@@ -1,0 +1,14 @@
+# Task: Calculate Norepinephrine-Equivalent Dose
+
+Calculate the norepinephrine-equivalent dose (NED) for each vasopressor
+administration interval, enabling comparison across different vasopressor
+agents.
+
+Include only intervals where at least one vasopressor is active
+(norepinephrine, epinephrine, phenylephrine, dopamine, vasopressin).
+Exclude intervals with only inotropes (dobutamine, milrinone).
+
+Round NED to 4 decimal places.
+
+Output a CSV file to `./output.csv` with these exact columns:
+stay_id, starttime, endtime, norepinephrine_equivalent_dose

@@ -1,0 +1,4 @@
+dataset = "harespod"
+task = "altitude_ranking_spo2"
+category = "inference"
+kind = "Physiology Classification"

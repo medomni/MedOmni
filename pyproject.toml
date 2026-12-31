@@ -41,82 +41,82 @@ dev = ["pytest>=8"]
 docs = ["mkdocs-material==9.5.39"]  # the docs build: `uv run --group docs mkdocs build --strict`
 
 [project.scripts]
-medomni = "medomni.core.cli:main"
+medomni = "medomni.pipeline.cli:main"
 
 # Bench, Perception and Studio register their commands the same way a plug-in package does (R-2).
 # Metric names a target may use (R-77). Bench's scorer implements them in Stage 3; until then they are names only.
 [project.entry-points."medomni.metrics"]
-auc = "medomni.bench.metrics:auc"
-qwk = "medomni.bench.metrics:qwk"
-mae = "medomni.bench.metrics:mae"
+auc = "medomni.pipeline.evaluate.metrics:auc"
+qwk = "medomni.pipeline.evaluate.metrics:qwk"
+mae = "medomni.pipeline.evaluate.metrics:mae"
 
 # Family converters from plug-in packages (R-19). A dataset package names its own in dataset.yaml (R-145).
 [project.entry-points."medomni.converters"]
 
 # The four built-in arms' run side (R-84, R-85, R-143). Names are read from this metadata without importing.
 [project.entry-points."medomni.arms"]
-encoders = "medomni.bench.arms:encoders"
-no-perception = "medomni.bench.arms:no_perception"
-encoders-required = "medomni.bench.arms:encoders_required"
-modality-ladder = "medomni.bench.arms:modality_ladder"
+encoders = "medomni.pipeline.evaluate.arms:encoders"
+no-perception = "medomni.pipeline.evaluate.arms:no_perception"
+encoders-required = "medomni.pipeline.evaluate.arms:encoders_required"
+modality-ladder = "medomni.pipeline.evaluate.arms:modality_ladder"
 
 # Filled in Stage 3: the Harbor harness as the agent runner (part 5); Bench's and Perception's checks (parts 1-3)
 [project.entry-points."medomni.tools"]
-survey = "medomni.studio.survey.dataset:DatasetSurvey"
-census = "medomni.studio.survey.census:Census"
-intake = "medomni.studio.propose.intake:Intake"
-relevance = "medomni.studio.propose.relevance:Relevance"
-audit = "medomni.studio.review.audit:Audit"
-review-form = "medomni.studio.review.forms:ReviewForm"
-encoder-status = "medomni.studio.review.encoder_status:EncoderStatus"
-release-check = "medomni.studio.review.release_check:ReleaseCheck"
-preview = "medomni.studio.preview.recipe:RecipePreview"
-download-list = "medomni.studio.preview.download_list:DownloadList"
-dummy = "medomni.studio.preview.dummy_tool:Dummy"
-tables = "medomni.studio.report.tables:Tables"
-build-sheet = "medomni.studio.report.build_sheet:BuildSheet"
-progress = "medomni.studio.report.progress:Progress"
-bench-health = "medomni.studio.report.bench_health:BenchHealth"
-diagrams = "medomni.studio.report.diagrams_tool:Diagrams"
-encoder-demo = "medomni.studio.assets.encoder_demo:EncoderDemo"
-testdata = "medomni.studio.assets.testdata:Testdata"
-family-samples = "medomni.studio.assets.family_samples:FamilySamples"
+survey = "medomni.pipeline.construct.survey.dataset:DatasetSurvey"
+census = "medomni.pipeline.construct.survey.census:Census"
+intake = "medomni.pipeline.construct.propose.intake:Intake"
+relevance = "medomni.pipeline.construct.propose.relevance:Relevance"
+audit = "medomni.pipeline.construct.review.audit:Audit"
+review-form = "medomni.pipeline.construct.review.forms:ReviewForm"
+encoder-status = "medomni.pipeline.construct.review.encoder_status:EncoderStatus"
+release-check = "medomni.pipeline.construct.review.release_check:ReleaseCheck"
+preview = "medomni.pipeline.construct.preview.recipe:RecipePreview"
+download-list = "medomni.pipeline.construct.preview.download_list:DownloadList"
+dummy = "medomni.pipeline.construct.preview.dummy_tool:Dummy"
+tables = "medomni.pipeline.construct.report.tables:Tables"
+build-sheet = "medomni.pipeline.construct.report.build_sheet:BuildSheet"
+progress = "medomni.pipeline.construct.report.progress:Progress"
+bench-health = "medomni.pipeline.construct.report.bench_health:BenchHealth"
+diagrams = "medomni.pipeline.construct.report.diagrams_tool:Diagrams"
+encoder-demo = "medomni.pipeline.construct.assets.encoder_demo:EncoderDemo"
+testdata = "medomni.pipeline.construct.assets.testdata:Testdata"
+family-samples = "medomni.pipeline.construct.assets.family_samples:FamilySamples"
 
 # Task builders (R-142): MedOmni's v1 builder
 [project.entry-points."medomni.builders"]
-medomni-v1 = "medomni.studio.build:builder"
+medomni-v1 = "medomni.pipeline.construct.build:builder"
 
 # The arms' build side for MedOmni's v1 builder, named <builder>:<arm> (R-143, R-144)
 [project.entry-points."medomni.arm_builds"]
-"medomni-v1:encoders" = "medomni.studio.build.arms:encoders"
-"medomni-v1:no-perception" = "medomni.studio.build.arms:no_perception"
-"medomni-v1:encoders-required" = "medomni.studio.build.arms:encoders_required"
-"medomni-v1:modality-ladder" = "medomni.studio.build.arms:modality_ladder"
+"medomni-v1:encoders" = "medomni.pipeline.construct.build.arms:encoders"
+"medomni-v1:no-perception" = "medomni.pipeline.construct.build.arms:no_perception"
+"medomni-v1:encoders-required" = "medomni.pipeline.construct.build.arms:encoders_required"
+"medomni-v1:modality-ladder" = "medomni.pipeline.construct.build.arms:modality_ladder"
 
 # Each project's content kinds: where its files live and their contracts (R-145)
 [project.entry-points."medomni.content"]
-bench = "medomni.bench.content:CONTENT"
-perception = "medomni.perception.content:CONTENT"
-studio = "medomni.studio.content:CONTENT"
+bench = "medomni.pipeline.evaluate.content:CONTENT"
+perception = "medomni.tools.perception.content:CONTENT"
+studio = "medomni.pipeline.construct.content:CONTENT"
 
 # Services a run starts beside the agent (R-147): Perception owns the perception service; Bench looks it up by name
 [project.entry-points."medomni.services"]
-perception = "medomni.perception.sidecar:SERVICE"
+perception = "medomni.tools.perception.sidecar:SERVICE"
 
 [project.entry-points."medomni.runners"]
-agent = "medomni.bench.runs.harbor:harness"
-replay = "medomni.bench.runs:replay"
+agent = "medomni.pipeline.evaluate.runs.harbor:harness"
+replay = "medomni.pipeline.evaluate.runs:replay"
 
 # The testing kit's checks over installed plug-in packages (`medomni plugins --check`)
 [project.entry-points."medomni.checks"]
-contracts = "medomni.core.testing:plugin_contracts"
-datasets = "medomni.studio.testing:plugin_datasets"
-encoders = "medomni.perception.registry.check:plugin_encoders"
+contracts = "medomni.pipeline.testing:plugin_contracts"
+datasets = "medomni.pipeline.construct.testing:plugin_datasets"
+encoders = "medomni.tools.perception.registry.check:plugin_encoders"
 
 [project.entry-points."medomni.commands"]
-bench = "medomni.bench.cli:group"
-perception = "medomni.perception.cli:group"
-studio = "medomni.studio.cli:group"
+bench = "medomni.pipeline.evaluate.cli:group"
+perception = "medomni.tools.perception.cli:group"
+studio = "medomni.pipeline.construct.cli:group"
 
 [build-system]
 requires = ["hatchling>=1.25"]
@@ -129,17 +129,18 @@ dev-mode-dirs = ["src"]
 exclude = ["testdata"]
 
 [tool.hatch.build.targets.wheel]
-only-include = ["src/medomni", "core", "bench", "studio", "perception"]
+only-include = ["src/medomni", "adapters", "benchmarks", "datasets", "examples/agents", "tools"]
 
 [tool.hatch.build.targets.wheel.sources]
 "src" = ""
-"core" = "medomni/_content/core"
-"bench" = "medomni/_content/bench"
-"studio" = "medomni/_content/studio"
-"perception" = "medomni/_content/perception"
+"adapters" = "medomni/_content/adapters"
+"benchmarks" = "medomni/_content/benchmarks"
+"datasets" = "medomni/_content/datasets"
+"examples/agents" = "medomni/_content/examples/agents"
+"tools" = "medomni/_content/tools"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src", "core", "bench", "studio", "perception", "tests", "examples"]
+only-include = ["src", "adapters", "benchmarks", "datasets", "tools", "tests", "examples"]
 
 [tool.uv]
 package = true

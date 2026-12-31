@@ -1,8 +1,8 @@
 """The v1 task template (part 2b; R-76, R-77, R-147): the agent's parts sit in its agent block; metrics are registered."""
 import pytest
 
-from medomni.core import contracts as c
-from medomni.studio.build.contracts import TaskTemplate
+from medomni.pipeline import contracts as c
+from medomni.pipeline.construct.build.contracts import TaskTemplate
 
 from .contract_examples import EXAMPLES
 

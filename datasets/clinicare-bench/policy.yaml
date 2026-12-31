@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# CliniCARE's scenarios, rubrics, public corpus and mimic_tools service, from the authors' repository.
+dataset: clinicare-bench
+version: "fb76feb4472a4fec34006b7b4f87e755b0759fac"
+access: open
+license:
+  id: MIT
+  url: https://github.com/scaleapi/clinicare/blob/fb76feb4/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/scaleapi/clinicare/tree/fb76feb4

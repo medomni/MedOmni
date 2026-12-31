@@ -1,0 +1,23 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# The 200 invented ICU stays AgentRx is run on here. Everything in them is made up: no real patient is described.
+dataset: agentrx-made-up
+version: "1"
+access: open
+license:
+  id: CC BY 4.0 (MedOmni's own invented data)
+  url: https://creativecommons.org/licenses/by/4.0/
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- MedOmni wrote this data itself; the authors' own cohort needs MIMIC-IV-Note 2.2

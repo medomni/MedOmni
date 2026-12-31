@@ -15,7 +15,7 @@ allow:
 - path: '*/testdata/*.dcm'
   pattern: mimic-id
   reason: digits inside authored pixel data; the folder's PROVENANCE states its source and licence (release-check)
-- path: perception/encoders/ppg-waveform-uncal/bayesbeat/testdata/PROVENANCE.md
+- path: tools/perception/encoders/ppg-waveform-uncal/bayesbeat/testdata/PROVENANCE.md
   pattern: mimic-id
   reason: a Zenodo record number in a public URL
 - path: '*/codes.csv'
@@ -31,3 +31,19 @@ allow:
   - '11000001'
   - '12345678'
   reason: made-up numbers in tests; none is a MIMIC-IV subject, admission or stay id (checked)
+- path: adapters/clinicare-bench/cases.py
+  pattern: mimic-id
+  values:
+  - '10000000'
+  reason: a number added to make the stay ids of four invented patients; it is no one's id
+- path: benchmarks/clinicare-bench/builder.py
+  pattern: mimic-id
+  values:
+  - '10000000'
+  reason: a number added to make the stay ids of four invented patients; it is no one's id
+- path: adapters/abra/series.tsv
+  pattern: data-file
+  reason: the list of public scans to download from the Imaging Data Commons, with their public ids and hashes; no images or records
+- path: adapters/healthadminbench/right.jsonl
+  pattern: data-file
+  reason: one right way through each task, as browser actions written by MedOmni; the authors made up every patient in it

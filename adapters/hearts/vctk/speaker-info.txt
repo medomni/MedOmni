@@ -1,0 +1,4 @@
+ID  AGE  GENDER  ACCENTS  REGION COMMENTS 
+p303  24  F    Canadian  Toronto
+p318  32  F    American  Napa
+p361  19  F    American  New  Jersey

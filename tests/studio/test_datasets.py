@@ -6,20 +6,21 @@ from pathlib import Path
 
 import pytest
 
-from medomni.bench import data as connect_data
-from medomni.studio import data
-from medomni.studio.build.labels import anchor, label
-from medomni.core.contracts import load as load_contract
-from medomni.studio.build.contracts import Cohort, LabelLibrary, TaskTemplate
-from medomni.core.families.dummy.datasets import make_dataset
-from medomni.core.loading import load
+from medomni.pipeline.evaluate import data as connect_data
+from medomni.pipeline.construct import data
+from medomni.pipeline.construct.build import where
+from medomni.pipeline.construct.build.labels import anchor, label
+from medomni.pipeline.contracts import load as load_contract
+from medomni.pipeline.construct.build.contracts import Cohort, LabelLibrary, TaskTemplate
+from medomni.pipeline.families.dummy.datasets import make_dataset
+from medomni.pipeline.loading import load
 
 REPO = Path(__file__).resolve().parents[2]
 PACKAGES = ("aireadi", "bdsp", "mimic-iv")
 
 
 def package(name):
-    return REPO / "studio/datasets" / name
+    return REPO / "datasets" / name
 
 
 def hook(name, module):
@@ -68,9 +69,9 @@ def test_every_target_label_computes_on_the_dummy_copy(name, copies, tmp_path):
     events = defaultdict(list)
     for row in pq.read_table(r.path).to_pylist():
         events[row["subject_id"]].append(row)
-    lib = load_contract(package(name) / "labels.yaml", LabelLibrary).root
+    lib = load_contract(where.rules(package(name)) / "labels.yaml", LabelLibrary).root
     pairs = 0
-    for tdir in sorted((package(name) / "tasks").glob("*/")):
+    for tdir in where.templates(package(name)):
         tpl = load_contract(tdir / "template.yaml", TaskTemplate)
         for cp in sorted((tdir / "cohorts").glob("*.yaml")):
             co = load_contract(cp, Cohort)
@@ -147,13 +148,13 @@ def test_connect_refuses_a_relative_path(workspace, capsys):
 
 
 def test_new_writes_a_package_that_checks(tmp_path, monkeypatch, capsys):
-    from medomni.core import plugins
+    from medomni.pipeline import plugins
 
     with monkeypatch.context() as m:
         m.setattr(plugins, "find_repo", lambda: tmp_path)
         assert data.new("my-data") == 0
         assert data.new("my-data") == 1  # refuses to overwrite
-    assert data._package_problems(tmp_path / "studio/datasets/my-data") == []
+    assert data._package_problems(tmp_path / "datasets/my-data") == []
 
 
 # ---- hooks

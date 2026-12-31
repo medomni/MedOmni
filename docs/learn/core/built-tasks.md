@@ -28,6 +28,7 @@ atomtasks/
 ```
 
 - Bench's runner and scorer read `content.json`, `answers.csv` and `manifest.json`, and each atom's `tests/expected.json` and `tests/format_check.py`. Harbor reads the rest of the atom.
+- When a task is built from a dummy copy, `content.json` says `data: dummy`. Its run and score records say so too.
 - The contract names only the fields Bench reads. A builder may add its own fields to `content.json` and `manifest.json`, such as `medomni-v1`'s step counts and release.
 - The runner finds an arm's variants in the keys of `manifest.json`'s `config_hash`, such as `modality-ladder/r1`.
 - `answers.csv` stays in the content folder. No atom task holds it.
@@ -76,9 +77,9 @@ MedOmni's tests build a dummy set with a builder from a test package, then run i
 
 ## Where it lives
 
-- `src/medomni/core/contracts/built.py`: the built-task files, as models
-- `src/medomni/core/tasks/`: the atom layout, task sets, the checks on built tasks and the atom's shared Harbor parts
-- `src/medomni/core/builders.py`: `TaskBuilder` and the `medomni.builders` group
+- `src/medomni/pipeline/contracts/built.py`: the built-task files, as models
+- `src/medomni/pipeline/tasks/`: the atom layout, task sets, the checks on built tasks and the atom's shared Harbor parts
+- `src/medomni/pipeline/builders.py`: `TaskBuilder` and the `medomni.builders` group
 - your workspace: the built tasks
 
 ## Where next

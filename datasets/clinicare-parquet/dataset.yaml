@@ -1,0 +1,3 @@
+# The 41 Parquet tables the authors' build_local.py writes from MIMIC-IV 3.1, MIMIC-IV-Note 2.2 and MIMIC-IV-ED 2.2.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: patient, time: datetime, version: "3.1+2.2+2.2"}

@@ -5,7 +5,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from medomni.studio.build import render
+from medomni.pipeline.construct.build import render
 
 
 @pytest.mark.parametrize("allow", [True, False])

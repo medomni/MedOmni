@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MedAgentBench's questions, test_data_v2.json, from the authors' repository.
+dataset: medagentbench
+version: "99260117"
+access: open
+license:
+  id: MIT
+  url: https://github.com/stanfordmlgroup/MedAgentBench/blob/99260117137b09f04837a8c18d18a1107efa55ae/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/stanfordmlgroup/MedAgentBench/tree/99260117137b09f04837a8c18d18a1107efa55ae

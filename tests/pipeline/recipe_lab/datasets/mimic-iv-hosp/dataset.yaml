@@ -1,0 +1,36 @@
+# How to read MIMIC-IV 3.1, for the dummy recipes: four tables of the hospital part.
+description: {unit: patient, time: datetime, version: "3.1"}
+units: {table: patients, column: subject_id}
+source: all
+verify:
+  version: {file: core/CHANGELOG.txt, contains: "MIMIC-IV v3.1", version: "3.1"}
+read:
+- reader: csv
+  options:
+    tables:
+      patients:
+        file: core/hosp/patients.csv.gz
+        subject: subject_id
+        subject_type: int
+        events:
+        - code: "SEX//{gender}"
+        - {code: AGE, value: anchor_age}
+      admissions:
+        file: core/hosp/admissions.csv.gz
+        subject: subject_id
+        subject_type: int
+        time: admittime
+        visit: hadm_id
+        events:
+        - code: MIMIC//ADMISSION
+        - {code: MIMIC//DISCHARGE, time: dischtime, present: [dischtime]}
+        - {code: MIMIC//DEATH, time: deathtime, present: [deathtime]}
+      labevents:
+        file: core/hosp/labevents.csv.gz
+        subject: subject_id
+        subject_type: int
+        time: charttime
+        visit: hadm_id
+        where: {itemid: ["50971", "50912"]}
+        events:
+        - {code: "LAB//{itemid}", value: valuenum}

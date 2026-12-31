@@ -1,0 +1,4 @@
+dataset = "harespod"
+task = "altitude_ranking_respiration"
+category = "inference"
+kind = "Physiology Classification"

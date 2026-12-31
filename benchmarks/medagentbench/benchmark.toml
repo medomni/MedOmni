@@ -1,0 +1,60 @@
+protocol = 2
+kind = "adapted"
+name = "medagentbench"
+version = "1.0"
+title = "MedAgentBench"
+authors = "Jiang et al., Stanford Machine Learning Group"
+paper = "https://arxiv.org/abs/2501.14654"
+source = "https://github.com/stanfordmlgroup/MedAgentBench/tree/99260117137b09f04837a8c18d18a1107efa55ae"
+license = "MIT"
+measure = "success rate, %"
+
+[sets.full]
+about = "all 300 tasks: 10 questions, 30 cases each"
+tasks = 300
+
+[sets.small]
+about = "10 tasks: the first case of each question"
+tasks = 10
+
+[[data]]
+name = "medagentbench"
+version = "99260117"
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/99260117137b09f04837a8c18d18a1107efa55ae/data/medagentbench/test_data_v2.json"
+sha256 = "b6e89b2ef82f1bef27c5778a644a8a66c7b25738bbd6a48d03ab3e5182df6ca8"
+to = "test_data_v2.json"
+
+# The authors keep their scoring code out of their repository, so MedOmni ships no copy. This one is Harbor's.
+[[data]]
+name = "medagentbench-grader"
+version = "c58f7e46"
+get = "Open, in Harbor's adapter. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/harbor-framework/adapters/c58f7e464b15e9f72958da345c696cde6ec7ed4b/src/medagentbench/refsol_pkg/refsol.py"
+sha256 = "893c8e7a2d382492b4c2ed8e5ad6eb980a1da3c0f38a6812d5a1262b921233a0"
+to = "refsol.py"
+
+# 900 published answers: the authors' runner and scoring code, with gpt-4o-mini, three times. Harbor ran and published them.
+[[parity]]
+name = "medagentbench-runs"
+version = "9e2aebde"
+get = "Open, in Harbor's parity experiments. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/harborframework/parity-experiments/resolve/9e2aebde419579e58d7183136184b0071faac3a3/adapters/medagentbench/original_parity/result_original_trial1.json"
+sha256 = "5841fcdf17c95b3b4d2d1a35916ae81369c341741a9a0207c00eb92cf389e4ff"
+to = "run1.json"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/harborframework/parity-experiments/resolve/9e2aebde419579e58d7183136184b0071faac3a3/adapters/medagentbench/original_parity/result_original_trial2.json"
+sha256 = "2cd7d89d6f35d70d0185713b80897e4fe50b879ccc564c977f7ca8890a8c87f1"
+to = "run2.json"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/harborframework/parity-experiments/resolve/9e2aebde419579e58d7183136184b0071faac3a3/adapters/medagentbench/original_parity/result_original_trial3.json"
+sha256 = "6268cc036a2261034a12baf6f87d37aedf6f49d06968225b14145ef9b1a1042b"
+to = "run3.json"

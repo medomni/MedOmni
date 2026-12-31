@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from medomni.perception import registry, scaffold
-from medomni.perception.registry import build, cards, check
+from medomni.tools.perception import registry, scaffold
+from medomni.tools.perception.registry import build, cards, check
 
 from ._gateway import ENCODERS, REPO, shipped
 
@@ -43,7 +43,7 @@ class ExpectedResponseTests(unittest.TestCase):
 
 
 def _encoder(root, card=None, dockerfile=None, family="cgm-5min-mgdl", name="model"):
-    edir = Path(root) / "perception/encoders" / family / name
+    edir = Path(root) / "tools/perception/encoders" / family / name
     edir.mkdir(parents=True)
     scaffold.write(edir.parent / ("x-" + name), family, name)  # a scaffold beside, for its card text
     text = (edir.parent / ("x-" + name) / "card.yaml").read_text()
@@ -72,7 +72,7 @@ class CardCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             edir = _encoder(root, dockerfile='FROM scratch\nCMD ["python", "/app/serve.py", "serve"]\n')
             errors, _ = cards.check(edir)
-            self.assertIn("Dockerfile does not run the shared runtime (medomni.perception.runtime.serve)", errors)
+            self.assertIn("Dockerfile does not run the shared runtime (medomni.tools.perception.runtime.serve)", errors)
 
     def test_the_card_contract_and_the_family_are_checked(self):
         with tempfile.TemporaryDirectory() as root:
@@ -82,7 +82,7 @@ class CardCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             edir = _encoder(root, family="no-such-family")
             errors, _ = cards.check(edir)
-            self.assertTrue(any("not declared in core/families/" in e for e in errors), errors)
+            self.assertTrue(any("not declared in datasets/families/" in e for e in errors), errors)
 
 
 class BuildTests(unittest.TestCase):
@@ -98,13 +98,13 @@ class BuildTests(unittest.TestCase):
             root = Path(directory)
             (root / "lib").mkdir()
             (root / "lib/a.py").write_text("A = 1\n")
-            edir = root / "perception/encoders/family/enc"
+            edir = root / "tools/perception/encoders/family/enc"
             edir.mkdir(parents=True)
             (edir / "Dockerfile").write_text("FROM scratch\n")
             (edir / "Dockerfile.dockerignore").write_text("*\n!lib\n!lib/a.py\n")
             dst = build.stage(edir, root)
             self.assertEqual("A = 1\n", (dst / "lib/a.py").read_text())
-            self.assertTrue((dst / "perception/encoders/family/enc/Dockerfile").exists())
+            self.assertTrue((dst / "tools/perception/encoders/family/enc/Dockerfile").exists())
 
     def _tree(self, directory):
         """The shared runtime and one encoder, outside git, so the key uses its file walk."""
@@ -117,7 +117,7 @@ class BuildTests(unittest.TestCase):
             else:
                 p.mkdir(parents=True, exist_ok=True)
                 (p / "x.py").write_text("A = 1\n")
-        edir = root / "perception/encoders/fam/enc"
+        edir = root / "tools/perception/encoders/fam/enc"
         edir.mkdir(parents=True)
         (edir / "adapter.py").write_text("x = 1\n")
         (edir / "card.yaml").write_text("id: fam__enc\nfamily: fam\n")
@@ -135,9 +135,9 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root, edir = self._tree(directory)
             before = build.build_key(edir, root)
-            (root / "src/medomni/perception/runtime/x.py").write_text("A = 2\n")
+            (root / "src/medomni/tools/perception/runtime/x.py").write_text("A = 2\n")
             middle = build.build_key(edir, root)
-            (root / "core/families/x.py").write_text("A = 3\n")
+            (root / "datasets/families/x.py").write_text("A = 3\n")
             self.assertEqual(3, len({before, middle, build.build_key(edir, root)}))
 
     def test_card_pin_change_changes_the_key(self):
@@ -192,15 +192,45 @@ def test_a_plugin_encoder_builds_from_the_repository_layout(tmp_path):
     import shutil
 
     family, name = "wearable-hr-1min-bpm", "example-mean"
-    source = REPO / "examples/medomni-example/src/medomni_example/content/perception/encoders" / family / name
+    source = REPO / "examples/medomni-example/src/medomni_example/content/tools/perception/encoders" / family / name
     edir = Path(shutil.copytree(source, tmp_path / "plugin" / family / name))
-    home = f"perception/encoders/{family}/{name}"
+    home = f"tools/perception/encoders/{family}/{name}"
     context = build.stage(edir, REPO)
     try:
         assert (context / home / "adapter.py").is_file() and (context / home / "testdata/input.json").is_file()
-        assert (context / "src/medomni/core").is_dir()
+        assert (context / "src/medomni/pipeline").is_dir()
         cmd = build.command(edir, REPO, context=context)
         assert cmd[cmd.index("-f") + 1] == str(context / home / "Dockerfile")
     finally:
         shutil.rmtree(context)
     assert build.build_key(edir, REPO) == build.build_key(source, REPO)
+
+
+def test_a_plugin_encoder_written_for_03_gets_the_shared_code_at_its_new_place(tmp_path):
+    """Its Dockerfile copies `src/medomni/core`, where the shared code was, and `core/families` and `perception/encoders`.
+    The plug-in's own files stay as they are."""
+    import shutil
+
+    family, name = "wearable-hr-1min-bpm", "example-mean"
+    source = REPO / "examples/medomni-example/src/medomni_example/content/tools/perception/encoders" / family / name
+    edir = Path(shutil.copytree(source, tmp_path / "plugin" / family / name))
+    for file in ("Dockerfile", "Dockerfile.dockerignore"):
+        (edir / file).write_text((edir / file).read_text().replace("medomni/pipeline", "medomni/core")
+                                 .replace("COPY src/medomni/tools/__init__.py medomni/tools/\n", "").replace("!src/medomni/tools/__init__.py\n", "")
+                                 .replace("medomni/tools/perception", "medomni/perception").replace("medomni.tools", "medomni")
+                                 .replace("datasets/families", "core/families").replace("tools/perception", "perception"))
+    mine = (edir / "Dockerfile").read_text()
+    assert cards.dockerfile_problems(edir / "Dockerfile") == []
+    context = build.stage(edir, REPO)
+    try:
+        assert (context / "src/medomni/pipeline/families").is_dir() and (context / "src/medomni/core/protocol.py").is_file()
+        assert (context / "core/families/aliases.yaml").is_file() and not (context / "datasets").exists()
+        assert (context / f"perception/encoders/{family}/{name}/testdata/input.json").is_file()
+        lines = (context / f"perception/encoders/{family}/{name}/Dockerfile").read_text().splitlines()
+        at = lines.index("COPY src/medomni/core medomni/core")
+        assert lines[at + 1:at + 3] == ["COPY src/medomni/pipeline medomni/pipeline", "COPY src/medomni/tools/__init__.py medomni/tools/"]
+        assert "COPY src/medomni/tools/perception/runtime medomni/tools/perception/runtime" in lines
+        assert lines[-1] == 'CMD ["python", "-m", "medomni.perception.runtime.serve", "serve"]' and len(lines) == len(mine.splitlines()) + 2
+    finally:
+        shutil.rmtree(context)
+    assert (edir / "Dockerfile").read_text() == mine

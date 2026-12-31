@@ -7,8 +7,8 @@ import jsonschema
 import pytest
 from pydantic import ValidationError
 
-from medomni.core import contracts as c
-from medomni.studio import schemas
+from medomni.pipeline import contracts as c
+from medomni.pipeline.construct import schemas
 
 from .contract_examples import EXAMPLES
 
@@ -54,7 +54,7 @@ def test_missing_required_field_is_named(name):
 def test_schemas_are_current():
     rendered = schemas.render()
     on_disk = {p.name: p.read_text(encoding="utf-8") for p in schemas.HERE.glob("*.schema.json")}
-    assert rendered == on_disk, "run: python -m medomni.studio.schemas"
+    assert rendered == on_disk, "run: python -m medomni.pipeline.construct.schemas"
 
 
 @pytest.mark.parametrize("name", sorted(EXAMPLES))
@@ -90,7 +90,7 @@ def test_rules_inside_contracts():
 
 def test_v1_task_ids():
     """R-147 fix 4: the v1 builder checks its own id form; Core does not."""
-    from medomni.studio.build.pool import BuildError, parse
+    from medomni.pipeline.construct.build.pool import BuildError, parse
 
     assert parse("dummy-mimic_aki@n4") == ("dummy-mimic_aki", "default", "n4")
     assert parse("dummy-mimic_aki:full@n4") == ("dummy-mimic_aki", "full", "n4")

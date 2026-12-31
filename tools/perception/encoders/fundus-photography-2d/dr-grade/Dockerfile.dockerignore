@@ -1,0 +1,20 @@
+# Only what the Dockerfile beside this file copies (BuildKit reads <Dockerfile>.dockerignore).
+*
+!datasets/families
+!tools/perception/encoders/fundus-photography-2d/dr-grade/adapter.py
+!tools/perception/encoders/fundus-photography-2d/dr-grade/card.yaml
+!tools/perception/encoders/fundus-photography-2d/dr-grade/fetch_assets.py
+!tools/perception/encoders/fundus-photography-2d/dr-grade/testdata
+!src/medomni/__init__.py
+!src/medomni/pipeline
+src/medomni/pipeline/benchmarks.py
+src/medomni/pipeline/checks
+src/medomni/pipeline/construct
+src/medomni/pipeline/data
+src/medomni/pipeline/evaluate
+src/medomni/pipeline/review
+!src/medomni/tools/__init__.py
+!src/medomni/tools/perception/__init__.py
+!src/medomni/tools/perception/runtime
+**/__pycache__
+**/*.pyc

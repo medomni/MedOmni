@@ -1,0 +1,24 @@
+services:
+  main:
+    depends_on:
+      mimic-tools:
+        condition: service_healthy
+  mimic-tools:
+    build:
+      context: .
+    command: ["python", "/opt/mimic/serve_recorded.py"]
+    environment:
+      MIMIC_BACKEND: duckdb
+      MIMIC_DATA_ROOT: /data/mimic
+      MIMIC_POLICY_TOOLS: "1"
+      POLICY_CORPUS_DIR: /data/policy_corpus
+      MIMIC_REQUIRE_API_SECRET: "0"
+      MIMIC_TOOLS_HOST: 0.0.0.0
+    volumes:
+      - ./mimic-data:/data/mimic:ro
+      - ./policy_corpus:/data/policy_corpus:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8799/healthz')"]
+      interval: 1s
+      timeout: 3s
+      retries: 60

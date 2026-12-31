@@ -1,11 +1,11 @@
 build/
-!src/medomni/studio/build/
+!benchmarks/medomni-bench/build/
 __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
 _artifacts/
-perception/var/
+tools/perception/var/
 
 # API keys: users export them in the shell; a local env file is never committed
 .env
@@ -16,7 +16,7 @@ perception/var/
 **/gold.csv
 atomtasks/
 runs/
-!src/medomni/bench/runs/
+!src/medomni/pipeline/evaluate/runs/
 
 # the private folder: a link to internal work, never committed (the push guard refuses it too)
 /private

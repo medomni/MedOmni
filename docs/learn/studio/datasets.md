@@ -9,7 +9,7 @@ your copy ──loading: format readers + dataset package──▶ event table �
 
 ## Dataset package
 
-One folder per dataset, `studio/datasets/<dataset>/`, read by the `medomni-v1` builder. It is configuration, not code:
+One folder per dataset, `datasets/<dataset>/`, read by the `medomni-v1` builder. It is configuration, not code:
 
 - `dataset.yaml`: a description, the format readers to use, the dataset's rules and its named definitions, the dataset's own [family converters](../core/families.md#family-converters), and the disk space each atom task gets (`storage_mb`)
 - `labels.yaml`: the label library
@@ -77,17 +77,24 @@ Before a run, Bench checks the agent's route against the policy: a denied route 
 
 MedOmni hosts no dataset, open or credentialed: you download every dataset yourself, with the list `medomni studio download-list <dataset>` writes, and the licenses differ only in each package's policy. MedOmni publishes recipes and config hashes, and, where a policy allows samples, a small data sample on Hugging Face. Build never reads a sample.
 
-Dummy data lets every command run with no credentials. Its scores only show that the pipeline works.
+Dummy data lets every command run with no credentials. Its scores only show that the pipeline works, so everything made from it is labelled "dummy test": the copy, the built tasks, the run, the scores and the reports. A dummy score is never listed beside a real one.
+
+To try MIMIC-IV's nine tasks with no licence:
+
+```bash
+medomni bench run --agent stand-in --set medomni-bench/mimic-iv-dummy
+```
 
 - A dataset's dummy data comes from its own `dataset.yaml` and `codes.csv`, with no extra file: the same tables, columns, codes and families, filled with generated values.
 - Every dataset package is loaded from its dummy data, so its configuration runs in CI.
 - `medomni studio dummy <dataset>` writes it to a folder, to look at or to run commands on.
+- With `--complete`, it writes whole invented patients instead, enough of each answer to build every task of the dataset. MedOmni's four datasets have this, from their [`hooks/dummy.py`](../../reference/datasets.md#hooks). The dummy MIMIC-IV has no bedside waveforms.
 
 ## Where it lives
 
-- `studio/datasets/<dataset>/`: the dataset package, with its own converters
-- `src/medomni/core/loading/`: the format readers and the loader
-- `src/medomni/core/families/`: the converter interface and the dummy-data generator
+- `datasets/<dataset>/`: the dataset package, with its own converters
+- `src/medomni/pipeline/loading/`: the format readers and the loader
+- `src/medomni/pipeline/families/`: the converter interface and the dummy-data generator
 - your workspace: the path to your copy, and the cache
 
 ## Where next

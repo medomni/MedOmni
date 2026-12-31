@@ -7,7 +7,7 @@ from types import SimpleNamespace as NS
 import pytest
 import yaml
 
-from medomni.bench.scoring import encoder_use
+from medomni.pipeline.evaluate.scoring import encoder_use
 
 FX = Path(__file__).parent / "fixtures/encoder_use"
 EXPECT = yaml.safe_load((FX / "EXPECTATIONS.yaml").read_text())
@@ -64,8 +64,8 @@ def test_summary_over_fixture_atoms():
 def test_a_score_row_carries_the_cells_encoder_use(tmp_path, monkeypatch):
     """write_records grades a perception arm's trials into encoder_use.jsonl; score_run puts the summary on each row.
     A no-perception job writes no file, and its rows carry an empty encoder_use."""
-    from medomni.bench import runs
-    from medomni.bench.scoring import score_run
+    from medomni.pipeline.evaluate import runs
+    from medomni.pipeline.evaluate.scoring import score_run
 
     content = tmp_path / "tree/_content/p"
     content.mkdir(parents=True)

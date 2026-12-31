@@ -1,0 +1,17 @@
+name = "agentrx"
+version = "0.1"
+title = "AgentRx"
+authors = "NYU Abu Dhabi, Center for Artificial Intelligence and Robotics"
+paper = "https://github.com/nyuad-cai/AgentRX"
+source = "https://github.com/nyuad-cai/AgentRX/tree/6b30c7ed"
+license = "none stated on the authors' own code; MIT on its mimic4extract/ folder"
+measure = "AUROC"
+
+[sets]
+made-up = "200 invented ICU stays in the authors' layout. No number from it means anything."
+
+[[data]]
+name = "agentrx-made-up"
+version = "1"
+licensed = false
+get = "Nothing to get: cases.py invents the stays. The real set needs MIMIC-IV-Note 2.2, which is not on this machine, and the authors' dataset creator drops every stay with no discharge note."

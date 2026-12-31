@@ -3,12 +3,12 @@ import json
 
 import pytest
 
-from medomni.bench.runs import routes
-from medomni.core.contracts import DatasetPolicy, load, load_data
-from medomni.core.loading import find_package
-from medomni.core.tasks import layout
+from medomni.pipeline.evaluate.runs import routes
+from medomni.pipeline.contracts import DatasetPolicy, load, load_data
+from medomni.pipeline.loading import find_package
+from medomni.pipeline.tasks import layout
 
-from tests.core.contract_examples import EXAMPLES
+from tests.pipeline.contract_examples import EXAMPLES
 
 POLICY = EXAMPLES["dataset-policy"][0]
 
@@ -54,12 +54,12 @@ def test_unknown_rules_refuse_all_but_local(tmp_path, policies):
 
 
 def test_preflight_refuses_a_denied_route(tmp_path, policies, monkeypatch, capsys):
-    from medomni.bench import runs
+    from medomni.pipeline.evaluate import runs
 
     policies.update({"closed": ({"local": "allow", "cloud": "deny"}, {}),
                      "cond": ({"local": "allow", "cloud": "conditional"}, {"cloud": "zero retention"})})
     monkeypatch.setattr(runs, "task_checks", lambda tree, task, arms: [])
-    from medomni.bench.scoring import standins
+    from medomni.pipeline.evaluate.scoring import standins
 
     monkeypatch.setattr(standins, "problems", lambda tree, task: [])  # these tasks have no answers to score
     tree = _tree(tmp_path, {"t1": ["cond"], "t2": ["closed"]})

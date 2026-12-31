@@ -9,8 +9,8 @@ import subprocess
 V02_FOLDERS = ("assurance", "data_manifest", "data_task", "harness", "release", "tools", "runs", "perception")
 # v0.3 content in a v0.2 folder name: the encoders and their records, and the export's release/ folder, flat but for
 # its hooks/ (v0.2's release/ held version folders such as release/v0.1.1/)
-KEPT = re.compile(r"^(perception/encoders/|perception/deployed\.yaml$|perception/deployment\.yaml$|release/(hooks/)?[^/]+$)")
-CORE_HELPERS = {"sha256", "sha256_file", "sha256_dir", "quick_sha", "dir_hash"}  # medomni.core.hashing's, and v0.2's names
+KEPT = re.compile(r"^(tools/perception/(encoders/|deployed\.yaml$|deployment\.yaml$)|release/(hooks/)?[^/]+$)")
+CORE_HELPERS = {"sha256", "sha256_file", "sha256_dir", "quick_sha", "dir_hash"}  # medomni.pipeline.hashing's, and v0.2's names
 
 
 def _tracked(repo, *paths):
@@ -25,7 +25,7 @@ def test_v02_folders_hold_only_v03_content(repo):
 def test_no_encoder_folder_reaches_into_the_repository(repo):
     """v0.2's demo.py put the repository on sys.path to import perception/container.py; the image copies what it needs."""
     reach = re.compile(r"sys\.path\.insert\(0, str\(Path\(__file__\)\.resolve\(\)\.parents\[")
-    files = [f for f in _tracked(repo, "perception/encoders") if f.endswith(".py")]
+    files = [f for f in _tracked(repo, "tools/perception/encoders") if f.endswith(".py")]
     assert [f for f in files if reach.search((repo / f).read_text(encoding="utf-8"))] == []
     assert not [f for f in files if f.endswith("/demo.py")]
 
@@ -36,5 +36,5 @@ def test_core_hash_helpers_are_defined_once(repo):
         for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.lstrip("_") in CORE_HELPERS:
                 found.setdefault(node.name.lstrip("_"), []).append(p.relative_to(repo).as_posix())
-    assert found == {"sha256_file": ["src/medomni/core/hashing.py"], "quick_sha": ["src/medomni/core/hashing.py"],
-                     "dir_hash": ["src/medomni/core/hashing.py"]}
+    assert found == {"sha256_file": ["src/medomni/pipeline/hashing.py"], "quick_sha": ["src/medomni/pipeline/hashing.py"],
+                     "dir_hash": ["src/medomni/pipeline/hashing.py"]}

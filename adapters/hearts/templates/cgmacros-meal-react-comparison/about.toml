@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "meal_react_comparison"
+category = "inference"
+kind = "Individual-level Analysis"

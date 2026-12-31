@@ -2,7 +2,7 @@
 
 The fields of a family file and of `aliases.yaml`. [Families](../learn/core/families.md) explains how the registry is used.
 
-Contract: family registry, one file per family in `core/families/<id>.yaml`, plus `core/families/aliases.yaml`.
+Contract: family registry, one file per family in `datasets/families/<id>.yaml`, plus `datasets/families/aliases.yaml`.
 
 ## Family file
 

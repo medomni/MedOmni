@@ -1,0 +1,3 @@
+# MIMIC-IV-Ext-CDM 1.1: the 2,400 patients of the four abdominal diseases, as the authors prepared them.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: patient, time: datetime, version: "1.1"}

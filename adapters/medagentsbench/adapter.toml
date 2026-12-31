@@ -1,0 +1,137 @@
+name = "medagentsbench"
+version = "1.0"
+title = "MedAgentsBench"
+authors = "Tang, Shao et al., Gerstein Lab, Yale University"
+paper = "https://arxiv.org/abs/2503.07459"
+source = "https://github.com/gersteinlab/MedicalAgentsBench/tree/2e0ee95748523e02d15051f9fbe2961538afdd92"
+license = "MIT"
+measure = "average accuracy over the 9 source datasets, %"
+
+[sets]
+full = "all 891 questions of the hard set, from 10 source datasets"
+small = "20 questions: 2 from each source dataset"
+
+[[data]]
+name = "medagentsbench"
+version = "2e0ee957"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medqa/test_hard.jsonl"
+sha256 = "ba4680bc129139bf8b466d506f077bfce7ac978dfaf2a9367d484d3d91c454bb"
+to = "medqa.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/pubmedqa/test_hard.jsonl"
+sha256 = "868f7cf06b34a77a55341256929985edda5225c61479661a4141db10198e2947"
+to = "pubmedqa.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medmcqa/test_hard.jsonl"
+sha256 = "2ea559cdcb8efb8fefcbe2ea7545077d068d8db3bf2bfb0266f79d1a1d010ff1"
+to = "medmcqa.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medbullets/test_hard.jsonl"
+sha256 = "5376f5a9a405744a6aba2de0b01463de8b96ef75d430769d3301c6cf8262df37"
+to = "medbullets.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/mmlu/test_hard.jsonl"
+sha256 = "a56532c751131af398fbd82f2b32047a9b959fa543e5f8b7de312cdfa49597f9"
+to = "mmlu.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/mmlu-pro/test_hard.jsonl"
+sha256 = "d939f2fd3b59ff9e984283b8cf85ed1779b6b84a09e8964baf99c4ef4edb59eb"
+to = "mmlu-pro.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medexqa/test_hard.jsonl"
+sha256 = "b663adf61cbc1bddfb722b08ecd3610ddbd097f7117d6c1b6403a29053795d3b"
+to = "medexqa.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medxpertqa-r/test_hard.jsonl"
+sha256 = "0100818865c1cbfb3e22effb740e1c447057e00b4e2282a0e1e52dd974e06cf1"
+to = "medxpertqa-r.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/medxpertqa-u/test_hard.jsonl"
+sha256 = "17ee51475d8121ba8b9d1687ede55fc2bda5968bd59b9a04a45a2897f72346ec"
+to = "medxpertqa-u.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/gersteinlab/MedicalAgentsBench/2e0ee95748523e02d15051f9fbe2961538afdd92/data/afrimedqa/test_hard.jsonl"
+sha256 = "769712a251030647d7cf5a943e85a5bed36f0c14a2a1aab2e64a4ae333e27a5f"
+to = "afrimedqa.jsonl"
+
+# The authors' second copy of the same questions, which the build does not read.
+[[parity]]
+name = "medagentsbench-hf"
+version = "655f9706"
+licensed = false
+get = "Open, on Hugging Face. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedQA/test_hard-00000-of-00001.parquet"
+sha256 = "e0837ec6777642d7c3dd057e683a227d87297c96499bdcdc62e6d61b18670057"
+to = "medqa.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/PubMedQA/test_hard-00000-of-00001.parquet"
+sha256 = "80390c2c83cc581facfaa2a1b7b44b5354d0be49b218b3e0687d2a3ca31835ce"
+to = "pubmedqa.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedMCQA/test_hard-00000-of-00001.parquet"
+sha256 = "641f1c4e86b3ce4d6c7720faf1319b2255fc357420586965a7e17a7c8496ccdb"
+to = "medmcqa.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedBullets/test_hard-00000-of-00001.parquet"
+sha256 = "23a8e0ac61dc0b40496c7c5bd3d00259c973aaba963fe7093f375c56d981a750"
+to = "medbullets.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MMLU/test_hard-00000-of-00001.parquet"
+sha256 = "3073e93178e698e59517e8f099ee7f6a2de3be63e1bb6a9b55196d2896c21249"
+to = "mmlu.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MMLU-Pro/test_hard-00000-of-00001.parquet"
+sha256 = "835ec5608eee9308f879da366983abaec12dab8e155ed4d41d1521d21e451894"
+to = "mmlu-pro.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedExQA/test_hard-00000-of-00001.parquet"
+sha256 = "6ac5694ad7a346e6a3e399d2eb5276724e3fc2eb18c6127a86aba1d4df11d730"
+to = "medexqa.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedXpertQA-R/test_hard-00000-of-00001.parquet"
+sha256 = "954101e19c35d1785ff32287e4f311786601da96442219a937c2da40b4bbc37c"
+to = "medxpertqa-r.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/MedXpertQA-U/test_hard-00000-of-00001.parquet"
+sha256 = "a2bee04a5f3d5c3ab5afdf2776fe93629af41aaacc0e9365911c75de4bd31f73"
+to = "medxpertqa-u.parquet"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/super-dainiu/MedicalAgentsBench/resolve/655f9706ad00e8480ebdc1dbd9a68c1c4da284f7/AfrimedQA/test_hard-00000-of-00001.parquet"
+sha256 = "f7611a412c1a83cac166bc7cbf704eb24bfff74a5f7c7ffb467a844fb35746fa"
+to = "afrimedqa.parquet"
+
+# The whole repository: the authors' prompt, scoring code, published answers and published tables. 280 MB.
+[[parity]]
+name = "medagentsbench-repository"
+version = "2e0ee957"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://codeload.github.com/gersteinlab/MedicalAgentsBench/tar.gz/2e0ee95748523e02d15051f9fbe2961538afdd92"
+sha256 = "7efe821a10300c4eac21130bd3fb6aa6229e2943a0447d414b4145ffa4e543d7"
+to = "repository.tar.gz"

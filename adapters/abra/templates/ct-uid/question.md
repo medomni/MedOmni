@@ -1,0 +1,1 @@
+What is the SeriesInstanceUID of the CT series in the {{patient}} study? Query the series metadata and find the series with modality CT. Answer with only the SeriesInstanceUID string, no label or other text.

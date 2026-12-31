@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from medomni.core import families
-from medomni.core.families import check
-from medomni.core.loading import find_package
-from medomni.core.loading.hooks import file_module
+from medomni.pipeline import families
+from medomni.pipeline.families import check
+from medomni.pipeline.loading import find_package
+from medomni.pipeline.loading.hooks import file_module
 
 v = file_module(find_package("vitaldb"), "converters/vital_to_wfdb.py", "converter")  # VitalDB's own (R-145)
 

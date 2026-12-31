@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-PERCEPTION = Path(__file__).resolve().parents[2] / "perception"
+PERCEPTION = Path(__file__).resolve().parents[2] / "tools/perception"
 
 from ._runtime import contract  # noqa: E402
 
@@ -113,7 +113,7 @@ class FamilyAliasTests(unittest.TestCase):
         )
 
     # v0.2's generated alias file is gone: aliases come from Core's families module (R-120), whose own
-    # tests (tests/core/test_aliases.py) cover malformed alias files.
+    # tests (tests/pipeline/test_aliases.py) cover malformed alias files.
 
 
 class BadInputTests(unittest.TestCase):

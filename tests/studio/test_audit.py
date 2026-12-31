@@ -3,10 +3,10 @@ import json
 import shutil
 from pathlib import Path
 
-from medomni.core import workspace
-from medomni.core.cli import main
-from medomni.studio.review import engine, matrix, verdicts
-from medomni.studio.review.scope import Scope
+from medomni.pipeline import workspace
+from medomni.pipeline.cli import main
+from medomni.pipeline.construct.review import engine, matrix, verdicts
+from medomni.pipeline.construct.review.scope import Scope
 
 
 def audit_dir():
@@ -42,7 +42,7 @@ def test_audit_runs_and_writes_the_report(built, capsys):
 
 def test_task_isolation_reads_benchs_task_check(built, monkeypatch):
     ws, pair = built
-    import medomni.studio.build as b
+    import medomni.pipeline.construct.build as b
 
     monkeypatch.setattr(b, "run_checks", lambda p, ws=None, arm_names=None: [f"no answer in the evidence: {pair}: table labs holds a guarded code"])
     main(["studio", "audit", "--only", "tasks"])
@@ -82,7 +82,7 @@ def test_task_verdict_survives_an_arm_change_and_reverts_on_a_label_change(built
     ws, pair = built
     scope = _scope(ws, pair)
     reviews = tmp_path / "reviews"
-    from medomni.studio import common
+    from medomni.pipeline.construct import common
 
     p = common.load_pair(pair)
     h = verdicts.task_binding(p)
@@ -108,7 +108,7 @@ def test_task_verdict_survives_an_arm_change_and_reverts_on_a_label_change(built
 
 def test_ladder_rungs_share_one_binding(built):
     ws, pair = built
-    from medomni.studio import common
+    from medomni.pipeline.construct import common
 
     a = common.load_pair(pair)
     b = common.load_pair(pair)
@@ -116,7 +116,7 @@ def test_ladder_rungs_share_one_binding(built):
 
 
 def test_encoder_verdict_reverts_after_a_card_change(tmp_path):
-    src = Path(__file__).resolve().parents[2] / "perception/encoders/cgm-5min-mgdl/pyagata"
+    src = Path(__file__).resolve().parents[2] / "tools/perception/encoders/cgm-5min-mgdl/pyagata"
     edir = tmp_path / "family/enc"
     edir.mkdir(parents=True)
     shutil.copy(src / "card.yaml", edir / "card.yaml")
@@ -129,7 +129,7 @@ def test_encoder_verdict_reverts_after_a_card_change(tmp_path):
 def test_unsigned_human_verdict_is_unassessed(built, tmp_path):
     ws, pair = built
     scope = _scope(ws, pair)
-    from medomni.studio import common
+    from medomni.pipeline.construct import common
 
     reviews = tmp_path / "reviews"
     _verdict(reviews, "human", "T-CLIN.1", pair, verdicts.task_binding(common.load_pair(pair)))
@@ -158,9 +158,9 @@ def test_review_form_round_trip_binds_the_config_hash(built, tmp_path, capsys):
 
 
 def test_family_cell_checks_samples(built, tmp_path):
-    from medomni.core import families
-    from medomni.core.families.dummy import make_dummy
-    from medomni.studio.review.checks.families import run
+    from medomni.pipeline import families
+    from medomni.pipeline.families.dummy import make_dummy
+    from medomni.pipeline.construct.review.checks.families import run
 
     fid = "body-position-code-10hz"
     d = tmp_path / fid
@@ -174,16 +174,18 @@ def test_family_cell_checks_samples(built, tmp_path):
     assert any(i.check == "F-CONF.1" and i.outcome == matrix.PASS for i in sink.items)
 
 
-def test_no_project_imports_studio():
+def test_neither_a_run_nor_a_tool_names_construct():
     src = Path(__file__).resolve().parents[2] / "src/medomni"
-    for project in ("core", "bench", "perception"):
-        for p in (src / project).rglob("*.py"):
-            assert "medomni.studio" not in p.read_text(encoding="utf-8"), p
+    for part in ("pipeline/evaluate", "tools"):
+        files = list((src / part).rglob("*.py"))
+        assert files  # the folder is where this test looks
+        for p in files:
+            assert "medomni.pipeline.construct" not in p.read_text(encoding="utf-8"), p
 
 
 def test_the_summary_line_shows_outcomes_after_severity(built, capsys, monkeypatch):
     """The per-asset line agrees with REPORT.md and FINDINGS.md: a demoted strict fail counts as a warn (s4 part 2)."""
-    from medomni.studio.review.checks import data
+    from medomni.pipeline.construct.review.checks import data
 
     real = data.run
 
@@ -203,7 +205,7 @@ def test_the_summary_line_shows_outcomes_after_severity(built, capsys, monkeypat
 
 def test_a_coded_name_column_is_not_a_direct_identifier(tmp_path):
     """VitalDB's labs.name holds lab test names, each a `LAB//<name>` code (s4 part 2)."""
-    from medomni.studio.review.checks import data
+    from medomni.pipeline.construct.review.checks import data
 
     codes = ({"LAB//alb", "LAB//hb"}, {("labs", "alb"), ("labs", "hb")})
     (tmp_path / "labs.csv").write_text("caseid,dt,name,result\n1,0,alb,4.1\n1,5,hb,12\n")
@@ -237,7 +239,7 @@ class _Sink:
 def test_a_wfdb_record_is_listed_by_its_header(tmp_path):
     """The builder lists a WFDB record's .hea and stages its .dat beside it (render.inventory); a .dat with no listed
     header is still refused (s4 part 2)."""
-    from medomni.studio.review.checks import tasks
+    from medomni.pipeline.construct.review.checks import tasks
 
     s = _Sink()
     tasks._inventory(s, "a", _atom(tmp_path, ["files/1/abp.hea"], ["files/1/abp.hea", "files/1/abp.dat"]), "")

@@ -1,0 +1,4 @@
+dataset = "coughvid"
+task = "cough_detection_good_qual"
+category = "inference"
+kind = "Individual-level Analysis"

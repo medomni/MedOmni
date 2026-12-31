@@ -1,0 +1,121 @@
+protocol = 2
+kind = "adapted"
+name = "mimic-cdm"
+version = "1.0"
+title = "MIMIC-CDM"
+authors = "Paul Hager, Friederike Jungmann, Robbie Holland et al., Technical University of Munich"
+paper = "https://doi.org/10.1038/s41591-024-03097-1"
+source = "https://github.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/tree/e1b4a522"
+license = "MIT on the authors' code; the data needs a PhysioNet licence"
+measure = "Gracious Diagnosis, % (mean over the four diseases)"
+better = "higher"
+
+[sets.full]
+about = "all 2,400 patients of MIMIC-IV-Ext-CDM 1.1"
+tasks = 2400
+
+[sets.made-up]
+about = "four invented patients, one of each disease, in the authors' file shape"
+tasks = 4
+
+[[data]]
+name = "mimic-iv-ext-cdm"
+version = "1.1"
+get = "PhysioNet credentialed access: sign the data use agreement at https://physionet.org/content/mimic-iv-ext-cdm/ and download version 1.1. Version 1.0 has no pathology_ids.json. MIMIC-IV itself is not needed."
+sets = ["full"]
+
+[[data]]
+name = "mimic-iv-demo"
+version = "2.2"
+get = "Open, no login: hosp/d_labitems.csv.gz and hosp/microbiologyevents.csv.gz from https://physionet.org/files/mimic-iv-demo/2.2/. The invented patients' test names come from here, through the authors' own labs.py."
+sets = ["made-up"]
+
+[[data]]
+name = "mimic-cdm-code"
+version = "e1b4a522"
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/agents/AgentAction.py"
+sha256 = "49eee7a55edc28a94023a32a787ffc3188be78da651b20d585f68fb9b807661e"
+to = "agents/AgentAction.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/agents/DiagnosisWorkflowParser.py"
+sha256 = "1415cb71bbe467cbe8c721d1782d866ade1767016c2b31e99f48641ba6919ed0"
+to = "agents/DiagnosisWorkflowParser.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/agents/prompts.py"
+sha256 = "b97ccd6f4295d716aece64ea6015d5e77c6d0ca8a62f556d9248295f628f9495"
+to = "agents/prompts.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/tools/Actions.py"
+sha256 = "f115bd6f365be0c4b0aefcf6038f93c51616965455c84799071e1dbda7bf652e"
+to = "tools/Actions.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/tools/Tools.py"
+sha256 = "f037f8dfe57e7466f004d974308414e31c4e40ada9293d56835b0d2865662130"
+to = "tools/Tools.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/tools/utils.py"
+sha256 = "4ed19fd8e67ed3630751e90156e95829c18f2f8c361a052e1f480240af66a721"
+to = "tools/utils.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/utils/nlp.py"
+sha256 = "db3746ff6b9838478511464493674d616d5e65d283c6622a9df3e46cea4d3ecb"
+to = "utils/nlp.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/dataset/labs.py"
+sha256 = "d177888ee2ebaca866a723adb474ffb39f73e0409d69391391dfbf68b916c664"
+to = "dataset/labs.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/dataset/utils.py"
+sha256 = "32ce03e6ff0044902c905c3a020d220f68224be29c78157a0786d0fa17293fd6"
+to = "dataset/utils.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/models/utils.py"
+sha256 = "1b11474de99356801e94d8a4b1a6726c33b278d4e831fe67e704762b73ecb1fe"
+to = "models/utils.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/evaluators/pathology_evaluator.py"
+sha256 = "a1832d2b14dfd056ddfac4b7dfdd6f44580510dec3356c4d568c1d39418f71ec"
+to = "evaluators/pathology_evaluator.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/evaluators/appendicitis_evaluator.py"
+sha256 = "ef41d5cacff3869e6dc45dcd9797459d836c512b059f8364ed30eeb0cf2ce3c3"
+to = "evaluators/appendicitis_evaluator.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/evaluators/cholecystitis_evaluator.py"
+sha256 = "0f3ecc0f7b651d3827e723c1016f896f405ea3ddc634976d579f74b4791e0c2a"
+to = "evaluators/cholecystitis_evaluator.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/evaluators/diverticulitis_evaluator.py"
+sha256 = "04fc73db561d7e7bf12140c43fadf1ca6e447ae92975f79164a84b6047103d99"
+to = "evaluators/diverticulitis_evaluator.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/evaluators/pancreatitis_evaluator.py"
+sha256 = "3b836c2519e6286b4a9eda759964eedda6af3c954ff2332dced879da5c83e82f"
+to = "evaluators/pancreatitis_evaluator.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/icd/procedure_mappings.py"
+sha256 = "593e167e989cc6cd2ae4ce31159c54dfd7fe80269c1b6c6c9a0314cd65ed3321"
+to = "icd/procedure_mappings.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/paulhager/MIMIC-Clinical-Decision-Making-Framework/e1b4a5228531ef9fa77bf57189fc5828d27acdcb/LICENSE.txt"
+sha256 = "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"
+to = "LICENSE.txt"

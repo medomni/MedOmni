@@ -1,0 +1,25 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MedAgentsBench's hard question sets, nine .jsonl files from the authors' repository.
+dataset: medagentsbench
+version: "2e0ee957"
+access: open
+license:
+  id: MIT
+  url: https://github.com/gersteinlab/MedicalAgentsBench/blob/2e0ee95748523e02d15051f9fbe2961538afdd92/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+  restriction: each source question set (MedQA, PubMedQA, MedMCQA, MedBullets, MMLU, MMLU-Pro, MedExQA, MedXpertQA) keeps its own terms
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/gersteinlab/MedicalAgentsBench/tree/2e0ee95748523e02d15051f9fbe2961538afdd92

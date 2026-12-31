@@ -14,10 +14,10 @@ try:
 except ImportError:                                   # pragma: no cover
     raise unittest.SkipTest("fastapi is not installed")
 
-from medomni.perception.gateway import config
-from medomni.perception.gateway.app import create_app
-from medomni.perception.gateway.catalog import Catalog
-from medomni.perception.gateway.pool import PoolError, StartError, UpstreamError
+from medomni.tools.perception.gateway import config
+from medomni.tools.perception.gateway.app import create_app
+from medomni.tools.perception.gateway.catalog import Catalog
+from medomni.tools.perception.gateway.pool import PoolError, StartError, UpstreamError
 
 VITALS = "clinical-measurement-irregular__labs-summary"  # rule-vitals is not shipped (R-63)
 DATA = ENCODERS / VITALS.replace("__", "/", 1) / "testdata"
@@ -181,7 +181,7 @@ class EncodeTests(unittest.TestCase):
             self.assertEqual(409, got.status_code)
 
     def test_evidence_follows_its_contract(self):
-        from medomni.core.contracts import Evidence, load_data
+        from medomni.pipeline.contracts import Evidence, load_data
 
         with client(FakePool()) as api:
             answer = api.post("/encode", json=self.body()).json()

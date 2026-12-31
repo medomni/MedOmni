@@ -59,15 +59,15 @@ A task that fails either has broken answers or scoring, such as an answer for no
 
 ## Results file
 
-`results.jsonl` in your workspace holds the score records (`kind: score`). The run records (`kind: run`) stay in each [run folder](runs.md#run-folders)'s `runs.jsonl`.
+`results.jsonl` in your workspace holds the score records (`kind: score`). A score on generated data has `data: dummy`. The run records (`kind: run`) stay in each [run folder](runs.md#run-folders)'s `runs.jsonl`.
 
 - Only `medomni bench score` writes it.
 - Lines are never edited; for a repeated `run_id`, the latest line wins.
 
 ## Where it lives
 
-- `src/medomni/bench/scoring/`: the scorer, the behaviour metrics and the stand-in agents
-- `src/medomni/bench/metrics.py`: `auc`, `qwk` and `mae`
+- `src/medomni/pipeline/evaluate/scoring/`: the scorer, the behaviour metrics and the stand-in agents
+- `src/medomni/pipeline/evaluate/metrics.py`: `auc`, `qwk` and `mae`
 - your workspace: `results.jsonl`
 
 ## Where next

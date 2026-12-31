@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from medomni.core import plugins
-from medomni.perception.registry import RegistryError, check
+from medomni.pipeline import plugins
+from medomni.tools.perception.registry import RegistryError, check
 
 REPO = Path(__file__).resolve().parents[2]
-DOCKERFILES = sorted((REPO / "perception/encoders").glob("*/*/Dockerfile"))
+DOCKERFILES = sorted((REPO / "tools/perception/encoders").glob("*/*/Dockerfile"))
 CPU = "https://download.pytorch.org/whl/cpu"
 FROM = "FROM python:3.11-slim\n"
 
@@ -68,16 +68,17 @@ def test_the_torch_in_a_built_image(builds, version, refused):
     assert len(check.image_torch_problems(version, builds)) == refused
 
 
-def _plugin(tmp_path, name, text):
+def _plugin(tmp_path, name, text, file=check.PLUGIN_TORCH):
     root = tmp_path / name
-    (root / "perception").mkdir(parents=True)
-    (root / check.PLUGIN_TORCH).write_text(text)
+    (root / file).parent.mkdir(parents=True)
+    (root / file).write_text(text)
     return plugins.Folder(name, name, f"{name}:content", root)
 
 
-def test_a_plugin_folder_replaces_the_list(tmp_path, monkeypatch):
+@pytest.mark.parametrize("file", [check.PLUGIN_TORCH, "perception/torch.yaml"])  # now, and in 0.3
+def test_a_plugin_folder_replaces_the_list(tmp_path, monkeypatch, file):
     """A GPU host ships its own list."""
-    gpu = _plugin(tmp_path, "gpuhost", "index: https://download.pytorch.org/whl/cu124\nbuild: cu124\nversions: [2.6.0]\n")
+    gpu = _plugin(tmp_path, "gpuhost", "index: https://download.pytorch.org/whl/cu124\nbuild: cu124\nversions: [2.6.0]\n", file)
     monkeypatch.setattr(plugins, "folders", lambda: [gpu])
     assert check.torch_builds() == {"index": "https://download.pytorch.org/whl/cu124", "build": "cu124",
                                     "versions": ["2.6.0"]}

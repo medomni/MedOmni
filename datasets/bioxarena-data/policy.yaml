@@ -1,0 +1,25 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# BioXArena's public chemical-biology tables: one train.csv per task.
+dataset: bioxarena-data
+version: "2026-10-07"
+access: open
+license:
+  id: CC BY-NC 4.0
+  url: https://creativecommons.org/licenses/by-nc/4.0/
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: false
+  restriction: non-commercial, and each task's own source terms also apply
+sources:
+- the archive's MANIFEST.txt
+- https://huggingface.co/datasets/mbzuai-ai4bio/BioXArena-Data-Public

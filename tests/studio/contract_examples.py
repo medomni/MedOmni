@@ -1,5 +1,5 @@
 """One valid instance per Studio contract schema (R-147), plus one required field to drop from each. Invented values only."""
-from tests.core.contract_examples import EXAMPLES as CORE
+from tests.pipeline.contract_examples import EXAMPLES as CORE
 
 EXAMPLES = {
     "v1-dataset-config": (CORE["dataset-config"][0] | {"definitions": {"adult": {"any": ["^AGE//"]}}}, CORE["dataset-config"][1]),

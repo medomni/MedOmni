@@ -1,0 +1,1 @@
+- After a line with `REQUEST IMAGES`, the image is at http://clinic:8080/image.jpg.

@@ -1,0 +1,27 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MIMIC-IV-Ext-CDM 1.1: the 2,400 patients of the four abdominal diseases, as the authors prepared them.
+dataset: mimic-iv-ext-cdm
+version: "1.1"
+access: credentialed
+license:
+  id: PhysioNet Credentialed Health Data License 1.5.0
+  url: https://physionet.org/content/mimic-iv-ext-cdm/view-license/1.1/
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: conditional
+route_conditions:
+  cloud: verified zero retention, no training and no human review
+use:
+  commercial: false
+  restriction: lawful use in scientific research only (licence item 6)
+ids: ['[123]\d{7}']  # patients, hospital stays and ICU stays: 8 digits, from 1, 2 and 3 (the MIMIC-IV documentation)
+sources:
+- https://physionet.org/content/mimic-iv-ext-cdm/1.1/

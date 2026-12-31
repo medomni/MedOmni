@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "meal_img_classification"
+category = "inference"
+kind = "Physiology Classification"

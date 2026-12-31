@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.studio.build import checks, content
-from medomni.studio.build.labels import anchor
-from medomni.studio.build.pool import Patient, Pool, load_pair
+from medomni.pipeline.construct.build import checks, content, where
+from medomni.pipeline.construct.build.labels import anchor
+from medomni.pipeline.construct.build.pool import Patient, Pool, load_pair
 
 FIX = Path(__file__).parent / "fixtures/checks"
 EXPECT = yaml.safe_load((FIX / "EXPECTATIONS.yaml").read_text())
@@ -93,3 +93,34 @@ def test_a_short_target_is_marked_and_a_short_drawn_target_is_refused():
         {"in_hospital_death": int(i < 2), "readmit_30d": i % 2, "prolonged_stay_gt7d": i % 2, "ed_revisit_30d": i % 2} for i in range(20)])
     problems, _ = checks.enough_patients(result, [str(i) for i in range(20)])
     assert any("in_hospital_death" in p for p in problems)
+
+
+def test_the_tasks_of_03_keep_their_hash(repo):
+    """A clinician's sign-off counts only while the task's hash is the same, so even a comment in its files must stay."""
+    import hashlib
+
+    from medomni.pipeline.construct.build.pool import load_pair
+    from medomni.pipeline.construct.review.verdicts import task_binding
+
+    files = sorted(repo.glob("benchmarks/medomni-bench/questions/*/tasks/*/cohorts/*.yaml"))
+    found = "".join(task_binding(load_pair(f"{f.parents[1].name}@{f.stem}")) for f in files)
+    assert len(files) == 40 and hashlib.sha256(found.encode()).hexdigest() == "e18a365c966b4b6973a9ccf6cdc2d85bd946fd3ee7b1ee9950c29e941a960569"
+
+
+def test_a_hash_stays_when_the_files_move(repo, tmp_path):
+    """The hash holds the names of 0.3's folders, for the task's own files and for the arm's."""
+    import dataclasses
+    import shutil
+
+    from medomni.pipeline.construct import build
+    from medomni.pipeline.construct.build.pool import load_pair
+
+    ladder = next(iter(sorted(repo.glob("benchmarks/medomni-bench/questions/*/tasks/*/cohorts/ladder.yaml"))))
+    pair = load_pair(f"{ladder.parents[1].name}@ladder")
+    new = tmp_path / "datasets" / pair.package.name
+    shutil.copytree(pair.package, new)
+    shutil.copytree(where.rules(pair.package), new, dirs_exist_ok=True)  # a package with its own questions, as in 0.3
+    moved = dataclasses.replace(pair, package=new)
+    arms = [build._arm(a) for a in ("modality-ladder", "encoders")]
+    assert moved.config_files() != pair.config_files()
+    assert build.config_hashes(moved, arms) == build.config_hashes(pair, arms)

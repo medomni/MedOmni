@@ -1,0 +1,23 @@
+name = "medhorizon"
+version = "1.0"
+title = "MedHorizon: Towards Long-context Medical Video Understanding in the Wild"
+authors = "Du, Liu, Yu, Ding, Wu, Wang, Nie, Liu, Chen, Song, Li (HKUST)"
+paper = "https://arxiv.org/abs/2605.06537"
+source = "https://github.com/xmed-lab/MedHorizon/tree/f58f879cb7a05cc39cbc4a05a8a754b19193bdad"
+license = "no licence stated on the code; the annotations are CC BY-NC 4.0, and each video source keeps its own terms"
+measure = "accuracy, %"
+
+[sets]
+here = "every question whose video is on this machine, of the authors' 1,253"
+
+[[data]]
+name = "medhorizon"
+version = "f58f879cb7a05cc39cbc4a05a8a754b19193bdad"
+licensed = false
+get = "git clone https://github.com/xmed-lab/MedHorizon and check out this commit, so that data/medhorizon_test.jsonl is inside the folder. The questions and evidence windows are CC BY-NC 4.0."
+
+[[data]]
+name = "medhorizon-videos"
+version = "3b4e39d5"
+licensed = false
+get = "The 340 videos are at https://huggingface.co/datasets/DBD123/MedHorizon at this revision, without a login, and take 620 GB. Keep the folders as they are (grasp/CASE051.mp4) and point this at the top folder. A part is enough: questions whose video is missing are left out and counted. Smallest useful parts: us_study 5.0 GB, grasp 10.5 GB. Read each source's own terms first."

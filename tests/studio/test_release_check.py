@@ -3,8 +3,8 @@ from pathlib import Path
 
 import yaml
 
-from medomni.perception.registry import build
-from medomni.studio.review import release_check as rc
+from medomni.tools.perception.registry import build
+from medomni.pipeline.construct.review import release_check as rc
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -16,24 +16,24 @@ def test_the_release_tree_passes():
 
 def test_the_licence_label_is_the_one_the_build_sets():
     assert rc.LICENSE_LABEL == build.LICENSE_LABEL
-    edir = REPO / "perception/encoders/cgm-5min-mgdl/pyagata"
+    edir = REPO / "tools/perception/encoders/cgm-5min-mgdl/pyagata"
     cmd = build.command(edir, REPO)
     lic = yaml.safe_load((edir / "card.yaml").read_text())["license"]
     assert cmd[cmd.index(f"{build.LICENSE_LABEL}={lic}") - 1] == "--label"
 
 
 def _package(root, publish_recipes="allow"):
-    pkg = root / "studio/datasets/demo"
+    pkg = root / "datasets/demo"
     (pkg / "tasks/t/cohorts").mkdir(parents=True)
-    policy = yaml.safe_load((REPO / "studio/datasets/mimic-iv/policy.yaml").read_text())
+    policy = yaml.safe_load((REPO / "datasets/mimic-iv/policy.yaml").read_text())
     policy["dataset"] = "demo"
     policy["publish"]["recipes"] = publish_recipes
     (pkg / "policy.yaml").write_text(yaml.safe_dump(policy))
-    return ["studio/datasets/demo/policy.yaml", "studio/datasets/demo/tasks/t/cohorts/n20.yaml"]
+    return ["datasets/demo/policy.yaml", "datasets/demo/tasks/t/cohorts/n20.yaml"]
 
 
 def test_a_file_the_publish_rules_cannot_place_fails(tmp_path):
-    files = _package(tmp_path) + ["studio/datasets/demo/tasks/t/subjects.csv"]
+    files = _package(tmp_path) + ["datasets/demo/tasks/t/subjects.csv"]
     assert rc.package_problems(tmp_path, files) == [
         "dataset demo: tasks/t/subjects.csv is not a schema, template or recipe file; the publish rules can't place it"]
 
@@ -56,11 +56,11 @@ def test_data_files_need_a_provenance_that_states_a_licence(tmp_path):
 
 
 def test_an_image_with_no_licence_label_fails(tmp_path):
-    edir = tmp_path / "perception/encoders/fam/enc"
+    edir = tmp_path / "tools/perception/encoders/fam/enc"
     edir.mkdir(parents=True)
     (edir / "card.yaml").write_text("license: MIT\n")
     (edir / "adapter.py").write_text("")
-    files = ["perception/encoders/fam/enc/card.yaml"]
+    files = ["tools/perception/encoders/fam/enc/card.yaml"]
     image = "ghcr.io/medomni/fam__enc:dev"
     assert rc.card_problems(tmp_path, files, lambda i: {}) == [
         f"fam__enc: {image} has no {rc.LICENSE_LABEL} label; rebuild it with `medomni dev perception check`"]

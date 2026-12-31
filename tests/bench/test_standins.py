@@ -5,9 +5,9 @@ import json
 
 import pytest
 
-from medomni.bench import scoring
-from medomni.bench.scoring import standins
-from medomni.core.tasks import layout
+from medomni.pipeline.evaluate import scoring
+from medomni.pipeline.evaluate.scoring import standins
+from medomni.pipeline.tasks import layout
 
 TASK = "toy_risk@x"
 
@@ -61,14 +61,14 @@ def test_a_one_class_target_is_left_to_the_scorer(tmp_path):
 
 
 def _auc(pairs):
-    from medomni.bench.metrics import auc
+    from medomni.pipeline.evaluate.metrics import auc
 
     return auc(pairs)
 
 
 @pytest.mark.parametrize("bad", ["no atom", "fine"])
 def test_preflight_runs_them(tmp_path, monkeypatch, bad):
-    from medomni.bench import runs
+    from medomni.pipeline.evaluate import runs
 
     rows = _rows() + ([("99", "risk", 1, "auc")] if bad == "no atom" else [])
     tree = _task(tmp_path, rows)

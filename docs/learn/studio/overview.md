@@ -48,7 +48,7 @@ A task proposal moves through four states, recorded in its file:
 1. **draft:** written from the intake form
 2. **under review:** reviewers fill in the review form
 3. **signed off:** a named clinician and a MedOmni maintainer sign, with the date
-4. **frozen:** turned into a task template and cohorts, and opened as a pull request to `studio/datasets/`
+4. **frozen:** turned into a task template and cohorts, and opened as a pull request to `datasets/`
 
 A change to a frozen template is a new proposal, and raises the [version](tasks.md#version) of each of its cohorts.
 
@@ -86,9 +86,9 @@ A tool is a Python class of one kind, registered in the `medomni.tools` entry-po
 
 ## Where it lives
 
-- `src/medomni/studio/build/`: the `medomni-v1` builder
-- `src/medomni/studio/`: one subpackage per kind: `survey/`, `propose/`, `review/` (with the audit), `preview/`, `assets/`, `report/`
-- `studio/`: content people write and review: `datasets/` (the dataset packages, templates and cohorts)
+- `src/medomni/pipeline/construct/build/`: the `medomni-v1` builder
+- `src/medomni/pipeline/construct/`: one subpackage per kind: `survey/`, `propose/`, `review/` (with the audit), `preview/`, `assets/`, `report/`
+- `datasets/`: content people write and review: the dataset packages, templates and cohorts
 - your workspace: everything the tools write
 
 ## Where next

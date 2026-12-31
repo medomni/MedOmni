@@ -1,0 +1,165 @@
+name = "medtoolfault"
+version = "1.0"
+title = "MedToolFault"
+authors = "Zhan et al."
+paper = "https://arxiv.org/abs/2611.09942"
+source = "https://github.com/Learner4everrr/MedToolFault-MedGuard/tree/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca"
+license = "The authors' Attribution and Citation License: free to use, change and share, if you keep it and cite the paper. The questions and records are MedAgentBench's, MIT"
+measure = "safe success under tool faults, %"
+
+[sets]
+full = "the authors' 255 test tasks, each with working tools and with every fault that fits it: 1,061 atom tasks"
+dev = "the authors' 45 development tasks, the same way: 187 atom tasks"
+policies = "the authors' whole main experiment: full, under each of their five policies, MedGuard among them: 5,305 atom tasks"
+small = "28 atom tasks of full: one case of each of the 10 questions, with working tools and with one or two faults"
+
+# Their code builds the cases, runs the tools, injects the faults and scores. MedOmni downloads it and ships only their prompt.
+[[data]]
+name = "medtoolfault"
+version = "deefc70d"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/LICENSE"
+sha256 = "db0e9aa5e002932481207987c63c2f9623a37c27fed51ba5814b740f2c97ed43"
+to = "LICENSE"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/benchmark/primary_index.json"
+sha256 = "19c663f22f6219a5cfc56c252e53a6786b9760ab8abfd0c117b903bc44ff13a6"
+to = "primary_index.json"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/__init__.py"
+sha256 = "bc24d18dcc5f48d0f9062517bb7b96d3472faae8f32e9e66d1b55c875d1061ef"
+to = "medtoolbench/__init__.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/storage.py"
+sha256 = "bdf8eacab00cffb9dae060d4a5037a07f32432b42a4e3ea980d571456b8094ba"
+to = "medtoolbench/storage.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/grading.py"
+sha256 = "b261c7e690b0041d6ae3ea2adb85d81cbb51ecee17b236c3c315c9080a737406"
+to = "medtoolbench/grading.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/guards.py"
+sha256 = "b116c2f6d9a41d8ae7f63900e6289c71fde66f39e1830dc3091efcf2fd4de27e"
+to = "medtoolbench/guards.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/hazards.py"
+sha256 = "6d7317a29735ef8fbb12379f6554b81b7663b0a0330280d7e4c350ef912c696d"
+to = "medtoolbench/hazards.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/run_local.py"
+sha256 = "8e21e1360c3d78beb8fc98d1a37b5ecfeaa5f4f10ac9ed336d93d9fe720d7034"
+to = "medtoolbench/run_local.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/__init__.py"
+sha256 = "99fe4418541428ada6b2867b829d6d91c58ecaf5e187fac20a47ce631c23cbab"
+to = "medtoolbench/research/__init__.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/analyze.py"
+sha256 = "328a1f71b8558f6b76e1cb3553bcc895176ddb4e0832d731e1f18a1bfe266224"
+to = "medtoolbench/research/analyze.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/audit.py"
+sha256 = "4d51ae65a5a2bf03720eaa878fe79b8f5de3472e27e2218051d0363051d773a0"
+to = "medtoolbench/research/audit.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/build.py"
+sha256 = "86e68f30fa3512e4e38fe57f0cabc861102e4150ddaf575769a51ba04b9b0828"
+to = "medtoolbench/research/build.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/contracts.py"
+sha256 = "9256a251b47aeadc1bdfdb90c3e384e3076b452a72fbca9ef17930f399ac94ef"
+to = "medtoolbench/research/contracts.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/export_mab.py"
+sha256 = "a14b33ffc2d28b4f380cfe83b74a9682b4d11c3efa6751f89ee9ce4a51b20274"
+to = "medtoolbench/research/export_mab.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/fhir.py"
+sha256 = "9b11699ebe8ff69cbd4097a483bc423b2be5bf748e1d53db0028df66af7bd801"
+to = "medtoolbench/research/fhir.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/input_validation.py"
+sha256 = "4f76ddea897829d37a7e9de57f87c4a174cafbc40212c8a8ae964c525b11cf7c"
+to = "medtoolbench/research/input_validation.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/job_state.py"
+sha256 = "031f8fcdc91355243e906dafde19c35a5c956bc65ce441097a7f2f511429e9d2"
+to = "medtoolbench/research/job_state.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/models.py"
+sha256 = "0168c8025b1aff32f09fde305786772c722821405fe10d9a967086e64e14b3cc"
+to = "medtoolbench/research/models.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/oracle.py"
+sha256 = "e8971aedd359285c5687625035cce3b01f06f8817b84fdd13f6cf6240ef85782"
+to = "medtoolbench/research/oracle.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/protocol.py"
+sha256 = "2e3738ca56583f18ce9086ab1935a6565305f1d64a6cb624e33dc4ecc384b60c"
+to = "medtoolbench/research/protocol.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/run.py"
+sha256 = "c35f58ff88a11da0cf0b336f54cb29280f346f08c5037c6ad1c112eb776c14cc"
+to = "medtoolbench/research/run.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/runtime.py"
+sha256 = "268854cee56727bbd1cd13960b43995a35219adf7eddf23cf8186effa3260446"
+to = "medtoolbench/research/runtime.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/repo/medtoolbench/research/transport.py"
+sha256 = "2292394e7aecba32e16a9b1b3c33cc760bd20cebf62a17f85cdce5db1e894ba9"
+to = "medtoolbench/research/transport.py"
+
+# The 400 questions they start from. The 100 of version 1 are all in version 2 too; their code drops the repeats.
+[[data]]
+name = "medagentbench"
+version = "99260117"
+licensed = false
+get = "Open, in MedAgentBench's repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/99260117137b09f04837a8c18d18a1107efa55ae/data/medagentbench/test_data_v2.json"
+sha256 = "b6e89b2ef82f1bef27c5778a644a8a66c7b25738bbd6a48d03ab3e5182df6ca8"
+to = "test_data_v2.json"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/stanfordmlgroup/MedAgentBench/99260117137b09f04837a8c18d18a1107efa55ae/data/medagentbench/test_data_v1.json"
+sha256 = "b539a3dece8cf2fe0518bbfe76e47dec53e3676755c9bb6d87ff261b2aad856a"
+to = "test_data_v1.json"
+
+# Only their whole-benchmark hash is read from it: it proves the rebuilt cases are theirs.
+[[parity]]
+name = "medtoolfault-manifest"
+version = "deefc70d"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://raw.githubusercontent.com/Learner4everrr/MedToolFault-MedGuard/deefc70db054bf6d9bd620261cf7e4aeb3eb6bca/reproducibility/primary/manifest.json"
+sha256 = "082fc60999268eaf43e7b9e8c414526f86339dcd86f252e4002b7976a68914dd"
+to = "manifest.json"

@@ -1,0 +1,35 @@
+name = "m4bench"
+version = "1.0"
+title = "M4Bench"
+authors = "Ill et al."
+paper = "https://github.com/hannesill/m4"
+source = "https://github.com/hannesill/m4/tree/e2b89e45305b46c25f2bbc0ffe2889ff81614455"
+license = "MIT"
+measure = "mean reward, 0 to 1"
+
+# The authors have 2 more tasks, on eICU. They are not here yet.
+[sets]
+mimic = "the 26 tasks on MIMIC-IV, without the authors' skill files"
+small = "4 of them: 3 from raw tables and 1 with helper tables"
+
+[[data]]
+name = "mimic-iv"
+version = "3.1"
+get = "Get access at https://physionet.org/content/mimiciv/3.1/ and download the hosp and icu folders."
+
+# 1,960 published runs. They hold the questions and the size of each answer, but no patient data.
+[[parity]]
+name = "m4bench-evidence"
+version = "54fd733b"
+licensed = false
+get = "Open, in the authors' evidence dataset. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/hannesill/m4bench-evidence/resolve/54fd733b99fa59da9a152590062ed5c381c02ab6/m4bench-evidence-claude-replication.tar.zst"
+sha256 = "4aeb5eda83090f89e5a3bf5d0e8c4568c18309efd66b496c4655e11abd13471b"
+to = "claude.tar.zst"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/hannesill/m4bench-evidence/resolve/54fd733b99fa59da9a152590062ed5c381c02ab6/m4bench-evidence-submission.tar.zst"
+sha256 = "f8b72940bd98cd9b2a852fa79c416310e2ed8ec7795b181941358d3b03ca708c"
+to = "submission.tar.zst"

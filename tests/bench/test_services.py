@@ -5,9 +5,9 @@ test_any_builder.py adds a builder. Bench never imports Perception; nothing here
 """
 import pytest
 
-from medomni.bench import arms
-from medomni.bench.runs import RunError, harbor
-from medomni.core import plugins
+from medomni.pipeline.evaluate import arms
+from medomni.pipeline.evaluate.runs import RunError, harbor
+from medomni.pipeline import plugins
 
 
 class FakeService:

@@ -1,0 +1,9 @@
+code,description,source_table
+SEX//F,Female,patients
+SEX//M,Male,patients
+AGE,Age in years,patients
+MIMIC//ADMISSION,Arrival at the hospital,admissions
+MIMIC//DISCHARGE,Leaving the hospital,admissions
+MIMIC//DEATH,Death in the hospital,admissions
+LAB//50971,Potassium in blood,labevents
+LAB//50912,Creatinine in blood,labevents

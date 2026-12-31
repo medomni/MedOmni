@@ -62,7 +62,7 @@ It reads inputs from your data root, mounted read-only. Inside an atom task, Ben
 
 ## Where it lives
 
-- `src/medomni/perception/gateway/`: the service, built into the gateway image
+- `src/medomni/tools/perception/gateway/`: the service, built into the gateway image
 
 ## Where next
 

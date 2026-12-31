@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# BioXArena's own graders and helpers, downloaded from the authors' repository at one commit.
+dataset: bioxarena-code
+version: "83f287ef"
+access: open
+license:
+  id: MIT
+  url: https://github.com/mbzuai-ai4bio/BioXArena/blob/83f287ef/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/mbzuai-ai4bio/BioXArena/tree/83f287ef

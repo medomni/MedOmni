@@ -1,14 +1,14 @@
 """v0.2 task specs -> v0.3 task templates and cohorts (R-68), written into each dataset package's `tasks/`.
 
-    studio/datasets/<dataset>/tasks/<template_id>/template.yaml
-    studio/datasets/<dataset>/tasks/<template_id>/cohorts/{n20,ladder}.yaml
+    benchmarks/medomni-bench/questions/<dataset>/tasks/<template_id>/template.yaml
+    benchmarks/medomni-bench/questions/<dataset>/tasks/<template_id>/cohorts/{n20,ladder}.yaml
 
 Sources (v0.2's from the v0.2.1 tree, `v02`; the fixtures and the Stage 1 prototype recipes from this repository):
 
 - the 30 base specs in `data_task/taskbuilder/specs/`; a `-full` twin adds the `full` evidence variant (R-34, R-109)
   and, when it overrides them, the variant's own `input` and `exclude` (`full:`); a `-mini` twin is the n20 tier;
 - the targets v0.2 adds in code, `CENSUS_RULED` in `emit_atomic.py` (read as a literal, not imported);
-- the cohorts ported from the Stage 1 prototype recipes, `tests/core/fixtures/recipes/<dataset>/cohorts.yaml` (n20 and ladder;
+- the cohorts ported from the Stage 1 prototype recipes, `tests/pipeline/fixtures/recipes/<dataset>/cohorts.yaml` (n20 and ladder;
   the base `standard` tier was never built and is not converted, Bosong 2026-11-09). The one cohort the port left out,
   `mimic_icu-stay-radiology@n20`, comes from the prototype recipe file (`PROTOTYPE_RECIPES`, private): its inline balance rule becomes the label
   `derived:cxr-before-anchor`, named by the cohort's `select.balance` so it is never scored (Bosong, 2026-11-09).
@@ -41,7 +41,7 @@ EMIT = "data_task/taskbuilder/emit_atomic.py"
 BLOCKS = "data_task/taskbuilder/templates/blocks"
 LADDER = "data_task/taskbuilder/ladder.yaml"
 ICD_CODE = "^DIAGNOSIS//ICD//({})"
-FIXTURES = "tests/core/fixtures/recipes"
+FIXTURES = "tests/pipeline/fixtures/recipes"
 
 
 class PrivateSourceMissing(FileNotFoundError):
@@ -50,10 +50,10 @@ class PrivateSourceMissing(FileNotFoundError):
 
 # The prototype recipe file: in the private repository only; without it the one inline cohort can't be converted.
 PROTOTYPE_RECIPES = "internal_docs/roadmaps/v0.3.0/roadmaps/probes/s1/p16_recipes.yaml"
-DEST = "studio/datasets"
+DEST = "benchmarks/medomni-bench/questions"
 TIERS = ("n20", "ladder")
 COHORT_VERSION = "1.0"  # R-106
-HEADER = "# Converted from v0.2.1's task specs by `python -m medomni.core.contracts.convert templates` (R-68).\n"  # as written in Stage 3 part 2
+HEADER = "# Converted from v0.2.1's task specs by `python -m medomni.pipeline.contracts.convert templates` (R-68).\n"  # as written in Stage 3 part 2
 
 DATASETS = {"mimic": "mimic-iv", "aireadi": "aireadi", "bdsp": "bdsp"}  # v0.2 dataset -> package
 NAME_MAP = {  # v0.2 template id -> v0.3 template id (R-94)

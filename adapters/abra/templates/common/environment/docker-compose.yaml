@@ -1,0 +1,18 @@
+# The authors' viewer and image server run beside the agent, in one container. Only the tools are open to the agent, and neither
+# side can reach the internet. The images are mounted read-only from the set's shared folder, never copied into an image.
+services:
+  main:
+    depends_on:
+      desk: {condition: service_healthy}
+  desk:
+    build: {context: ./desk}
+    volumes:
+      - {type: bind, source: ./desk/task.json, target: /task.json, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../../shared/studies, target: /studies, read_only: true, bind: {create_host_path: false}}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 2s
+      timeout: 6s
+      retries: 300
+networks:
+  default: {internal: true}

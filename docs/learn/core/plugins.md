@@ -8,20 +8,18 @@ Agents, datasets, tasks, benchmarks and encoders are files. A plug-in package sh
 
 ```text
 medomni_myname/content/
-├── bench/
-│   ├── agents/<agent>.yaml
-│   └── benchmarks/<benchmark>/
-│       ├── benchmark.yaml         the benchmark card
-│       └── sets/<set>.yaml        its task sets
-├── studio/
-│   └── datasets/<dataset>/        dataset package, with hooks/ and tasks/<template>/
-└── perception/
-    └── encoders/<family>/<encoder>/
+├── benchmarks/<benchmark>/
+│   ├── benchmark.yaml             the benchmark card
+│   └── sets/<set>.yaml            its task sets
+├── datasets/<dataset>/            dataset package, with hooks/ and tasks/<template>/
+├── examples/agents/<agent>.yaml
+└── tools/perception/encoders/<family>/<encoder>/
 ```
 
 - The package registers the folder with one entry point, in the `medomni.plugins` group.
 - MedOmni reads the repository first, then each plug-in folder, with the same loader. A piece in a plug-in folder works as it would in the repository.
 - Moving a piece between a plug-in and the repository is a folder copy.
+- A folder laid out for 0.3, with `bench/`, `studio/` and `perception/` at the top, still loads.
 
 ## Example
 
@@ -66,7 +64,7 @@ It reads every installed piece, checks it, and lists each package with what it a
 | A dataset | `medomni studio data new` | `medomni studio data check` |
 | A task | `medomni studio task new` | `medomni studio task check` |
 | An encoder | `medomni dev perception new` | `medomni dev perception check` |
-| A benchmark | A card and its task sets in `bench/benchmarks/<benchmark>/` | `medomni studio task check --set <benchmark>/<set>` |
+| A benchmark | A card and its task sets in `benchmarks/<benchmark>/` | `medomni studio task check --set <benchmark>/<set>` |
 | An arm | [Arms](../bench/runs.md#arms) | `medomni studio task build --set <benchmark>/<set>`, on a set that lists it |
 | A task builder | [Write your own builder](built-tasks.md#write-your-own-builder) | `medomni bench run --set <benchmark>/<set>`, on what it builds |
 | A cache backend | [Backends](cache.md#backends) | `medomni cache build <dataset>` |
@@ -87,7 +85,7 @@ The testing kit checks everything the installed plug-in packages add, with no da
 In your package's tests, call it from Python, then run your own task set on generated data:
 
 ```python
-from medomni.core.testing import run_checks
+from medomni.pipeline.testing import run_checks
 
 def test_medomni_checks_pass():
     assert not [f"{r.name}: {r.message}" for r in run_checks() if not r.ok]
@@ -101,7 +99,7 @@ Building an encoder's image is a separate step, with Docker, from a clone of Med
 
 ### Content kinds
 
-- Each project registers its content kinds with Core in `medomni.content`: a folder pattern, such as `studio/datasets/*/dataset.yaml`, and the contract its files follow. Core names no project folder of its own.
+- Each part registers its content kinds in `medomni.content`: a folder pattern, such as `datasets/*/dataset.yaml`, and the contract its files follow.
 - Finding the folder runs none of the package's code. Python in a dataset's `hooks/` is imported only when a build uses it.
 
 ### Python pieces
@@ -136,8 +134,8 @@ Pieces that are Python code register one entry point each, in the group for thei
 
 ### Where it lives
 
-- `src/medomni/core/plugins/`: finding content folders and entry points
-- `src/medomni/core/testing/`: the check runner
+- `src/medomni/pipeline/plugins/`: finding content folders and entry points
+- `src/medomni/pipeline/testing/`: the check runner
 
 ## Where next
 

@@ -1,0 +1,1 @@
+- The case has a medical image: `/workspace/image.jpg`.

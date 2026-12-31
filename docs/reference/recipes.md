@@ -2,7 +2,7 @@
 
 The fields of a cohort file, a label library and an evidence file, the shared codes, and two worked examples. The recipe format is the input of MedOmni's builder, `medomni-v1`. [Recipes](../learn/studio/recipes.md) explains how the parts fit.
 
-Format: recipe, in `src/medomni/studio/schemas/`: `recipe.schema.json` (cohort), `recipe-tests.schema.json` (test patients), `recipe-labels.schema.json` and `recipe-evidence.schema.json`.
+Format: recipe, in `src/medomni/pipeline/construct/schemas/`: `recipe.schema.json` (cohort), `recipe-tests.schema.json` (test patients), `recipe-labels.schema.json` and `recipe-evidence.schema.json`.
 
 ## Times and windows
 
@@ -17,7 +17,7 @@ Windows are written relative to the prediction time or an event:
 
 ## Cohort file
 
-`studio/datasets/<dataset>/tasks/<template>/cohorts/<cohort>.yaml`
+`datasets/<dataset>/tasks/<template>/cohorts/<cohort>.yaml`
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -44,7 +44,7 @@ Test patients: `cohorts/<cohort>.tests.yaml`, a list of patients, each with `eve
 
 ## Label library
 
-`studio/datasets/<dataset>/labels.yaml`: one entry per label, named `<dataset>:<label>` in templates.
+`datasets/<dataset>/labels.yaml`: one entry per label, named `<dataset>:<label>` in templates.
 
 | Field | Meaning |
 |---|---|
@@ -68,7 +68,7 @@ Named definitions are in the package's `dataset.yaml`, under `definitions`, each
 
 ## Evidence file
 
-`studio/datasets/<dataset>/evidence.yaml`: `tables`, `static`, `files`, `views` and `reading_note`.
+`datasets/<dataset>/evidence.yaml`: `tables`, `static`, `files`, `views` and `reading_note`.
 
 Per table:
 

@@ -1,0 +1,4 @@
+dataset = "harespod"
+task = "hr_resp_pairing"
+category = "inference"
+kind = "Physiology Classification"

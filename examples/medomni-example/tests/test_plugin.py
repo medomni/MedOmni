@@ -1,7 +1,7 @@
 """What this package's CI runs: MedOmni's own checks on everything it adds, then its task from build to score."""
-from medomni.bench import runs
-from medomni.core import workspace
-from medomni.core.testing import run_checks
+from medomni.pipeline.evaluate import runs
+from medomni.pipeline import workspace
+from medomni.pipeline.testing import run_checks
 
 
 def test_medomni_checks_pass():

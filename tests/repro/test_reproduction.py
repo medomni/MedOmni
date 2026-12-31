@@ -72,7 +72,7 @@ def v02_draw(result) -> list[str]:
     classes = sorted(set(gold.values()))
     if pair.cohort_name == "ladder":
         if pair.dataset == "mimic-iv":  # v0.2's ladder pool knew a chest film by its day only: a same-day film counts as late
-            from medomni.studio.build.evidence import before_or_at, boundary
+            from medomni.pipeline.construct.build.evidence import before_or_at, boundary
 
             def early(p):
                 return any(e["code"] == "FILE//cxr-radiograph-2d" and before_or_at(str(e["time"])[:10], boundary(p.ctx)) for e in p.ctx.events)
@@ -183,12 +183,12 @@ def gold_rows(old: Path, new: Path, name_of=lambda x: x) -> tuple[int, int]:
 
 
 def _pairs(only):
-    from medomni.core import plugins
-    from medomni.core.contracts import load
-    from medomni.studio.build.contracts import TaskTemplate
+    from medomni.pipeline import plugins
+    from medomni.pipeline.contracts import load
+    from medomni.pipeline.construct.build.contracts import TaskTemplate
 
     out = {"n20": [], "ladder": []}
-    for tpl in sorted((plugins.find_repo() / "studio/datasets").glob("*/tasks/*/template.yaml")):
+    for tpl in sorted((plugins.find_repo() / "benchmarks/medomni-bench/questions").glob("*/tasks/*/template.yaml")):
         t = load(tpl, TaskTemplate)
         if t.dataset not in DATASET or (only and t.dataset != only):  # a dataset new in v0.3 has nothing to compare with
             continue
@@ -202,15 +202,15 @@ def _pairs(only):
 def ws():
     if not V02.is_dir() or not WORKSPACE.is_file():
         pytest.skip("needs v0.2.1's checkout and a workspace")
-    from medomni.core import workspace
+    from medomni.pipeline import workspace
 
     return workspace.load(WORKSPACE).model_copy(update={"tasks": str(TREE)})
 
 
 @pytest.mark.parametrize("cohort", ["n20", "ladder"])
 def test_build_reproduces_v02(cohort, ws):
-    from medomni.studio.build import build
-    from medomni.core import workspace
+    from medomni.pipeline.construct.build import build
+    from medomni.pipeline import workspace
 
     only = os.environ.get("MEDOMNI_REPRO_ONLY")
     pairs = _pairs(only)[cohort]

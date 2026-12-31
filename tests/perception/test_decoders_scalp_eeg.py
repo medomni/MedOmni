@@ -6,7 +6,7 @@ from pathlib import Path
 import edfio
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "perception"
+ROOT = Path(__file__).resolve().parents[2] / "tools/perception"
 from ._runtime import contract  # noqa: E402
 
 

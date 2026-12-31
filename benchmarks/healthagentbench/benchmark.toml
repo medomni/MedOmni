@@ -1,0 +1,19 @@
+protocol = 2
+kind = "adapted"
+name = "healthagentbench"
+version = "1.0"
+title = "HealthAgentBench 2.0"
+authors = "Liu, Zhang, Qin, Naumann, Poon et al., Microsoft Research"
+paper = "https://arxiv.org/abs/2606.31179"
+source = "https://github.com/microsoft/HealthAgentBench/tree/2c8d764d8f410b5167bb3279af718ea10582a425"
+license = "MIT (code); the EHR tables are MIMIC-IV Clinical Database Demo 2.2 under ODbL 1.0"
+measure = "share of tasks passed, %"
+
+[sets.data-quality]
+about = "the eight EHR Data Quality tasks: 8 of the authors' 75"
+tasks = 8
+
+[[data]]
+name = "healthagentbench"
+version = "2c8d764d8f410b5167bb3279af718ea10582a425"
+get = "git clone https://github.com/microsoft/HealthAgentBench and check out this commit, so that tasks/ehr_data_quality_task_combined/ is inside the folder. The eight tasks of this set carry their own copy of the open MIMIC-IV demo tables, deliberately corrupted by the authors."

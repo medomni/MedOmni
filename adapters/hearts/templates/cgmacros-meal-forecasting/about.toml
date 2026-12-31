@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "meal_forecasting"
+category = "generation"
+kind = "Forecasting"

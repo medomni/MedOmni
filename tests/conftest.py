@@ -1,10 +1,10 @@
-"""T1 tests run behind the guard: no data, no Docker, no network (see medomni.core.testing.guard)."""
+"""T1 tests run behind the guard: no data, no Docker, no network (see medomni.pipeline.testing.guard)."""
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from medomni.core.testing import guard
+from medomni.pipeline.testing import guard
 
 REPO = Path(__file__).resolve().parents[1]
 

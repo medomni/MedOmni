@@ -16,6 +16,7 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 | Task set | Holds | Arms |
 |---|---|---|
 | `medomni-bench/first-run` | Three templates on generated data: the first run, with no licence and no key. | `no-perception` |
+| `medomni-bench/mimic-iv-dummy` | The MIMIC-IV templates on a dummy MIMIC-IV, with no licence and no key. | `no-perception` |
 | `medomni-bench/v1` | The credentialed templates. | `encoders`, `no-perception` |
 | `medomni-bench/vitaldb-v2` | The VitalDB templates, on an open dataset. | `encoders`, `no-perception` |
 | `medomni-bench/modality-ladder` | The ladder templates at their ladder cohort. | `modality-ladder` |
@@ -89,12 +90,12 @@ A task set fixes the tasks; an arm fixes the conditions the agent works under. A
 
 Every run and every score is one result record. Run records are lines of `runs.jsonl` in each [run folder](../learn/bench/runs.md#run-folders); score records are lines of `results.jsonl` in your workspace. You need them only to analyse results beyond the table. [Scoring](../learn/bench/scoring.md#results-file) explains how it is written.
 
-Contract: result record, `src/medomni/core/contracts/schemas/result-record.schema.json`.
+Contract: result record, `src/medomni/pipeline/contracts/schemas/result-record.schema.json`.
 
 | Record | One per | Key fields |
 |---|---|---|
-| Run (`kind: run`) | agent run on one atom task | `run_id`, `task_set` (`<benchmark>/<set>`), `task` (`<template>@<cohort>`), `task_version` (`N.X`), `intelligence` (`kind: agent` and its name), `config_hash`, `model_served`, `error_kind`, `api_cost`; in its `agent` block: `arm`, `arm_variant` (the ladder's rung, `r1` to `r6`), `encoders_served`, `encoder_calls`, `files_opened` |
-| Score (`kind: score`) | task × target × agent × arm × repetition | `run_id`, `task_set`, `task_set_hash`, `target`, `config_hash`, `task_version`, `intelligence`, `arm` and `arm_variant` when the runs had them, `n_atoms`, `n_failed`, `metric`, `value`, `flags`, `encoder_use` |
+| Run (`kind: run`) | agent run on one atom task | `run_id`, `task_set` (`<benchmark>/<set>`), `task` (`<template>@<cohort>`), `task_version` (`N.X`), `intelligence` (`kind: agent` and its name), `config_hash`, `model_served`, `error_kind`, `api_cost`, `data` (`dummy` on generated data); in its `agent` block: `arm`, `arm_variant` (the ladder's rung, `r1` to `r6`), `encoders_served`, `encoder_calls`, `files_opened` |
+| Score (`kind: score`) | task × target × agent × arm × repetition | `run_id`, `task_set`, `task_set_hash`, `target`, `config_hash`, `task_version`, `intelligence`, `arm` and `arm_variant` when the runs had them, `n_atoms`, `n_failed`, `metric`, `value`, `flags`, `encoder_use`, `data` (`dummy` on generated data) |
 
 !!! warning "Result records are patient data"
     Run ids name the patients they ran on, so the run folders and the results file fall under each dataset's data use agreement. Keep them in the workspace.

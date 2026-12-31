@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from medomni.perception import cli, registry
+from medomni.tools.perception import cli, registry
 
 
 def run(*args):
@@ -27,8 +27,8 @@ def test_help_lists_the_four_commands():
 
 
 def test_documented_forms_parse():
-    a = cli._parser().parse_args(["check", "perception/encoders/x/y", "--samples", "/tmp/families", "--freeze"])
-    assert (a.folder, a.samples, a.freeze) == (Path("perception/encoders/x/y"), Path("/tmp/families"), True)
+    a = cli._parser().parse_args(["check", "tools/perception/encoders/x/y", "--samples", "/tmp/families", "--freeze"])
+    assert (a.folder, a.samples, a.freeze) == (Path("tools/perception/encoders/x/y"), Path("/tmp/families"), True)
     assert cli._parser().parse_args(["up", "--data-root", "/srv/data"]).data_root == "/srv/data"
     assert cli._parser().parse_args(["pull", "cxr-radiograph-2d"]).targets == ["cxr-radiograph-2d"]
 

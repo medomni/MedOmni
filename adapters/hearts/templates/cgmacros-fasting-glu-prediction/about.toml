@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "fasting_glu_prediction"
+category = "inference"
+kind = "Individual-level Analysis"

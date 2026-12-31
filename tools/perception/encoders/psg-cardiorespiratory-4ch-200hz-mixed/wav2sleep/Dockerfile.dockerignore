@@ -1,0 +1,22 @@
+# Only what the Dockerfile beside this file copies (BuildKit reads <Dockerfile>.dockerignore).
+*
+!datasets/families
+!tools/perception/encoders/psg-cardiorespiratory-4ch-200hz-mixed/wav2sleep/adapter.py
+!tools/perception/encoders/psg-cardiorespiratory-4ch-200hz-mixed/wav2sleep/assets
+!tools/perception/encoders/psg-cardiorespiratory-4ch-200hz-mixed/wav2sleep/assets.json
+!tools/perception/encoders/psg-cardiorespiratory-4ch-200hz-mixed/wav2sleep/card.yaml
+!tools/perception/encoders/psg-cardiorespiratory-4ch-200hz-mixed/wav2sleep/testdata
+!src/medomni/__init__.py
+!src/medomni/pipeline
+src/medomni/pipeline/benchmarks.py
+src/medomni/pipeline/checks
+src/medomni/pipeline/construct
+src/medomni/pipeline/data
+src/medomni/pipeline/evaluate
+src/medomni/pipeline/review
+!src/medomni/tools/__init__.py
+!src/medomni/tools/perception/__init__.py
+!src/medomni/tools/perception/runtime
+!src/medomni/tools/perception/runtime/assets.py
+**/__pycache__
+**/*.pyc

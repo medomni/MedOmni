@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# The five stays the authors made up and published, so that the pipeline can be run without a PhysioNet licence.
+dataset: realicu-hf
+version: "51da8ce63a600bc0a16cd2145de8b4586ea06455"
+access: open
+license:
+  id: Apache-2.0 (the authors' repository; the Hugging Face dataset states none)
+  url: https://huggingface.co/datasets/leoshen/RealICU
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- https://huggingface.co/datasets/leoshen/RealICU
+- https://github.com/chengzhi-leo/RealICU-Bench/tree/11ad4f27

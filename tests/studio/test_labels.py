@@ -1,8 +1,8 @@
 """The label evaluator (Recipes reference page): each rule kind on planted events. No data."""
 import pytest
 
-from medomni.studio.build.labels import anchor, label, match, window
-from medomni.studio.build.contracts.recipe import Anchor, Label
+from medomni.pipeline.construct.build.labels import anchor, label, match, window
+from medomni.pipeline.construct.build.contracts.recipe import Anchor, Label
 
 
 def ev(t, code, value=None, visit=None):

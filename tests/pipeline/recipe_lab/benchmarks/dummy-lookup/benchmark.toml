@@ -1,0 +1,17 @@
+protocol = 2
+kind = "native"
+name = "dummy-lookup"
+version = "1.0"
+title = "Dummy: last potassium"
+authors = "MedOmni, for testing the Core"
+license = "Apache-2.0"
+measure = "accuracy, %"
+
+[sets.main]
+about = "20 patients, one question each"
+tasks = 20
+
+[[data]]
+name = "mimic-iv-hosp"
+version = "3.1"
+get = "Ask PhysioNet for MIMIC-IV 3.1. The invented copy comes from make_data.py."

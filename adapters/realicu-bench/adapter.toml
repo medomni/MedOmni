@@ -1,0 +1,32 @@
+name = "realicu-bench"
+version = "1.0"
+title = "RealICU-Bench"
+authors = "Chengzhi Shen, Martin J. Menten, Daniel Rueckert et al."
+paper = "https://arxiv.org/abs/2605.13542"
+source = "https://github.com/chengzhi-leo/RealICU-Bench/tree/11ad4f27"
+license = "Apache-2.0 on the code and the matcher weights; the data needs a PhysioNet licence"
+measure = "mean of the authors' per-question scores, averaged in each stay and then over stays"
+better = "higher"
+
+[sets]
+full = "every stay of MIMIC-IV-Ext-RealICU 1.0.0, in both questions"
+"made-up" = "the five patients the authors made up and published, in both questions"
+
+[[data]]
+name = "realicu-bench"
+version = "11ad4f27202a681f4c64bd066ed97397cbc114b6"
+licensed = false
+get = "Clone https://github.com/chengzhi-leo/RealICU-Bench at this commit. Every window rule, prompt and scorer comes from it, and the grader runs it."
+
+[[data]]
+name = "realicu"
+version = "1.0.0"
+get = "MIMIC-IV-Ext-RealICU 1.0.0 from PhysioNet, credentialed. It was still under review when this adapter was written."
+sets = ["full"]
+
+[[data]]
+name = "realicu-hf"
+version = "51da8ce63a600bc0a16cd2145de8b4586ea06455"
+licensed = false
+get = "Download leoshen/RealICU from Hugging Face at this revision. It is the five patients the authors made up, published so that the pipeline can be run without a PhysioNet licence."
+sets = ["made-up"]

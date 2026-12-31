@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.bench.scoring import Refused, score_targets
+from medomni.pipeline.evaluate.scoring import Refused, score_targets
 
 from .paths import BASELINE_SCORES, V02 as V02_ENV, env, needs
 

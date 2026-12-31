@@ -1,0 +1,28 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MIMIC-IV-Ext-RealICU 1.0.0: the real ICU stays the authors' full set asks about.
+dataset: realicu
+version: "1.0.0"
+access: credentialed
+license:
+  id: PhysioNet Credentialed Health Data License 1.5.0
+  url: https://physionet.org/content/mimiciv/view-license/3.1/
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: conditional
+route_conditions:
+  cloud: verified zero retention, no training and no human review
+use:
+  commercial: false
+  restriction: lawful use in scientific research only (licence item 6)
+ids: ['[123]\d{7}']  # patients, hospital stays and ICU stays: 8 digits, from 1, 2 and 3 (the MIMIC-IV documentation)
+sources:
+- PhysioNet, where the dataset was still under review when this package was written
+- https://physionet.org/content/mimiciv/3.1/

@@ -1,7 +1,7 @@
 """The first run (R-220): no licence, no key, no setup. In its own module: `test_runs` replaces the set loader."""
-from medomni.bench import runs as runs_mod
-from medomni.core import workspace
-from medomni.core.contracts import RunRecord, load_lines
+from medomni.pipeline.evaluate import runs as runs_mod
+from medomni.pipeline import workspace
+from medomni.pipeline.contracts import RunRecord, load_lines
 
 
 def test_the_first_run_needs_no_setup(tmp_path, monkeypatch, capsys):
@@ -18,7 +18,7 @@ def test_the_first_run_needs_no_setup(tmp_path, monkeypatch, capsys):
 
 
 def test_an_agent_is_a_name_or_a_file_you_wrote(tmp_path, monkeypatch, capsys):
-    from medomni.bench import agent
+    from medomni.pipeline.evaluate import agent
 
     monkeypatch.chdir(tmp_path)  # outside a clone, a new agent config goes in the current folder
     assert agent.new_agent("my-agent") == 0 and (tmp_path / "my-agent.yaml").is_file()

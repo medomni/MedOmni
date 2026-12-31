@@ -1,0 +1,25 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# MedMisBench's questions, medmisqa.jsonl, published by the authors on Hugging Face. No patient is in it.
+dataset: medmisbench
+version: "7fdf9ad82dd042e4d3d96b7113b28a53f152b28c"
+access: open
+license:
+  id: none stated by the authors; research evaluation only
+  url: https://huggingface.co/datasets/HongjianZhou/MedMisBench
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: false
+  restriction: research evaluation only; the terms of MedQA, MedMCQA, MedXpertQA, MedJourney and HLE also apply
+sources:
+- https://huggingface.co/datasets/HongjianZhou/MedMisBench
+- https://github.com/AI-in-Health/MedMisBench/tree/f5a45f00

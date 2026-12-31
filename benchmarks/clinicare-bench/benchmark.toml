@@ -1,0 +1,42 @@
+protocol = 2
+kind = "adapted"
+name = "clinicare-bench"
+version = "1.0"
+title = "CliniCARE-Bench"
+authors = "Scale AI; no names are listed in the repository"
+paper = "not linked in the repository"
+source = "https://github.com/scaleapi/clinicare/tree/fb76feb4"
+license = "MIT on the code, the scenarios and the rubrics; the 16 guideline files are public domain"
+measure = "accuracy of the verdict, %"
+better = "higher"
+
+[sets.full]
+about = "all 750 questions: 25 scenarios over 30 patients each"
+tasks = 750
+
+[sets.made-up]
+about = "four invented patients, two scenarios, one of each of the four verdicts"
+tasks = 4
+
+[[data]]
+name = "clinicare-bench"
+version = "fb76feb4472a4fec34006b7b4f87e755b0759fac"
+get = "Clone https://github.com/scaleapi/clinicare at this commit. The scenarios, the rubrics, the public corpus and the mimic_tools service all come from it."
+
+[[data]]
+name = "clinicare-parquet"
+version = "3.1+2.2+2.2"
+get = "Run the authors' packages/mimic_tools/.../build_local.py over MIMIC-IV 3.1, MIMIC-IV-Note 2.2 and MIMIC-IV-ED 2.2 from PhysioNet, all credentialed, and connect the folder of 41 Parquet tables it writes."
+sets = ["full"]
+
+[[data]]
+name = "clinicare-cohort"
+version = "full750"
+get = "full750.csv, the authors' cohort, from MedHELM with a PhysioNet credential."
+sets = ["full"]
+
+[[data]]
+name = "clinicare-corpus"
+version = "67 files"
+get = "Run the authors' acquire_corpus.py to fetch the 67 guideline files from their publishers. 16 of them are public domain and are in the repository already; the rest are fetched under the publishers' terms."
+sets = ["full"]

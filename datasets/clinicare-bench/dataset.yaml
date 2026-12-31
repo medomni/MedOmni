@@ -1,0 +1,3 @@
+# CliniCARE's scenarios, rubrics, public corpus and mimic_tools service, from the authors' repository.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: scenario, time: none, version: "fb76feb4472a4fec34006b7b4f87e755b0759fac"}

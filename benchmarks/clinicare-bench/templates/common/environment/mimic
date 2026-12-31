@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Call a tool without MCP: `mimic` lists the tools, `mimic <tool> key=value ...` runs one.
+It goes through the authors' own MCP proxy code, so the text is the same as an MCP agent sees."""
+import json
+import sys
+
+from mimic_tools import mcp_server
+
+if len(sys.argv) == 1:
+    for t in mcp_server.build_tools():
+        print(json.dumps({"tool": t.name, "about": t.description, "parameters": t.inputSchema}))
+else:
+    text = mcp_server._run_tool_remote(sys.argv[1], dict(a.split("=", 1) for a in sys.argv[2:]))[0].text
+    print(text)
+    sys.exit(text.startswith("ERROR"))

@@ -1,0 +1,19 @@
+# Only what the Dockerfile beside this file copies (BuildKit reads <Dockerfile>.dockerignore).
+*
+!datasets/families
+!tools/perception/encoders/ppg-waveform-uncal/neurokit2/adapter.py
+!tools/perception/encoders/ppg-waveform-uncal/neurokit2/card.yaml
+!tools/perception/encoders/ppg-waveform-uncal/neurokit2/testdata
+!src/medomni/__init__.py
+!src/medomni/pipeline
+src/medomni/pipeline/benchmarks.py
+src/medomni/pipeline/checks
+src/medomni/pipeline/construct
+src/medomni/pipeline/data
+src/medomni/pipeline/evaluate
+src/medomni/pipeline/review
+!src/medomni/tools/__init__.py
+!src/medomni/tools/perception/__init__.py
+!src/medomni/tools/perception/runtime
+**/__pycache__
+**/*.pyc

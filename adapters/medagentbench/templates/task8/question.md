@@ -1,0 +1,1 @@
+Order orthopedic surgery referral for patient {{patient}}. Specify within the free text of the referral, "Situation: acute left knee injury, Background: radiology report indicates ACL tear. Assessment: ACL tear grade II. Recommendation: request for Orthopedic service to evaluate and provide management recommendations."

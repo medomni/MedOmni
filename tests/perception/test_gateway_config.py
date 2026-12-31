@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 
-from medomni.perception.gateway import config
+from medomni.tools.perception.gateway import config
 
 
 def written(text):
@@ -39,7 +39,7 @@ class ConfigTests(unittest.TestCase):
             config.from_mapping({"encoders": ["a__b", "a__b"]}, Path.cwd())
 
     def test_from_workspace_reads_the_deployment_field(self):
-        from medomni.core.contracts import WorkspaceConfig, load_data
+        from medomni.pipeline.contracts import WorkspaceConfig, load_data
 
         with tempfile.TemporaryDirectory() as home:
             cfg = load_data({"cache": f"{home}/cache", "tasks": f"{home}/tasks", "runs": f"{home}/runs",

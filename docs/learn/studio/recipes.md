@@ -86,10 +86,10 @@ Two more parts of the evidence rules shape what the agent reads:
 
 ## Where it lives
 
-- `src/medomni/studio/build/contracts/`, `recipes.py`, `labels.py`, `evidence.py`: the recipe format, its validator and the engine that runs it
-- `src/medomni/studio/schemas/`: the format's JSON Schemas
-- `studio/datasets/<dataset>/labels.yaml` and `evidence.yaml`
-- `studio/datasets/<dataset>/tasks/<template>/cohorts/`: the cohorts and their test patients
+- `src/medomni/pipeline/construct/build/contracts/`, `recipes.py`, `labels.py`, `evidence.py`: the recipe format, its validator and the engine that runs it
+- `src/medomni/pipeline/construct/schemas/`: the format's JSON Schemas
+- `datasets/<dataset>/labels.yaml` and `evidence.yaml`
+- `datasets/<dataset>/tasks/<template>/cohorts/`: the cohorts and their test patients
 
 ## Where next
 

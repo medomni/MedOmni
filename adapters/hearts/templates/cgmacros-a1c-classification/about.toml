@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "a1c_classification"
+category = "inference"
+kind = "Individual-level Analysis"

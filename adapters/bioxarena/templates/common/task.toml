@@ -1,0 +1,15 @@
+schema_version = "1.2"
+artifacts = [{ source = "/workspace/submission.csv" }, { source = "/workspace/solution.py" }, { source = "/workspace/metrics.json" }]
+
+[agent]
+timeout_sec = 1800.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 1800.0
+network_mode = "no-network"
+cpus = 4
+memory_mb = 8192

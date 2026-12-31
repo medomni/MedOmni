@@ -37,7 +37,7 @@ It takes about 20 seconds.
 medomni bench score --set medomni-bench/first-run
 ```
 
-It prints one row per task, target, agent and arm: the score, the number of patients and how many runs failed. The metric is AUC, and every score here is 0.5, the value of a guess, because the stand-in agent gives the same answer for every patient. Scores on dummy data only show that the set runs and scores.
+It prints one row per task, target, agent and arm: the score, the number of patients and how many runs failed. The metric is AUC, and every score here is 0.5, the value of a guess, because the stand-in agent gives the same answer for every patient. Each row is labelled "dummy test": scores on dummy data only show that the set runs and scores.
 
 To see what was built, open one task's `instruction.md` under `~/.medomni/tasks/atomtasks/no-perception/`: it is what the agent is given. Each run has its own folder under `~/.medomni/runs/`. Running the set again makes a new run, with its own rows in the score table.
 

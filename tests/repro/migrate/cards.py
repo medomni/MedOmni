@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-ENCODERS = "perception/encoders"
+ENCODERS = "tools/perception/encoders"
 SHIPPED_LIST = "docs/reference/encoders.md"
 
 
@@ -26,7 +26,8 @@ def shipped(repo: Path) -> list[str]:
 
 
 def git_authors(repo: Path, rel: str, rev: str = "HEAD") -> list[str]:
-    out = subprocess.run(["git", "-C", str(repo), "log", "--reverse", "--format=%aN", rev, "--", rel],
+    paths = [rel, rel.removeprefix("tools/")]  # its folder, and where it was up to 0.3
+    out = subprocess.run(["git", "-C", str(repo), "log", "--reverse", "--format=%aN", rev, "--", *paths],
                          capture_output=True, text=True, check=True).stdout.split("\n")
     return list(dict.fromkeys(n.strip() for n in out if n.strip()))
 

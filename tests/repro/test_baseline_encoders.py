@@ -51,7 +51,7 @@ def _replay(job):
 
 
 def test_baseline_encoder_rows_give_the_same_response():
-    shipped = {f"{c.parent.parent.name}__{c.parent.name}" for c in (REPO / "perception/encoders").glob("*/*/card.yaml")}
+    shipped = {f"{c.parent.parent.name}__{c.parent.name}" for c in (REPO / "tools/perception/encoders").glob("*/*/card.yaml")}
     rows = [json.loads(line) for line in (BASELINE / "encoders.jsonl").read_text().splitlines()]
     jobs = [(r["encoder"], r["input"], r["response"]) for r in rows if r["encoder"] in shipped]
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:

@@ -1,0 +1,29 @@
+schema_version = "1.1"
+artifacts = ["/workspace/report.md", { source = "/record/calls.jsonl", service = "mimic-tools" }]
+
+[task]
+name = "clinicare-bench/{{id}}"
+description = "{{about}}"
+
+[agent]
+timeout_sec = 5400.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 8192
+
+[environment.env]
+MIMIC_TOOLS_URL = "http://127.0.0.1:8799"
+MIMIC_POLICY_TOOLS = "1"
+
+[[environment.mcp_servers]]
+name = "mimic"
+transport = "stdio"
+command = "python"
+args = ["-m", "mimic_tools.mcp_server"]

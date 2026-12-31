@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "iauc_calculation"
+category = "perception"
+kind = "Feature Extraction"

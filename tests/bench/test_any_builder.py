@@ -12,11 +12,11 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.bench import runs as runs_mod
-from medomni.core import hashing, plugins, workspace
-from medomni.core.builders import TaskBuilder, builder
-from medomni.core.contracts import RunRecord, TaskSet, load_data, load_lines
-from medomni.core.tasks import asset, layout
+from medomni.pipeline.evaluate import runs as runs_mod
+from medomni.pipeline import hashing, plugins, workspace
+from medomni.pipeline.builders import TaskBuilder, builder
+from medomni.pipeline.contracts import RunRecord, TaskSet, load_data, load_lines
+from medomni.pipeline.tasks import asset, layout
 
 TASK, SET = "outside_risk@x", "outside-bench/s"
 
@@ -106,7 +106,7 @@ def test_a_broken_built_task_runs_nothing(outside):
 
 class _NoStudio(importlib.abc.MetaPathFinder):
     def find_spec(self, name, path=None, target=None):
-        if name == "medomni.studio" or name.startswith("medomni.studio."):
+        if name == "medomni.pipeline.construct" or name.startswith("medomni.pipeline.construct."):
             raise ImportError(f"{name}: Studio is blocked in this test")
         return None
 
@@ -115,11 +115,11 @@ def test_bench_runs_and_scores_with_studio_blocked(outside, monkeypatch):
     """Check 8, new form (R-143): built tasks in hand, Bench runs and scores without Studio."""
     ws, task_set = outside
     OutsideBuilder().build([TASK], list(task_set.arms), ws)
-    for name in [m for m in sys.modules if m == "medomni.studio" or m.startswith("medomni.studio.")]:
+    for name in [m for m in sys.modules if m == "medomni.pipeline.construct" or m.startswith("medomni.pipeline.construct.")]:
         monkeypatch.delitem(sys.modules, name)
     monkeypatch.setattr(sys, "meta_path", [_NoStudio(), *sys.meta_path])
     with pytest.raises(ImportError):
-        import medomni.studio.build  # noqa: F401
+        import medomni.pipeline.construct.build  # noqa: F401
     job = runs_mod.run(SET, "terminus-2-replay", ws=ws)[0]
     assert len(load_lines(job / "runs.jsonl", RunRecord)) == 6
     assert runs_mod.score(SET, ws=ws) == 0

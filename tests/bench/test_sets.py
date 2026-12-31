@@ -6,12 +6,12 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.studio import task
-from medomni.studio.build import sets
-from medomni.core.contracts import TaskSet, load, load_data
+from medomni.pipeline.construct import task
+from medomni.pipeline.construct.build import sets, where
+from medomni.pipeline.contracts import TaskSet, load, load_data
 
 REPO = Path(__file__).resolve().parents[2]
-BENCH = REPO / "bench/benchmarks/medomni-bench"
+BENCH = REPO / "benchmarks/medomni-bench"
 
 
 def set_of(pairs, arms=("encoders",)):
@@ -19,17 +19,17 @@ def set_of(pairs, arms=("encoders",)):
 
 
 def test_every_shipped_set_loads_and_its_pins_match_the_cohorts():
-    for name in ("v1", "modality-ladder", "smoke-dummy", "vitaldb-v2", "first-run"):
+    for name in ("v1", "modality-ladder", "smoke-dummy", "vitaldb-v2", "first-run", "mimic-iv-dummy"):
         s, _ = sets.load_set(f"medomni-bench/{name}")
         def text(pair):
             package, tid, co = sets.package_of(pair)
-            return (package / "tasks" / tid / "cohorts" / f"{co}.yaml").read_text()
+            return (where.template(package, tid) / "cohorts" / f"{co}.yaml").read_text()
         assert sets.pin_problems(s, text) == [], name
     assert len(load(BENCH / "sets/v1.yaml", TaskSet).tasks) == 30
 
 
 def test_an_unknown_set_is_refused():
-    from medomni.core.tasks import TaskError
+    from medomni.pipeline.tasks import TaskError
 
     with pytest.raises(TaskError):
         sets.load_set("medomni-bench/nope")
@@ -45,7 +45,7 @@ def test_the_set_hash_covers_only_the_pairs_and_their_n():
 
 @pytest.fixture
 def package(tmp_path):
-    p = tmp_path / "studio/datasets/d"
+    p = tmp_path / "datasets/d"
     t = p / "tasks/d_t"
     (t / "cohorts").mkdir(parents=True)
     (t / "cohorts/n20.yaml").write_text("version: '1.0'\nanchor: {event: A}\nselect: {n: 20, seed: 7}\n")
@@ -88,9 +88,9 @@ def test_a_scoring_change_fails(package):
 
 
 def test_a_second_benchmark_with_its_own_v1_loads_beside_it(tmp_path, monkeypatch):
-    from medomni.core import plugins
+    from medomni.pipeline import plugins
 
-    other = tmp_path / "bench/benchmarks/other"
+    other = tmp_path / "benchmarks/other"
     (other / "sets").mkdir(parents=True)
     (other / "benchmark.yaml").write_text("name: other\nversion: '1'\nowner: x\nlicense: MIT\naccepts: [agent]\n")
     (other / "sets/v1.yaml").write_text("name: v1\nbuilder: medomni-v1\narms: [encoders]\ntasks: [{task: aireadi_x@n20, version: 1}]\n")
@@ -105,9 +105,9 @@ def test_task_check_needs_something_named(capsys):
 
 
 def test_task_new_writes_files_that_parse(tmp_path, monkeypatch):
-    import medomni.core.loading as loading
+    import medomni.pipeline.loading as loading
 
-    p = tmp_path / "studio/datasets/d"
+    p = tmp_path / "datasets/d"
     p.mkdir(parents=True)
     monkeypatch.setattr(loading, "find_package", lambda name: p)
     assert task.new("my-task", "d") == 0

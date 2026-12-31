@@ -6,6 +6,6 @@ MedOmni is developed in the open, in this repository. Start at the [Developer ro
 - **What a contribution changes.** A dataset, a task or an encoder. For a change to Core or a contract, open an issue first. Work that cannot be public goes in a plug-in package.
 - **Data.** Never commit patient data, labels, per-record outputs from licensed datasets, keys or machine paths.
 - **Check before you push.** Run the piece's check command, and enable the push guard: `git config core.hooksPath release/hooks`.
-- **Commit subject.** `scope: summary`, imperative, 72 characters or fewer. Scopes: `core`, `bench`, `perception`, `studio`, `docs`, `repo`.
+- **Commit subject.** `scope: summary`, imperative, 72 characters or fewer. Scopes: `core`, `pipeline`, `benchmarks`, `datasets`, `tools`, `docs`, `repo`.
 - **Commit body.** Optional; it says why, with no internal references.
 - **Contracts.** A contract change and its docs change land together.

@@ -15,16 +15,16 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.core.contracts import ModelCard, load
+from medomni.pipeline.contracts import ModelCard, load
 from tests.repro.migrate.cards import shipped
 
 REPO = Path(__file__).resolve().parents[2]
-ENCODERS = REPO / "perception/encoders"
+ENCODERS = REPO / "tools/perception/encoders"
 SHIPPED = shipped(REPO)
 GHCR = "ghcr.io/medomni"
-RUNTIME_COPIES = ("COPY src/medomni/__init__.py medomni/", "COPY src/medomni/core medomni/core",
-                  "COPY src/medomni/perception/__init__.py medomni/perception/",
-                  "COPY src/medomni/perception/runtime medomni/perception/runtime", "COPY core/families core/families")
+RUNTIME_COPIES = ("COPY src/medomni/__init__.py medomni/", "COPY src/medomni/pipeline medomni/pipeline",
+                  "COPY src/medomni/tools/__init__.py medomni/tools/", "COPY src/medomni/tools/perception/__init__.py medomni/tools/perception/",
+                  "COPY src/medomni/tools/perception/runtime medomni/tools/perception/runtime", "COPY datasets/families datasets/families")
 
 
 def folder(eid):
@@ -88,8 +88,8 @@ def _options(edir, name):
 
 def run_case(edir):
     """Every testdata/input* sample through the adapter in-process. Returns the card and {file: response}."""
-    from medomni.perception.runtime import load_adapter, load_card
-    from medomni.perception.runtime.serve import run_encode
+    from medomni.tools.perception.runtime import load_adapter, load_card
+    from medomni.tools.perception.runtime.serve import run_encode
 
     card = load_card(edir / "card.yaml")
     adapter = load_adapter(edir / "adapter.py")
@@ -105,7 +105,7 @@ def run_case(edir):
 
 
 def _v02_files():
-    out = subprocess.run(["git", "-C", str(REPO), "ls-files", "perception/encoders"], capture_output=True, text=True,
+    out = subprocess.run(["git", "-C", str(REPO), "ls-files", "tools/perception/encoders"], capture_output=True, text=True,
                          check=True).stdout.split()
     return set(out)
 
@@ -148,7 +148,7 @@ def test_dockerfile_builds_the_v03_layout(eid):
     rel = edir.relative_to(REPO).as_posix()
     lines = [l.strip() for l in (edir / "Dockerfile").read_text().splitlines()]
     assert all(c in lines for c in RUNTIME_COPIES)
-    assert lines[-1] == 'CMD ["python", "-m", "medomni.perception.runtime.serve", "serve"]'
+    assert lines[-1] == 'CMD ["python", "-m", "medomni.tools.perception.runtime.serve", "serve"]'
     env = next(l for l in reversed(lines) if l.startswith("ENV "))
     assert "PYTHONPATH=/app" in env and "MEDOMNI_ROOT=/app" in env
     copied = [l for l in lines if l.startswith("COPY ") and "--from=" not in l]
@@ -163,7 +163,7 @@ def test_dockerfile_builds_the_v03_layout(eid):
 
 @pytest.mark.parametrize("eid", [e for e in SHIPPED if (folder(e) / "assets.json").exists()])
 def test_asset_manifest_pins_the_cards_checkpoint(eid):
-    from medomni.perception.runtime.assets import manifest
+    from medomni.tools.perception.runtime.assets import manifest
 
     items = manifest(folder(eid))
     card = yaml.safe_load((folder(eid) / "card.yaml").read_text())
@@ -479,7 +479,7 @@ def test_oracle(eid, monkeypatch):
 def test_image_answers_as_expected(eid):
     """The :dev image, run on its test data as `perception check` runs it (read-only at /data), gives expected.json:
     numbers within check's tolerance, everything else exactly (runtime fields aside). The notes name the /data path."""
-    from medomni.perception.registry.check import compare
+    from medomni.tools.perception.registry.check import compare
 
     edir = folder(eid)
     expected_file = edir / "testdata/expected.json"

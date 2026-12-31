@@ -26,7 +26,7 @@ Real files rarely match a protocol exactly. `aliases.yaml` lists what each famil
 
 - A dataset's event table names each raw file as a `FILE//<family>` row.
 - Build checks staged files against their family.
-- The dummy-data generator, `medomni.core.families.dummy`, makes files from each family's protocol. [Datasets](../studio/datasets.md#open-credentialed-and-dummy-data) says how a dataset's dummy data is made.
+- The dummy-data generator, `medomni.pipeline.families.dummy`, makes files from each family's protocol. [Datasets](../studio/datasets.md#open-credentialed-and-dummy-data) says how a dataset's dummy data is made.
 - An encoder's model card names its one family; the gateway filters encoders by family.
 - The runtime in every encoder image uses this module for aliases, labels and format checks.
 - Every family count in MedOmni comes from the registry.
@@ -45,10 +45,10 @@ Some datasets store recordings in a format no family accepts, such as BDSP's HDF
 
 ## Where it lives
 
-- `core/families/`: one `<id>.yaml` per family, plus `aliases.yaml`
-- `src/medomni/core/contracts/schemas/`: the schema both follow
-- `src/medomni/core/families/`: the registry loader, the converter interface and the dummy-data generator
-- `studio/datasets/<dataset>/`: a dataset's own converters
+- `datasets/families/`: one `<id>.yaml` per family, plus `aliases.yaml`
+- `src/medomni/pipeline/contracts/schemas/`: the schema both follow
+- `src/medomni/pipeline/families/`: the registry loader, the converter interface and the dummy-data generator
+- `datasets/<dataset>/`: a dataset's own converters
 
 ## Where next
 

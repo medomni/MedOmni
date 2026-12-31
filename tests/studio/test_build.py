@@ -4,14 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from medomni.studio import build as b
+from medomni.pipeline.construct import build as b
 import importlib
 
-from medomni.studio.build import checks
-from medomni.core import workspace
-from medomni.studio.dummy import make as make_dataset
+from medomni.pipeline.construct.build import checks
+from medomni.pipeline import workspace
+from medomni.pipeline.construct.dummy import make as make_dataset
 
-pool_mod = importlib.import_module("medomni.studio.build.pool")
+pool_mod = importlib.import_module("medomni.pipeline.construct.build.pool")
 REPO = Path(__file__).resolve().parents[2]
 PAIR = "aireadi_crp-white-cell-count@n20"
 LADDER = "aireadi_crp-white-cell-count@ladder"
@@ -20,7 +20,7 @@ LADDER = "aireadi_crp-white-cell-count@ladder"
 @pytest.fixture(scope="module")
 def ws(tmp_path_factory):
     root = tmp_path_factory.mktemp("build")
-    copy = make_dataset(REPO / "studio/datasets/aireadi", root / "aireadi", subjects=30)
+    copy = make_dataset(REPO / "datasets/aireadi", root / "aireadi", subjects=30)
     cfg = root / "workspace.yaml"
     cfg.write_text(f"datasets: {{aireadi: {{path: {copy.root}}}}}\ncache: {root}/cache\ntasks: {root}/tasks\nruns: {root}/runs\n"
                    f"results: {root}/results.jsonl\nhf_cache: {root}/hf\n")
@@ -88,14 +88,14 @@ def test_a_changed_config_file_changes_the_hash(built, tmp_path):
     arms = [b._arm("encoders")]
     before = b.config_hashes(pair, arms)["encoders"]
     f = tmp_path / "labels.yaml"
-    f.write_text(pair.package.joinpath("labels.yaml").read_text() + "# changed\n")
+    f.write_text(pair.config_files()["studio/datasets/aireadi/labels.yaml"].read_text() + "# changed\n")
     changed = type(pair)(**{**pair.__dict__, "package": pair.package})
     orig = changed.config_files
     assert before.startswith("cfg1:") and orig()
     files = dict(pair.config_files())
     files[next(k for k in files if k.endswith("labels.yaml"))] = f
     from medomni import __version__
-    from medomni.core import hashing
+    from medomni.pipeline import hashing
 
     other = hashing.config_hash({**files, **arms[0].definition(pair, None)}, dataset_release=pair.config.description.version, medomni_release=__version__)
     assert other != before
@@ -138,7 +138,7 @@ def test_draw_is_nested_and_stable():
 
 def test_a_build_with_no_cache_equals_one_with_the_cache(ws, built, tmp_path):
     """Rule 1 of the Cache page (R-155): the `none` backend builds the same tasks as the default `folder` backend."""
-    from medomni.core import hashing
+    from medomni.pipeline import hashing
 
     root = tmp_path / "nocache"
     cfg = root / "workspace.yaml"

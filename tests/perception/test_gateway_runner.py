@@ -6,8 +6,8 @@ import tempfile
 import unittest
 
 
-from medomni.perception.gateway import config
-from medomni.perception.gateway.runner import DockerRunner
+from medomni.tools.perception.gateway import config
+from medomni.tools.perception.gateway.runner import DockerRunner
 
 ENCODER = "clinical-measurement-irregular__labs-summary"  # rule-vitals is not shipped (R-63)
 

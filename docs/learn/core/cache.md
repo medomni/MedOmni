@@ -53,7 +53,7 @@ A [plug-in package](plugins.md) adds a backend in the `medomni.caches` entry-poi
 
 ## Where it lives
 
-- `src/medomni/core/cache/`: the backend call, the `folder` and `none` backends, and the commands
+- `src/medomni/pipeline/cache/`: the backend call, the `folder` and `none` backends, and the commands
 - the path in your workspace config: the `folder` backend's results
 
 ## Where next

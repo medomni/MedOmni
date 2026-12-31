@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# The 67 guideline files the authors cite. 16 are public domain and in their repository; the rest come from their publishers.
+dataset: clinicare-corpus
+version: "67 files"
+access: open
+license:
+  id: "mixed: public domain, and each publisher's own terms"
+  url: https://github.com/scaleapi/clinicare/tree/fb76feb4
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: false
+  restriction: each publisher's own terms apply to its own guideline
+sources:
+- the authors' acquire_corpus.py and the publishers it fetches from

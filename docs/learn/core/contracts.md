@@ -37,7 +37,7 @@ Studio defines its own formats. `medomni dev contracts check` checks them, and r
 
 ## How a file is checked
 
-- Each contract is a Python class in `medomni.core.contracts` that lists its fields and their types.
+- Each contract is a Python class in `medomni.pipeline.contracts` that lists its fields and their types.
 - A file is checked when it is read. If a field is missing or wrong, reading stops and names the field and the reason.
 - After that, code works with the checked object, never with the raw YAML or JSON. The object cannot be changed, so no step can alter a template halfway through a build.
 
@@ -69,11 +69,11 @@ It validates every contract file in the repository and in the installed plug-in 
 
 ## Where it lives
 
-- `src/medomni/core/contracts/`: the classes and validators
-- `src/medomni/core/contracts/schemas/`: one JSON Schema per contract, for tools outside Python
-- `src/medomni/studio/build/contracts/` and `src/medomni/studio/schemas/`: Studio's formats and their JSON Schemas
-- `core/families/`: the family files, which follow the family registry contract
-- `studio/datasets/<dataset>/`: the dataset packages, which follow the dataset config and dataset policy contracts, and `medomni-v1`'s recipe format
+- `src/medomni/pipeline/contracts/`: the classes and validators
+- `src/medomni/pipeline/contracts/schemas/`: one JSON Schema per contract, for tools outside Python
+- `src/medomni/pipeline/construct/build/contracts/` and `src/medomni/pipeline/construct/schemas/`: Studio's formats and their JSON Schemas
+- `datasets/families/`: the family files, which follow the family registry contract
+- `datasets/<dataset>/`: the dataset packages, which follow the dataset config and dataset policy contracts, and `medomni-v1`'s recipe format
 
 ## Where next
 

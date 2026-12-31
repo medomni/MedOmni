@@ -1,0 +1,3 @@
+# refsol.py, the grader Harbor's adapter uses for MedAgentBench's questions.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: none, time: none, version: "c58f7e46"}

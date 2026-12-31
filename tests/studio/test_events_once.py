@@ -2,7 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 
-from medomni.studio import build
+from medomni.pipeline.construct import build
 
 
 def test_events_entry_is_looked_up_once(tmp_path, monkeypatch):

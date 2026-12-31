@@ -7,7 +7,7 @@ How to write one change.
 One commit makes one change. Name the part, then say what the commit does:
 
 ```text
-bench: show the run in the score table
+pipeline: show the run in the score table
 ```
 
 - Start with a verb, such as add, fix or remove.
@@ -19,10 +19,11 @@ bench: show the run in the score table
 
 | Part | Covers |
 |---|---|
-| `core` | Contracts, commands, loading, cache |
-| `bench` | Running and scoring |
-| `perception` | Encoders and the gateway |
-| `studio` | Datasets and tasks |
+| `core` | The protocol and the promises. Always a commit of its own |
+| `pipeline` | Building, checking, running and scoring |
+| `benchmarks` | One benchmark's folder |
+| `datasets` | How a dataset is read, and its policy |
+| `tools` | Optional tools, such as the encoders and their gateway |
 | `docs` | Docs and README |
 | `repo` | Packaging, checks, release files |
 

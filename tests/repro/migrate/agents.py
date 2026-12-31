@@ -1,4 +1,4 @@
-"""v0.2 agent configs -> v0.3 agent configs (`bench/agents/<name>.yaml`).
+"""v0.2 agent configs -> v0.3 agent configs (`examples/agents/<name>.yaml`).
 
 One v0.3 config is assembled from three v0.2 files:
 
@@ -18,7 +18,7 @@ import yaml
 AGENTS = "harness/harbor/agents"
 MODELS = "harness/models.yaml"
 EXPERIMENTS = "harness/experiments"
-DEST = "bench/agents"
+DEST = "examples/agents"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 

@@ -1,0 +1,199 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "set_window_level",
+   "description": "Set the display window width and center (Hounsfield Units) for the active viewport. Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "window_width": {
+      "type": "number",
+      "description": "Window width in HU"
+     },
+     "window_center": {
+      "type": "number",
+      "description": "Window center in HU"
+     }
+    },
+    "required": [
+     "window_width",
+     "window_center"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_viewport_slice",
+   "description": "Navigate to a specific slice index in the current series (0-based). Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "slice_index": {
+      "type": "integer",
+      "description": "0-based slice index"
+     }
+    },
+    "required": [
+     "slice_index"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_zoom",
+   "description": "Set the zoom level of the active viewport. Scale is a factor where smaller values zoom in and larger values zoom out. Returns the updated viewport state: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "scale": {
+      "type": "number",
+      "description": "Zoom scale factor"
+     }
+    },
+    "required": [
+     "scale"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "select_series",
+   "description": "Select a series in the active viewport by SeriesInstanceUID. Returns the updated viewport state for the newly selected series.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "series_uid": {
+      "type": "string",
+      "description": "DICOM SeriesInstanceUID"
+     }
+    },
+    "required": [
+     "series_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_viewport_state",
+   "description": "Get the current viewport state. Returns: {sliceIndex, totalImages, windowWidth, windowCenter, zoom, seriesInstanceUID, displaySetInstanceUIDs}.",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_study_metadata",
+   "description": "Retrieve study-level DICOM metadata. Returns: {StudyInstanceUID, StudyDate, StudyDescription, PatientID, PatientName, Modality, seriesCount, series: [{SeriesInstanceUID, SeriesDescription, Modality, SeriesNumber, instanceCount}]}.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_study_series",
+   "description": "List all series in a study with detailed metadata. Returns: {StudyInstanceUID, series: [{SeriesInstanceUID, SeriesDescription, Modality, SeriesNumber, BodyPartExamined, instanceCount, instances: [{SOPInstanceUID, InstanceNumber}]}]}. Only the first 3 instances per series are included.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_series_metadata",
+   "description": "Retrieve detailed metadata for a single series by SeriesInstanceUID. Returns: {SeriesInstanceUID, StudyInstanceUID, SeriesDescription, Modality, SeriesNumber, BodyPartExamined, instanceCount, SliceThickness, PixelSpacing, ImageOrientationPatient, Rows, Columns, instances: [{SOPInstanceUID, InstanceNumber}]}. Only the first 3 instances are included.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "series_uid": {
+      "type": "string",
+      "description": "SeriesInstanceUID"
+     }
+    },
+    "required": [
+     "series_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_instance_metadata",
+   "description": "Retrieve instance-level DICOM tags for a specific SOP instance. Returns key DICOM tag values as a flat object.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "study_uid": {
+      "type": "string",
+      "description": "StudyInstanceUID"
+     },
+     "series_uid": {
+      "type": "string",
+      "description": "SeriesInstanceUID"
+     },
+     "sop_uid": {
+      "type": "string",
+      "description": "SOPInstanceUID"
+     }
+    },
+    "required": [
+     "study_uid",
+     "series_uid",
+     "sop_uid"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_answer",
+   "description": "Submit your final answer to the metadata question. This is a terminal action — calling it ends the task.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "description": "Your answer to the task question"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ }
+]

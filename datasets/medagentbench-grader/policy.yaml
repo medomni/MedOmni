@@ -1,0 +1,23 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# refsol.py, the grader Harbor's adapter uses for MedAgentBench's questions.
+dataset: medagentbench-grader
+version: "c58f7e46"
+access: open
+license:
+  id: MIT (Harbor's adapters repository)
+  url: https://github.com/harbor-framework/adapters/blob/c58f7e464b15e9f72958da345c696cde6ec7ed4b/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- https://github.com/harbor-framework/adapters/tree/c58f7e464b15e9f72958da345c696cde6ec7ed4b

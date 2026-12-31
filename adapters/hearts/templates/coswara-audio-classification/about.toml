@@ -1,0 +1,4 @@
+dataset = "coswara"
+task = "audio_classification"
+category = "inference"
+kind = "Physiology Classification"

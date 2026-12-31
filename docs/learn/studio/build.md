@@ -80,7 +80,7 @@ Build makes one evidence variant, `default`. Build refuses a pair written `<temp
 
 ## Where it lives
 
-- `src/medomni/studio/build/`: the `medomni-v1` builder: its recipe format and engine, the steps, cohort selection, its checks, the arms' build side and the config hash
+- `src/medomni/pipeline/construct/build/`: the `medomni-v1` builder: its recipe format and engine, the steps, cohort selection, its checks, the arms' build side and the config hash
 - your workspace: the cache and the built atom tasks
 
 ## Where next

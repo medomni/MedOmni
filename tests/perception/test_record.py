@@ -2,9 +2,9 @@
 import pytest
 import yaml
 
-from medomni.perception.registry import RegistryError
-from medomni.perception.registry import record
-from medomni.perception.sidecar import record as served
+from medomni.tools.perception.registry import RegistryError
+from medomni.tools.perception.registry import record
+from medomni.tools.perception.sidecar import record as served
 
 KEY = "sha256:" + "a" * 64
 IMAGE_ID = "sha256:" + "b" * 64
@@ -12,14 +12,14 @@ IMAGE_ID = "sha256:" + "b" * 64
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
-    edir = tmp_path / "perception/encoders/fam-x/enc"
-    for d in (edir, tmp_path / "perception/encoders/other/keep"):
+    edir = tmp_path / "tools/perception/encoders/fam-x/enc"
+    for d in (edir, tmp_path / "tools/perception/encoders/other/keep"):
         d.mkdir(parents=True)
         (d / "card.yaml").write_text("id: x\n")
-    (tmp_path / "perception/deployed.yaml").write_text(yaml.safe_dump({"schema": record.SCHEMA, "encoders": {
+    (tmp_path / "tools/perception/deployed.yaml").write_text(yaml.safe_dump({"schema": record.SCHEMA, "encoders": {
         "other__keep": {"image_id": "sha256:" + "c" * 64}, "fam-x__enc": {"image_id": "sha256:" + "d" * 64},
         "gone__away": {"image_id": "sha256:" + "e" * 64}}}))
-    monkeypatch.setattr("medomni.core.plugins.folders", lambda: [])
+    monkeypatch.setattr("medomni.pipeline.plugins.folders", lambda: [])
     monkeypatch.setattr(record, "build_key", lambda e, r: KEY)
     monkeypatch.setattr(record, "git_rev", lambda paths, r: "f" * 40)
     monkeypatch.setattr(record, "image_labels", lambda image: ({"org.medomni.build_key": KEY}, IMAGE_ID))
@@ -70,7 +70,7 @@ def test_access_controlled_samples_let_test_data_stand_in(repo):
 
 
 def test_access_controlled_families_are_marked_in_core():
-    from medomni.core import families
+    from medomni.pipeline import families
 
     controlled = {f for f in ("ppg-waveform-uncal", "ecg-12lead-500hz-mv", "cxr-radiograph-2d", "clinical-measurement-irregular",
                               "eeg-sleep-6ch-200hz-uv") if families.get(f).samples_access == "controlled"}

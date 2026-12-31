@@ -1,0 +1,26 @@
+# Only what the Dockerfile beside this file copies (BuildKit reads <Dockerfile>.dockerignore). The cards' test data,
+# weights and runtime state stay out.
+*
+!pyproject.toml
+!src/medomni/__init__.py
+!src/medomni/pipeline
+src/medomni/pipeline/benchmarks.py
+src/medomni/pipeline/checks
+src/medomni/pipeline/construct
+src/medomni/pipeline/data
+src/medomni/pipeline/evaluate
+src/medomni/pipeline/review
+!src/medomni/tools/__init__.py
+!src/medomni/tools/perception
+!datasets/families
+# the legacy builder can't re-include a file through a wildcard folder, so: the encoder tree, nothing inside an
+# encoder folder, then its three files
+!tools/perception/encoders
+tools/perception/encoders/*/*/*
+!tools/perception/encoders/*/*/card.yaml
+!tools/perception/encoders/*/*/adapter.py
+!tools/perception/encoders/*/*/Dockerfile
+!tools/perception/deployed.yaml
+!tools/perception/deployment.yaml
+**/__pycache__
+**/*.pyc

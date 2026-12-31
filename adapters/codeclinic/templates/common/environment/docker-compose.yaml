@@ -1,0 +1,6 @@
+# The records and the authors' session are mounted read-only from the set's shared folder, never copied into an image.
+services:
+  main:
+    volumes:
+      - {type: bind, source: ../../../shared/mimic-iv-demo.duckdb, target: /data/mimic-iv-demo.duckdb, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ../../../shared/duckdb_session.py, target: /opt/codeclinic/duckdb_session.py, read_only: true, bind: {create_host_path: false}}

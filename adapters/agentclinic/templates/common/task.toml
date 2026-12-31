@@ -1,0 +1,23 @@
+schema_version = "1.2"
+artifacts = [{ source = "/record", service = "clinic" }]
+
+[agent]
+timeout_sec = 3600.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 900.0
+
+[verifier.environment]
+network_mode = "allowlist"
+allowed_hosts = ["{{judge_host}}"]
+
+[verifier.env]
+MODEL = "${JUDGE_MODEL:-gpt-4-turbo-preview}"
+URL = "${JUDGE_URL:-https://api.openai.com/v1}"
+KEY = "${JUDGE_KEY}"
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048

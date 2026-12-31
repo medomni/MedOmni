@@ -1,0 +1,4 @@
+dataset = "cgmacros"
+task = "cgm_stat_calculation"
+category = "perception"
+kind = "Stat Calculation"

@@ -9,10 +9,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.core import families, hashing
-from medomni.core.families import aliases
-from medomni.core.families.check import conforms
-from medomni.core.families.dummy import signal
+from medomni.pipeline import families, hashing
+from medomni.pipeline.families import aliases
+from medomni.pipeline.families.check import conforms
+from medomni.pipeline.families.dummy import signal
 from tests.studio.test_h5_to_edf import _night, h5_to_edf
 
 REPO = Path(__file__).resolve().parents[2]
@@ -63,7 +63,7 @@ def test_families_without_aliases_resolve_empty(repo, v02):
 
 def test_accepts_keep_v02_order_and_spelling(repo, v02_root):
     """U2.2: v0.2's accepts lists, in order and spelling, plus only the rates Stage 3 added (R-87)."""
-    new = yaml.safe_load((repo / "core/families/aliases.yaml").read_text(encoding="utf-8"))
+    new = yaml.safe_load((repo / "datasets/families/aliases.yaml").read_text(encoding="utf-8"))
     old = yaml.safe_load((v02_root / "data_task/family_alias.yaml").read_text(encoding="utf-8"))
     assert new["families"]["resp-flow"]["accepts"][0].pop("rates") == STAGE3_RATES["resp-flow"]
     for fid in ("capnography-mmhg", "snore-acoustic"):
@@ -121,8 +121,8 @@ def test_bridge_round_trip(tmp_path, v02_root, bridge):
 @pytest.mark.parametrize("family,signals", [("eog-2ch-200hz-uv", ["e1", "e2"]), ("emg-limb-200hz-uv", ["leg-left", "arm-right"])])
 def test_same_bytes_as_v02_bridge(tmp_path, bridge, family, signals):
     src = _night(tmp_path / "n.h5", signals)
-    proto = yaml.safe_load((REPO / f"core/families/{family}.yaml").read_text())["protocol"]
-    alias = yaml.safe_load((REPO / "core/families/aliases.yaml").read_text())
+    proto = yaml.safe_load((REPO / f"datasets/families/{family}.yaml").read_text())["protocol"]
+    alias = yaml.safe_load((REPO / "datasets/families/aliases.yaml").read_text())
     bridge.h5_to_family_edf(src, tmp_path / "v02.edf", family, proto, alias)
     new = h5_to_edf.CONVERTER.convert(src, family, tmp_path / "v03.edf")
     assert new.path.read_bytes() == (tmp_path / "v02.edf").read_bytes()

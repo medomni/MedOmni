@@ -1,0 +1,1 @@
+Use the external pathology detection model to segment the nodule "{{nodule}}" across all its slices in this {{patient}} chest CT. Query the model for an overview, then for each slice in the nodule's range, request the precise contour, navigate to the slice, and place the annotation.

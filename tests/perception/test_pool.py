@@ -4,8 +4,8 @@ import threading
 import unittest
 
 
-from medomni.perception.gateway import config
-from medomni.perception.gateway.pool import Pool, PoolError, READY, StartError, UpstreamError
+from medomni.tools.perception.gateway import config
+from medomni.tools.perception.gateway.pool import Pool, PoolError, READY, StartError, UpstreamError
 
 
 class FakeHandle:

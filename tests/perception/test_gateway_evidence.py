@@ -6,8 +6,8 @@ from pathlib import Path
 
 from ._gateway import ENCODERS
 
-from medomni.perception.gateway import evidence as ev
-from medomni.perception.gateway.cache import Cache
+from medomni.tools.perception.gateway import evidence as ev
+from medomni.tools.perception.gateway.cache import Cache
 
 ECG_DATA = ENCODERS / "ecg-12lead-500hz-mv" / "ecgfounder" / "testdata"
 CARD = {"id": "e__f", "family": "f", "weights": {"sha256": "w"},

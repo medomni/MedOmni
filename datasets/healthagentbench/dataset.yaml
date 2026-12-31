@@ -1,0 +1,3 @@
+# HealthAgentBench's tasks, each with its own copy of the open MIMIC-IV demo tables, corrupted on purpose by the authors.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: case, time: none, version: "2c8d764d8f410b5167bb3279af718ea10582a425"}

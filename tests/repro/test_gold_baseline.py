@@ -30,24 +30,25 @@ def _same(ours, gold: str) -> bool:
 def test_labels_equal_v02_gold(dataset):
     import pyarrow.parquet as pq
 
-    from medomni.studio.build.labels import anchor, label
-    from medomni.core import workspace
-    from medomni.core.contracts import load as load_contract
-    from medomni.studio.build.contracts import Cohort, LabelLibrary, TaskTemplate
+    from medomni.pipeline.construct.build import where
+    from medomni.pipeline.construct.build.labels import anchor, label
+    from medomni.pipeline import workspace
+    from medomni.pipeline.contracts import load as load_contract
+    from medomni.pipeline.construct.build.contracts import Cohort, LabelLibrary, TaskTemplate
     from tests.repro.migrate.templates import NAME_MAP
-    from medomni.core.loading import load
+    from medomni.pipeline.loading import load
 
-    package = REPO / "studio/datasets" / dataset
+    package = REPO / "datasets" / dataset
     out = WORKSPACE.parent / "scratch-p2" / dataset
     if not (out / "events.parquet").exists():
         load(package, Path(workspace.dataset_path(workspace.load(WORKSPACE), dataset)), out)
     events = defaultdict(list)
     for row in pq.read_table(out / "events.parquet").to_pylist():
         events[row["subject_id"]].append(row)
-    library = load_contract(package / "labels.yaml", LabelLibrary).root
+    library = load_contract(where.rules(package) / "labels.yaml", LabelLibrary).root
     v02_name = {new: old for old, new in NAME_MAP.items()}
     outcome = Counter()
-    for tdir in sorted((package / "tasks").glob("*/")):
+    for tdir in where.templates(package):
         tpl = load_contract(tdir / "template.yaml", TaskTemplate)
         cohort = load_contract(tdir / "cohorts/n20.yaml", Cohort)
         targets = {t.name: t for t in tpl.targets}

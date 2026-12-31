@@ -1,0 +1,1 @@
+What distinct imaging modalities are present in the {{patient}} study? Query the series metadata and list all unique modality values, sorted alphabetically and separated by commas. Answer with only the comma-separated list (e.g., 'CT, SEG, SR'), no other text.

@@ -1,0 +1,24 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# HealthAgentBench's tasks, each with its own copy of the open MIMIC-IV demo tables, corrupted on purpose by the authors.
+dataset: healthagentbench
+version: "2c8d764d8f410b5167bb3279af718ea10582a425"
+access: open
+license:
+  id: MIT
+  url: https://github.com/microsoft/HealthAgentBench/blob/2c8d764d8f410b5167bb3279af718ea10582a425/LICENSE
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: allow
+  labels: allow
+  per_record_derived: allow
+  samples: allow
+routes:
+  local: allow
+  cloud: allow
+use:
+  commercial: true
+sources:
+- the repository's LICENSE at this commit
+- https://github.com/microsoft/HealthAgentBench/tree/2c8d764d8f410b5167bb3279af718ea10582a425

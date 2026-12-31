@@ -3,7 +3,7 @@ from functools import cache
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-ENCODERS = REPO / "perception" / "encoders"
+ENCODERS = REPO / "tools/perception/encoders"
 
 
 @cache
@@ -15,6 +15,6 @@ def shipped():
 
 
 def shipped_catalog():
-    from medomni.perception.gateway.catalog import Catalog
+    from medomni.tools.perception.gateway.catalog import Catalog
 
     return Catalog.load(ENCODERS, ids=shipped())

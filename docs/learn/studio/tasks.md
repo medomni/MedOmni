@@ -45,7 +45,7 @@ The unit an agent runs: one patient, all of the targets, at the patient's predic
 
 A hash of the config a task is built from under one arm: the template, the cohort, the labels and recipes it uses, the arm's definition, the builder's name and version, and the dataset and MedOmni releases. Runs with the same config hash used the same task configuration. Scores with different config hashes in one table are flagged; see [Scoring](../bench/scoring.md#refusals-and-failures).
 
-The config hash covers no data; see [Design principles](../principles.md#task-reproducibility).
+The config hash covers no data; see [Design principles](../principles.md#parity).
 
 ## Task set
 
@@ -59,16 +59,16 @@ A named list of `<template>@<cohort>` pairs, each pinned at its version N, such 
 
 ## Benchmark
 
-A benchmark holds several task sets under one card: its name, version, owner, license and the intelligence kinds it accepts. It is one folder, `bench/benchmarks/<benchmark>/`, with the card in `benchmark.yaml` and its task sets in `sets/`.
+A benchmark holds several task sets under one card: its name, version, owner, license and the intelligence kinds it accepts. It is one folder, `benchmarks/<benchmark>/`, with the card in `benchmark.yaml` and its task sets in `sets/`.
 
 - A task set is named `<benchmark>/<set>`, such as `medomni-bench/v1`, so two benchmarks can each have a `v1`.
 - MedOmni's own benchmark is `medomni-bench`. A plug-in package publishes its own benchmark as the same folder; see [Plug-ins](../core/plugins.md).
 
 ## Where it lives
 
-- `studio/datasets/<dataset>/tasks/<template>/`: `template.yaml` and `cohorts/`
-- `bench/benchmarks/<benchmark>/`: a benchmark's card and its task sets
-- `src/medomni/studio/build/`: Build
+- `datasets/<dataset>/tasks/<template>/`: `template.yaml` and `cohorts/`
+- `benchmarks/<benchmark>/`: a benchmark's card and its task sets
+- `src/medomni/pipeline/construct/build/`: Build
 - your workspace: the built atom tasks and the cache
 
 ## Where next

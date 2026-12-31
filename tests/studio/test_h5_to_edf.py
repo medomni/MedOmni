@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from medomni.core.families import converters
-from medomni.core.loading import find_package
-from medomni.core.loading.hooks import file_module
+from medomni.pipeline.families import converters
+from medomni.pipeline.loading import find_package
+from medomni.pipeline.loading.hooks import file_module
 
 h5_to_edf = file_module(find_package("bdsp"), "converters/h5_to_edf.py", "converter")  # BDSP's own (R-145)
 

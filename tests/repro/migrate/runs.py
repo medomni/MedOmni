@@ -14,10 +14,10 @@ from collections import Counter
 from pathlib import Path
 
 from medomni import __version__
-from medomni.core.contracts import IntelligenceRef, PredictionRecord, RunRecord, load_data
+from medomni.pipeline.contracts import IntelligenceRef, PredictionRecord, RunRecord, load_data
 from tests.repro.migrate.templates import NAME_MAP
 
-from medomni.bench.runs.harbor import classify_error, served_model
+from medomni.pipeline.evaluate.runs.harbor import classify_error, served_model
 
 RELEASE_COMMIT = "aa45b68"
 ARMS = {"enc": "encoders", "noenc": "no-perception", "enc-forced": "encoders-required", "ladder": "modality-ladder"}

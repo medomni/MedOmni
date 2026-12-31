@@ -1,0 +1,4 @@
+#!/bin/sh
+# The authors start their server as `apptainer exec --no-home <image> java ...`. Here we are already inside the image.
+shift 3
+exec "$@"

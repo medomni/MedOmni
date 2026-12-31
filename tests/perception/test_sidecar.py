@@ -14,10 +14,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from medomni.perception import sidecar
-from medomni.perception.gateway import config
-from medomni.perception.sidecar import record, service
-from medomni.perception.sidecar.guard import Guard, Witness, summarize_outputs
+from medomni.tools.perception import sidecar
+from medomni.tools.perception.gateway import config
+from medomni.tools.perception.sidecar import record, service
+from medomni.tools.perception.sidecar.guard import Guard, Witness, summarize_outputs
 
 from ._gateway import ENCODERS, REPO, shipped_catalog
 
@@ -439,7 +439,7 @@ def test_an_upstream_failure_counts_toward_the_breaker(usage_app):
 
 class NoStartPool(FakePool):
     async def encode(self, encoder_id, body):
-        from medomni.perception.gateway.pool import StartError
+        from medomni.tools.perception.gateway.pool import StartError
 
         raise StartError(f"could not start {encoder_id}: no image on this machine")
 
@@ -508,20 +508,20 @@ def test_present_asks_docker_and_is_false_without_it(monkeypatch):
 def test_the_entry_point_names_the_service():
     meta = tomllib.loads((REPO / "pyproject.toml").read_text())
     target = meta["project"]["entry-points"]["medomni.services"]["perception"]
-    assert target == "medomni.perception.sidecar:SERVICE"
+    assert target == "medomni.tools.perception.sidecar:SERVICE"
     from importlib.metadata import EntryPoint
     assert EntryPoint("perception", target, "medomni.services").load() is sidecar.SERVICE
 
 
 def test_the_compose_contract_matches_the_service():
     """Studio's renderer writes the service name, image, port and URL atoms use; they must be this service's."""
-    text = (REPO / "src/medomni/studio/build/render.py").read_text()
+    text = (REPO / "benchmarks/medomni-bench/build/render.py").read_text()
     s = sidecar.SERVICE
     assert f'"image": "{s.image}"' in text and f"PERCEPTION_URL={s.url}" in text and 'services["perception"]' in text
 
 
 def test_importing_the_package_imports_no_gateway():
-    code = "import sys, medomni.perception.sidecar; print(any(m.startswith('medomni.perception.gateway') for m in sys.modules))"
+    code = "import sys, medomni.tools.perception.sidecar; print(any(m.startswith('medomni.tools.perception.gateway') for m in sys.modules))"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
 
@@ -555,8 +555,8 @@ def test_no_encoder_weights_or_test_data_reach_the_service_image():
     """The service image copies the encoder folders; only card.yaml, adapter.py and Dockerfile may pass (R-171)."""
     rules = _rules(REPO / ".dockerignore")
     assert rules[0] == "*"
-    tree = rules.index("!perception/encoders")
-    assert rules[tree + 1] == "perception/encoders/*/*/*"  # everything inside an encoder folder out ...
-    later = [r[1:] for r in rules[tree + 2:] if r.startswith("!perception/encoders")]  # ... then only these back in
-    assert sorted(later) == [f"perception/encoders/*/*/{f}" for f in ("Dockerfile", "adapter.py", "card.yaml")]
+    tree = rules.index("!tools/perception/encoders")
+    assert rules[tree + 1] == "tools/perception/encoders/*/*/*"  # everything inside an encoder folder out ...
+    later = [r[1:] for r in rules[tree + 2:] if r.startswith("!tools/perception/encoders")]  # ... then only these back in
+    assert sorted(later) == [f"tools/perception/encoders/*/*/{f}" for f in ("Dockerfile", "adapter.py", "card.yaml")]
 

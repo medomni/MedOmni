@@ -1,0 +1,29 @@
+# The dataset policy (Datasets reference page). A summary of the data owner's agreement, not legal advice.
+# The 41 Parquet tables the authors' build_local.py writes from MIMIC-IV 3.1, MIMIC-IV-Note 2.2 and MIMIC-IV-ED 2.2.
+dataset: clinicare-parquet
+version: "3.1+2.2+2.2"
+access: credentialed
+license:
+  id: PhysioNet Credentialed Health Data License 1.5.0
+  url: https://physionet.org/content/mimiciv/view-license/3.1/
+publish:
+  schema: allow
+  templates: allow
+  recipes: allow
+  id_lists: deny
+  labels: deny
+  per_record_derived: deny
+  samples: deny
+routes:
+  local: allow
+  cloud: conditional
+route_conditions:
+  cloud: verified zero retention, no training and no human review
+use:
+  commercial: false
+  restriction: lawful use in scientific research only (licence item 6)
+ids: ['[123]\d{7}']  # patients, hospital stays and ICU stays: 8 digits, from 1, 2 and 3 (the MIMIC-IV documentation)
+sources:
+- https://physionet.org/content/mimiciv/3.1/
+- https://physionet.org/content/mimic-iv-note/2.2/
+- https://physionet.org/content/mimic-iv-ed/2.2/

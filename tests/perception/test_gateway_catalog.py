@@ -5,7 +5,7 @@ from pathlib import Path
 
 from ._gateway import ENCODERS, shipped, shipped_catalog
 
-from medomni.perception.gateway.catalog import Catalog, CatalogError
+from medomni.tools.perception.gateway.catalog import Catalog, CatalogError
 
 ECG = "ecg-12lead-500hz-mv__ecgfounder"
 CXR = "cxr-radiograph-2d__torchxrayvision"

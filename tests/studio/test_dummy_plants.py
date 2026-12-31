@@ -1,11 +1,11 @@
 """R-147: Studio derives Core's planting specs from a package's labels.yaml; Core's generator reads no recipe."""
 import pytest
 
-from medomni.core.families.dummy.datasets import make_dataset
-from medomni.core.testing import DATASETS as CORE
-from medomni.studio.dummy import make, plants
-from medomni.studio.testing import DATASETS
-from tests.core.test_dummy import PLANTS, SHAPES
+from medomni.pipeline.families.dummy.datasets import make_dataset
+from medomni.pipeline.testing import DATASETS as CORE
+from medomni.pipeline.construct.dummy import make, plants
+from medomni.pipeline.construct.testing import DATASETS
+from tests.pipeline.test_dummy import PLANTS, SHAPES
 
 
 @pytest.mark.parametrize("shape", SHAPES)
@@ -15,7 +15,7 @@ def test_plants_from_labels_are_cores_specs(shape):
 
 @pytest.mark.parametrize("shape", SHAPES)
 def test_studio_and_core_packages_make_the_same_data(shape, tmp_path):
-    from medomni.core import hashing
+    from medomni.pipeline import hashing
 
     a = make(DATASETS / shape, tmp_path / "studio", subjects=4)
     b = make_dataset(CORE / shape, tmp_path / "core", subjects=4, plant=PLANTS[shape])

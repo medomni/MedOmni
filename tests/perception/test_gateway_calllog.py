@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 
-from medomni.perception.gateway.calllog import CallLog
+from medomni.tools.perception.gateway.calllog import CallLog
 
 
 class WriteTests(unittest.IsolatedAsyncioTestCase):

@@ -1,0 +1,1 @@
+Find and segment the nodule labeled "{{nodule}}" in this {{patient}} chest CT. The nodule is visible on slices {{first}} through {{last}} ({{slices}} slices). Navigate to each slice, apply a lung window, inspect the image, and place a segmentation annotation on every slice where this specific nodule is present.

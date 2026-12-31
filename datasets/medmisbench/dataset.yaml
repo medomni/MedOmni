@@ -1,0 +1,3 @@
+# MedMisBench's questions, medmisqa.jsonl, published by the authors on Hugging Face. No patient is in it.
+# Its own benchmark reads it: this package holds the licence and the release, not a reader.
+description: {unit: case, time: none, version: "7fdf9ad82dd042e4d3d96b7113b28a53f152b28c"}

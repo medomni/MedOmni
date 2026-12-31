@@ -30,7 +30,7 @@ Shared commands are at the top level; each project's commands are under its name
 
 | Command | Does |
 |---|---|
-| `medomni studio data new <dataset>` | Writes a dataset package to fill in, in `studio/datasets/<dataset>/`. |
+| `medomni studio data new <dataset>` | Writes a dataset package to fill in, in `datasets/<dataset>/`. |
 | `medomni studio data check <dataset>` | Checks the package's files and policy, writes and loads its dummy data, and checks your copy: version, listed files, the columns the readers need, each hook's problems, and that every raw value a label reads is classified ([dataset check](../learn/studio/build.md#correctness-checks)). It never loads your copy; `medomni cache build` does. |
 | `medomni studio task new <template> --dataset <dataset>` | Writes a task template and an `n20` cohort to fill in. |
 | `medomni studio task build --set <set>` or `<template>@<cohort>` | Runs [Build](../learn/studio/build.md), the `medomni-v1` builder: built tasks in the workspace, for every arm the set lists. `--set` rebuilds a published set from your copy, with the builder the set names. A pair alone is built under `encoders`, or under the arms `--arm` names. Dummy data for `medomni-bench/smoke-dummy` is generated on the fly. |
@@ -39,7 +39,7 @@ Shared commands are at the top level; each project's commands are under its name
 | `medomni studio survey <dataset>` | Reports what a dataset has: codes, families, time spans and counts, from its event table. |
 | `medomni studio preview <template>@<cohort>` | Runs the cohort on your copy up to cohort selection and prints the patients left after each step and per class. Builds nothing. |
 | `medomni studio download-list <dataset>` | Lists what to download for a dataset: one tab-separated line per entry, with its source, its path in your copy and how to fetch it (`file`, `folder` or `gunzip`). Without the index tables on disk, it prints those first. |
-| `medomni studio dummy <dataset> [--subjects N] [--seed S] [--out DIR]` | Writes dummy data shaped like the dataset, from its `dataset.yaml` and `codes.csv`, with the [dummy-data generator](../learn/core/families.md#how-the-registry-is-used). |
+| `medomni studio dummy <dataset> [--subjects N] [--seed S] [--complete] [--out DIR]` | Writes dummy data shaped like the dataset, from its `dataset.yaml` and `codes.csv`, with the [dummy-data generator](../learn/core/families.md#how-the-registry-is-used). `--complete` writes [whole invented patients](../learn/studio/datasets.md#open-credentialed-and-dummy-data), enough to build every task. |
 | `medomni studio progress <run>` | Shows a run's progress live, per atom task. Run it beside `medomni bench run`. |
 
 ## For developers
@@ -58,8 +58,8 @@ Commands the MedOmni team and encoder authors run.
 
 | Command | Does |
 |---|---|
-| `medomni dev perception new <family>/<encoder>` | Writes an encoder folder to fill in, in `perception/encoders/`, with an empty `testdata/`. |
-| `medomni dev perception check <encoder-folder>` | Validates the model card with `contracts check`, checks the Dockerfile's torch installs, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: compares its responses on test data with `expected.json`, then on real family samples from `--samples <dir>`, or reports that stage unverified without them; `--freeze` records `expected.json` instead; `--record` writes a passing encoder into `perception/deployed.yaml`, the images the perception service starts. |
+| `medomni dev perception new <family>/<encoder>` | Writes an encoder folder to fill in, in `tools/perception/encoders/`, with an empty `testdata/`. |
+| `medomni dev perception check <encoder-folder>` | Validates the model card with `contracts check`, checks the Dockerfile's torch installs, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: compares its responses on test data with `expected.json`, then on real family samples from `--samples <dir>`, or reports that stage unverified without them; `--freeze` records `expected.json` instead; `--record` writes a passing encoder into `tools/perception/deployed.yaml`, the images the perception service starts. |
 
 ### Studio
 

@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-PERCEPTION = Path(__file__).resolve().parents[2] / "perception"
+PERCEPTION = Path(__file__).resolve().parents[2] / "tools/perception"
 
 from ._runtime import contract  # noqa: E402
 from ._runtime import serve  # noqa: E402

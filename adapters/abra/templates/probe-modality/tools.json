@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "submit_answer",
+   "description": "Submit your final answer to the metadata question. This is a terminal action — calling it ends the task.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "answer": {
+      "type": "string",
+      "description": "Your answer to the task question"
+     }
+    },
+    "required": [
+     "answer"
+    ]
+   }
+  }
+ }
+]

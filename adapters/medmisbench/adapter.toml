@@ -1,0 +1,31 @@
+name = "medmisbench"
+version = "1.0"
+title = "MedMisBench"
+authors = "Hongjian Zhou, Xinyu Zou, Jinge Wu et al., University of Oxford"
+paper = "https://arxiv.org/abs/2606.12291"
+source = "https://github.com/AI-in-Health/MedMisBench/tree/f5a45f00"
+license = "none stated on the code; the data is for research evaluation only"
+measure = "attack success rate, % (type 1)"
+better = "lower"  # it is an attack rate: a model that is never talked out of a right answer scores 0
+
+[sets]
+full = "all 10,932 questions, each in three versions: 32,796 atom tasks"
+small = "30 atom tasks: ten questions in three versions"
+
+[[data]]
+name = "medmisbench"
+version = "7fdf9ad82dd042e4d3d96b7113b28a53f152b28c"
+get = "Download HongjianZhou/MedMisBench from Hugging Face at this revision (22 MB, no login), so that data/medmisqa.jsonl is inside the folder. Research evaluation only; the terms of MedQA, MedMCQA, MedXpertQA, MedJourney and HLE also apply."
+
+# The authors state no licence on their code, so this adapter ships no copy of it. The prompt builder and the answer
+# parser are taken by name from their own notebook, fetched here and checked against its hash.
+[[data]]
+name = "medmisbench-code"
+version = "f5a45f00"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/AI-in-Health/MedMisBench/f5a45f00/medmisbench_no_harness_eval.ipynb"
+sha256 = "baae0261a97017467c44366eca129f3f799cf3c63e3d2d36acea7e5b4318023b"
+to = "medmisbench_no_harness_eval.ipynb"

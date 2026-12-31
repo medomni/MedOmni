@@ -1,0 +1,177 @@
+name = "agentclinic"
+version = "1.0"
+title = "AgentClinic"
+authors = "Schmidgall et al."
+paper = "https://arxiv.org/abs/2405.07960"
+source = "https://github.com/SamuelSchmidgall/AgentClinic/tree/b6fbe22300e99a267a7ac94eaa465ab552eef741"
+license = "MIT; the 15 case images are NEJM's, and MedOmni downloads them but ships none"
+measure = "diagnostic accuracy on AgentClinic-MedQA, %"
+
+[sets]
+full = "all 365 open tasks: 215 MedQA cases, 15 NEJM cases asked in two ways, and 120 NEJM cases without images"
+medqa = "the 107 cases of AgentClinic-MedQA, which the paper scores"
+small = "16 tasks: some of every kind"
+
+# The LLM that decides whether the diagnosis is right. The authors use GPT-4.
+# The simulated patient and the measurement reader are LLMs too. The protocol has no place for them: see the README.
+[judge]
+model = "${JUDGE_MODEL:-gpt-4-turbo-preview}"
+url = "${JUDGE_URL:-https://api.openai.com/v1}"
+
+[[data]]
+name = "agentclinic"
+version = "b6fbe223"
+licensed = false
+get = "Open, in the authors' repository. MedOmni downloads it."
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/SamuelSchmidgall/AgentClinic/b6fbe22300e99a267a7ac94eaa465ab552eef741/agentclinic.py"
+sha256 = "ee9cfb3020c7addf717ba8eb3510ba81b2b4b53071cba67d0663ad6c7c6ddbd3"
+to = "agentclinic.py"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/SamuelSchmidgall/AgentClinic/b6fbe22300e99a267a7ac94eaa465ab552eef741/agentclinic_medqa_extended.jsonl"
+sha256 = "d35d276481f3810f0fcb920c72f10b629ec4266d85ce5f8db1ae56467c9a5a34"
+to = "agentclinic_medqa_extended.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/SamuelSchmidgall/AgentClinic/b6fbe22300e99a267a7ac94eaa465ab552eef741/agentclinic_nejm.jsonl"
+sha256 = "22ac74ed6e0efd9d280e4e4c53918d7446ea4a4d56816bbb364ae87812b8ea71"
+to = "agentclinic_nejm.jsonl"
+
+[[data.downloads]]
+url = "https://raw.githubusercontent.com/SamuelSchmidgall/AgentClinic/b6fbe22300e99a267a7ac94eaa465ab552eef741/agentclinic_nejm_extended.jsonl"
+sha256 = "d945305ee17ee1456053fbfe2e9d9c5e8b27d14538bf48ab8ace7306dc437b85"
+to = "agentclinic_nejm_extended.jsonl"
+
+# The authors' cases name these images by address. NEJM shows them to anyone, but holds their copyright.
+[[data]]
+name = "agentclinic-nejm-images"
+version = "2026-12-17"
+licensed = false
+sets = ["full", "small"]
+get = "Open to view on NEJM's site; check its terms for your use. MedOmni downloads them."
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20240111&width=1500&height=4000"
+sha256 = "31716b8e7dfe30ba05975e77b99b762223401eddb80ec49945b2babbe4dbaa54"
+to = "IC20240111.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20240118&width=1500&height=4000"
+sha256 = "c157e042fc79b889d659d6c30fa07502a32bb2bd63c45086ec894834c0a9221c"
+to = "IC20240118.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20240222&width=1500&height=4000"
+sha256 = "58e9adf6d89443fecfb8e190a13b24b84cc17eb16c24f51b969e7023ff4b413d"
+to = "IC20240222.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231228&width=1500&height=4000"
+sha256 = "831f9038dd3df5122545a0ad547dc10135e8a5ef30245872640a8366df9d87e6"
+to = "IC20231228.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231130&width=1500&height=4000"
+sha256 = "260b3bcc8a59b0a055a230bc5708d8550df3c793cde4fb43a425b435f63b9529"
+to = "IC20231130.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231123&width=1500&height=4000"
+sha256 = "3c1908a438a3d67c3e97e66a093f2a0e6366841b6a0363d323231eda4ca58a0f"
+to = "IC20231123.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231116&width=1500&height=4000"
+sha256 = "ce9a234a131acfe3b41baa116e8c4dd929f53a657036bbbbebbcfd391fe50283"
+to = "IC20231116.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231102&width=1500&height=4000"
+sha256 = "a23dd3416550bb21035eb7fbc6e169079f8ba01ed1b2a0b69bdad6e3ea11dbad"
+to = "IC20231102.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20231026&width=1500&height=4000"
+sha256 = "bf7d6b96d897469f9fa2c4d7ed2c74b8c7771e73aa3eeff66cf206209cd4ccc4"
+to = "IC20231026.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230921&width=1500&height=4000"
+sha256 = "8182e4d36552f9853059b24c5ef0dfc6e185ca6be49b82531d92a843df2b68c0"
+to = "IC20230921.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230831&width=1500&height=4000"
+sha256 = "fb1609a35cd4dea71fcfcb19839a885b7eb3cac34e2587e420b1ee0534613c88"
+to = "IC20230831.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230810&width=1500&height=4000"
+sha256 = "6516ac6beddc8da075efd77a53937d8e73b4910aaae8e99d7158cbac13fa23df"
+to = "IC20230810.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230727&width=1500&height=4000"
+sha256 = "fb3f2e32476b6b1ab6f738c0745291556b40a1da06aa0225ed14a2c703106c01"
+to = "IC20230727.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230713&width=1500&height=4000"
+sha256 = "b1fe3475d7b319988033c43d96e2e97784d5d152e9d7c4c1bfc56242b7b628da"
+to = "IC20230713.jpg"
+
+[[data.downloads]]
+url = "https://csvc.nejm.org/ContentServer/images?id=IC20230622&width=1500&height=4000"
+sha256 = "389089fd9ca3c0bfbfd5e40c1a90d516cb6277db2082b521551efe014285e878"
+to = "IC20230622.jpg"
+
+# The paper gives only percentages. These are 66 full conversations with their scores: the authors' code with gpt-4o-mini,
+# run three times on 22 MedQA cases by the writer of Harbor's adapter.
+[[parity]]
+name = "agentclinic-runs"
+version = "f979ef7d"
+licensed = false
+sets = ["full", "medqa"]
+get = "Open, in the parity experiments of Harbor's adapter. MedOmni downloads it."
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run1/results.a.jsonl"
+sha256 = "0204e3644e23275bbffb57ccfd1ee03dbcccd96533bc34ba3e8aeff09942f051"
+to = "run1.a.jsonl"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run1/parity-upstream-1.a.log"
+sha256 = "0848bb991f9f36000b5c6b40b938a6b714d8a3ea4d12b9c5912238f1804d08e3"
+to = "run1.a.log"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run1/results.b.jsonl"
+sha256 = "da28d95f57c481b92a590f6fa3ab99b98079fcaa5e060d7766f97edf279895e5"
+to = "run1.b.jsonl"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run1/parity-upstream-1.b.log"
+sha256 = "9b070e13cf495d30d5f9b234bfabd3a0d544e04a9455906340268ff8cfdd4e2c"
+to = "run1.b.log"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run2/results.all.jsonl"
+sha256 = "af8d7646a3ce14b98d22b70ad76568ef11e5a5297e30df9528f5ab8a71804dac"
+to = "run2.all.jsonl"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run2/parity-upstream-2.all.log"
+sha256 = "b76ae8f42add7277f1a1f4b1ed30f984aa16edd28c826e2e32e214798b316950"
+to = "run2.all.log"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run3/results.all.jsonl"
+sha256 = "c5f6469686b85e50bc4d9cf6e7311410d0309cec7584479d2188264097d0fe2b"
+to = "run3.all.jsonl"
+
+[[parity.downloads]]
+url = "https://huggingface.co/datasets/X-iZhang/agentclinic-parity-experiments/resolve/f979ef7d2d669f97000de642c7de5b26263e0b99/adapters/agentclinic/original_parity/run3/parity-upstream-3.all.log"
+sha256 = "04ff0115d816b7b314aeeb59eaca9949d8ea906975f1573c6821f2e690afc3c9"
+to = "run3.all.log"

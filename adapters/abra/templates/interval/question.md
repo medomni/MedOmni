@@ -1,0 +1,1 @@
+What is the time interval (in days) between the baseline study (StudyInstanceUID: {{baseline_study}}) and the follow-up study (StudyInstanceUID: {{study_uid}}) for participant {{patient}}? Query the study metadata for both studies and compute the difference in StudyDate values. Answer with only the integer number of days, no other text.

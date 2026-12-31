@@ -1,0 +1,4 @@
+dataset = "coswara"
+task = "cough_covid_status_classification"
+category = "inference"
+kind = "Physiology Classification"

@@ -1,0 +1,4 @@
+dataset = "coughvid"
+task = "health_status_classification"
+category = "inference"
+kind = "Physiology Classification"

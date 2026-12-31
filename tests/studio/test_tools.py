@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 
-from medomni.core import workspace
-from medomni.core.cli import main
-from medomni.studio import tools
+from medomni.pipeline import workspace
+from medomni.pipeline.cli import main
+from medomni.pipeline.construct import tools
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -65,8 +65,8 @@ def test_intake_and_freeze(tmp_path, capsys):
     assert studio("intake", str(out / f"{tid}.yaml")) == 2  # a draft is refused
     p["state"] = "signed-off"
     p["draft"].pop("unresolved")
-    p["draft"]["template"] = yaml.safe_load((REPO / "src/medomni/studio/testing/datasets/dummy-mimic/tasks/dummy-mimic_aki/template.yaml").read_text())
-    p["draft"]["cohort"] = yaml.safe_load((REPO / "src/medomni/studio/testing/datasets/dummy-mimic/tasks/dummy-mimic_aki/cohorts/n4.yaml").read_text())
+    p["draft"]["template"] = yaml.safe_load((REPO / "src/medomni/pipeline/construct/testing/datasets/dummy-mimic/tasks/dummy-mimic_aki/template.yaml").read_text())
+    p["draft"]["cohort"] = yaml.safe_load((REPO / "src/medomni/pipeline/construct/testing/datasets/dummy-mimic/tasks/dummy-mimic_aki/cohorts/n4.yaml").read_text())
     signed = tmp_path / "signed.yaml"
     signed.write_text(yaml.safe_dump(p, sort_keys=False))
     assert studio("intake", str(signed)) == 0
@@ -98,10 +98,10 @@ def test_preview_and_download_list(built, capsys):
 
 
 def test_download_list_bdsp_hook(t1_guard, tmp_path, monkeypatch, capsys):
-    from medomni.studio.dummy import make as make_dataset
+    from medomni.pipeline.construct.dummy import make as make_dataset
 
     ws_dir = workspace.home()
-    copy = make_dataset(REPO / "studio/datasets/bdsp", tmp_path / "bdsp", subjects=80)
+    copy = make_dataset(REPO / "datasets/bdsp", tmp_path / "bdsp", subjects=80)
     cfg = workspace.load()
     text = (ws_dir / "workspace.yaml").read_text() if (ws_dir / "workspace.yaml").exists() else ""
     assert cfg is not None
@@ -116,7 +116,7 @@ def test_download_list_bdsp_hook(t1_guard, tmp_path, monkeypatch, capsys):
 
 def test_download_hooks_vitaldb_and_mimic(tmp_path):
     """Both hooks list the index first, then one entry set per source patient, paths in the package's own layout."""
-    from medomni.core.loading import find_package, hooks
+    from medomni.pipeline.loading import find_package, hooks
 
     v = hooks.module(find_package("vitaldb"), "download", derives=False)
     assert [e[2] for e in v.index_files()] == ["gunzip"] * 3
@@ -179,8 +179,8 @@ def test_encoder_demo_local(capsys):
 
 
 def test_testdata_writes_conforming_inputs(tmp_path):
-    from medomni.core import families
-    from medomni.core.families.check import conforms
+    from medomni.pipeline import families
+    from medomni.pipeline.families.check import conforms
 
     out = tmp_path / "td"
     assert studio("testdata", "body-position-code-10hz__rule-occupancy", "--out", str(out)) == 0
@@ -190,8 +190,8 @@ def test_testdata_writes_conforming_inputs(tmp_path):
 
 
 def test_family_samples(built, tmp_path, capsys):
-    from medomni.core import families
-    from medomni.core.families.check import conforms
+    from medomni.pipeline import families
+    from medomni.pipeline.families.check import conforms
 
     out = tmp_path / "samples"
     assert studio("family-samples", "cxr-radiograph-2d", "--dataset", "dummy-mimic", "-n", "2", "--out", str(out)) == 0
@@ -204,7 +204,7 @@ def test_family_samples(built, tmp_path, capsys):
 def test_bench_health_does_not_blame_an_encoder_that_never_started():
     from collections import Counter
 
-    from medomni.studio.report import bench_health as bh
+    from medomni.pipeline.construct.report import bench_health as bh
 
     assert bh.outcome({"outcome": "start_failure", "status": 503}) == "start_failure"
     assert bh.verdict(Counter(start_failure=3)) == "NOT-STARTED"

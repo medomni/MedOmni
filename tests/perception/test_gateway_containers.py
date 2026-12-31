@@ -2,7 +2,7 @@ import socket
 import unittest
 from unittest.mock import Mock, patch
 
-from medomni.perception.gateway import runner as container  # the one Docker runner holds the lifecycle now
+from medomni.tools.perception.gateway import runner as container  # the one Docker runner holds the lifecycle now
 
 
 class _Answer:

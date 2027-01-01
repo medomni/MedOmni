@@ -75,4 +75,4 @@ MedOmni's code is under the Apache License 2.0; see [LICENSE](LICENSE). Each enc
 
 ## Releases
 
-This is v0.3.3, a beta. [What changed](CHANGELOG.md). Releases are tags on [github.com/medomni/MedOmni](https://github.com/medomni/MedOmni), and each is published on [PyPI](https://pypi.org/project/medomni/). A task's config hash names the MedOmni release, so rebuild tasks after an upgrade before comparing scores.
+This is v0.4.0, a beta. [What changed](CHANGELOG.md). Releases are tags on [github.com/medomni/MedOmni](https://github.com/medomni/MedOmni), and each is published on [PyPI](https://pypi.org/project/medomni/). A task's config hash names the MedOmni release, so rebuild tasks after an upgrade before comparing scores.

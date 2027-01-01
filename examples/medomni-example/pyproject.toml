@@ -6,7 +6,7 @@ description = "An example MedOmni plug-in: one dataset, one task, one encoder an
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-dependencies = ["medomni>=0.3,<0.4"]
+dependencies = ["medomni>=0.4,<0.5"]
 
 # The one line that makes this a plug-in: where its content folder is.
 [project.entry-points."medomni.plugins"]

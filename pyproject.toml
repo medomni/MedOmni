@@ -1,6 +1,6 @@
 [project]
 name = "medomni"
-version = "0.3.3"
+version = "0.4.0"
 description = "Open-source software for medical AI on many data modalities"
 readme = "README.md"
 license = "Apache-2.0"
@@ -127,7 +127,7 @@ build-backend = "hatchling.build"
 # no clone. Encoder test data stays out: it is large and only the encoder checks use it.
 [tool.hatch.build]
 dev-mode-dirs = ["src"]
-exclude = ["testdata"]
+exclude = ["testdata", "/tools/perception/encoders/*/*/assets"]  # the second: model weights fetched into a clone
 
 [tool.hatch.build.targets.wheel]
 only-include = ["src/medomni", "adapters", "benchmarks", "datasets", "examples/agents", "tools"]

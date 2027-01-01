@@ -216,8 +216,8 @@ def test_what_is_not_there_is_said(toy, capsys):
 
 def test_every_benchmark_here_is_built_from_its_own_folder():
     for folder in sorted(Path("benchmarks").iterdir()):
-        if (folder / "benchmark.yaml").is_file():
-            continue
+        if (folder / "benchmark.yaml").is_file() or [f.name for f in folder.iterdir()] == ["README.md"]:
+            continue  # MedOmni-Bench has its own build, and a planned benchmark has none
         from medomni.pipeline import benchmarks
 
         for name in benchmarks.card(folder).sets:

@@ -42,7 +42,22 @@ question and refuses to invent a single one.
 
 The tasks are not in this repository; the recipe that makes them is. Your copy of the data and the files under
 `questions/` give the same 600 tasks in any lab, which the fingerprint proves. What the agent may see is cut off at
-the moment of the prediction, and the codes that give the answer away are removed.
+the moment of the prediction. Fields that give the answer away are removed, but not all of them yet: see the next part.
+
+## Known leaks
+
+Six of the 35 questions show the agent the answer, or much of it. A high score on them may mean that the agent found
+the answer in the record, and not that it predicted it. Read these six apart from the others.
+
+| Question | What the agent can see |
+|---|---|
+| `aireadi_depression-lifestyle` | The ten questionnaire answers that add up to the true score |
+| `aireadi_cognitive-function-retinal`, `aireadi_cognitive-score-metabolic` | Nine parts of the same cognitive test, worth 20 of its 30 points |
+| `aireadi_diabetes-retinal`, `aireadi_diabetes-diagnosis-biopsycho` | HbA1c, and the answers about diabetes treatment |
+| `mimic-iv_ckd-staging` | For some patients, diagnosis codes that name kidney disease |
+
+Version 0.3.3 has the same leaks. The questions stay as they are in 0.4.0, so that scores can be compared with 0.3.3.
+A fix changes the tasks, so it comes with a new version of them.
 
 ## How it was tested
 
@@ -50,7 +65,6 @@ the moment of the prediction, and the codes that give the answer away are remove
   version 0.3.3.
 - Its 60 generated tasks pass the eight rules and run through Harbor. An agent that is always right scores 1.0 on
   each question, and one that is always wrong scores 0.0.
-- Three of its questions let the agent see what it is asked to predict. The depression and diabetes questions show
-  the answers the score is made of, and some kidney questions show diagnosis codes that point to it. These are not
-  fixed.
+- Every visible field of the 35 questions was compared with the answers, one field at a time, on 20 patients each. The
+  leaks it confirmed are in the table above. A leak spread over several fields can still be missed.
 - A missing or malformed answer scores as chance, and the run goes on.

@@ -18,7 +18,7 @@ MedOmni is the infrastructure for benchmarking medical intelligence. Recipes are
 
 | Version | Delivers |
 |---|---|
-| 0.4 | The protected Core, one Pipeline, and the Hub with MedOmni-Bench and ten outside benchmarks |
+| 0.4 | The protected Core, one Pipeline, and the Hub with MedOmni-Bench, nine outside benchmarks, and places for M4Bench and MedHorizon |
 | 0.5 | Tools that work for other benchmarks |
 | Later | More benchmarks, designed by groups outside the team |
 

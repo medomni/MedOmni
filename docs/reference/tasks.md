@@ -12,6 +12,9 @@ One folder per template in `benchmarks/medomni-bench/questions/<dataset>/tasks/`
 - 5 templates on VitalDB, on open data
 - an `n20` cohort for every template, and a `ladder` cohort for the 5 templates of the modality ladder, whose rungs are in each template's `arms/modality-ladder.yaml`
 
+!!! warning "Six templates leak their answer"
+    Five on AI-READI and one on MIMIC-IV show the agent the answer, or much of it. They are the same in 0.3.3. [MedOmni-Bench's README](https://github.com/medomni/MedOmni/blob/main/benchmarks/medomni-bench/README.md#known-leaks) names them and says what the agent can see. Read their scores apart from the others.
+
 ## Task template
 
 `benchmarks/medomni-bench/questions/<dataset>/tasks/<template>/template.yaml`, or `datasets/<dataset>/tasks/<template>/template.yaml` in a dataset package of your own
@@ -58,7 +61,7 @@ An atom task is what an agent runs, rendered under `atomtasks/<arm>/<atom>/`, or
 | `instruction.md` | The clinical question, the prediction time, the patient's record, and each target with its question. |
 | `environment/` | The closed-network containers, with the perception service when the arm attaches it. |
 | `tests/` | `expected.json` (the target names) and `format_check.py`, a format check on the answer. It never scores. |
-| `data/` | The patient's staged files, minus anything that leaks a target. |
+| `data/` | The patient's staged files, minus the fields that the task's rules remove. |
 
 The answers stay in the content folder; a render never copies them into an atom task. The atom tasks of one `<template>@<cohort>` are scored together against them.
 

@@ -4,1102 +4,1102 @@
 schema: medomni.deployed/1
 encoders:
   body-position-code-10hz__rule-occupancy:
-    build_key: sha256:c9358c2dda58cb4edff6c72fdff6367d710385c1d80236b2393e405ea9b7b628
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:fb69ee471dd8f5e0c99b0a840214020f22954d0468872b4aba06bdb1b7b1ebf0
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/body-position-code-10hz__rule-occupancy:dev
-    image_id: sha256:91c45aef569f56fb36fe84418c8570493e8a923447e6b3a97a095696ef55121a
-    built_at: '2026-11-13T02:55:03Z'
+    image_id: sha256:8a0e0a20ec2586912620bbfab8aa16a7581204e9ff4f582f31c4cdcf465fea87
+    built_at: '2027-01-01T03:44:23Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:55:03Z'
-        build_key: sha256:c9358c2dda58cb4edff6c72fdff6367d710385c1d80236b2393e405ea9b7b628
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:fb69ee471dd8f5e0c99b0a840214020f22954d0468872b4aba06bdb1b7b1ebf0
       L1:
         status: PASS
-        at: '2026-11-13T02:55:03Z'
-        build_key: sha256:c9358c2dda58cb4edff6c72fdff6367d710385c1d80236b2393e405ea9b7b628
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:fb69ee471dd8f5e0c99b0a840214020f22954d0468872b4aba06bdb1b7b1ebf0
       L2:
         status: PASS
-        at: '2026-11-13T02:55:03Z'
-        build_key: sha256:c9358c2dda58cb4edff6c72fdff6367d710385c1d80236b2393e405ea9b7b628
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:fb69ee471dd8f5e0c99b0a840214020f22954d0468872b4aba06bdb1b7b1ebf0
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:55:03Z'
-        build_key: sha256:c9358c2dda58cb4edff6c72fdff6367d710385c1d80236b2393e405ea9b7b628
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:fb69ee471dd8f5e0c99b0a840214020f22954d0468872b4aba06bdb1b7b1ebf0
         detail: 5 sample(s), offline
   cgm-5min-mgdl__pyagata:
-    build_key: sha256:540caa7d0c4032a30cb7c2634429f778baf7bd022c5c65127e35abee29e7ccd3
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:ee3748f5d6c3e8f23e21506baf771ab4b19e6f97024e1eb45bbc0db8a434ea34
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/cgm-5min-mgdl__pyagata:dev
-    image_id: sha256:c7520572ff9e8219e6bca3758b9bf802aa29e19316e43bec2e4822e116ab1f5b
-    built_at: '2026-11-13T02:55:15Z'
+    image_id: sha256:e425214e342c4582852ac18388015e510f1dbdacf12cdde274eac5cf80f20a05
+    built_at: '2027-01-01T04:01:42Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:55:15Z'
-        build_key: sha256:540caa7d0c4032a30cb7c2634429f778baf7bd022c5c65127e35abee29e7ccd3
+        at: '2027-01-01T04:01:42Z'
+        build_key: sha256:ee3748f5d6c3e8f23e21506baf771ab4b19e6f97024e1eb45bbc0db8a434ea34
       L1:
         status: PASS
-        at: '2026-11-13T02:55:15Z'
-        build_key: sha256:540caa7d0c4032a30cb7c2634429f778baf7bd022c5c65127e35abee29e7ccd3
+        at: '2027-01-01T04:01:42Z'
+        build_key: sha256:ee3748f5d6c3e8f23e21506baf771ab4b19e6f97024e1eb45bbc0db8a434ea34
       L2:
         status: PASS
-        at: '2026-11-13T02:55:15Z'
-        build_key: sha256:540caa7d0c4032a30cb7c2634429f778baf7bd022c5c65127e35abee29e7ccd3
+        at: '2027-01-01T04:01:42Z'
+        build_key: sha256:ee3748f5d6c3e8f23e21506baf771ab4b19e6f97024e1eb45bbc0db8a434ea34
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:55:15Z'
-        build_key: sha256:540caa7d0c4032a30cb7c2634429f778baf7bd022c5c65127e35abee29e7ccd3
+        at: '2027-01-01T04:01:42Z'
+        build_key: sha256:ee3748f5d6c3e8f23e21506baf771ab4b19e6f97024e1eb45bbc0db8a434ea34
         detail: 5 sample(s), offline
   clinical-measurement-irregular__labs-summary:
-    build_key: sha256:d1edef06f25586a86b9ea2b4be7cb6e0324b257b17c192284891ea428ef3dd36
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:59682a78a18235c059f763cdd1fa91d17ea1a0bf749931283d9a1efe85be95fd
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/clinical-measurement-irregular__labs-summary:dev
-    image_id: sha256:268b7a2b2f1c0797ad00e3a98dd367b919f0c15d001b90ce6d36b1b0181a6498
-    built_at: '2026-11-13T02:55:22Z'
+    image_id: sha256:b75687d8accb308635344293b81e580428ba705d701b104afd3e9dce9f5161a8
+    built_at: '2027-01-01T03:43:51Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:55:22Z'
-        build_key: sha256:d1edef06f25586a86b9ea2b4be7cb6e0324b257b17c192284891ea428ef3dd36
+        at: '2027-01-01T03:43:51Z'
+        build_key: sha256:59682a78a18235c059f763cdd1fa91d17ea1a0bf749931283d9a1efe85be95fd
       L1:
         status: PASS
-        at: '2026-11-13T02:55:22Z'
-        build_key: sha256:d1edef06f25586a86b9ea2b4be7cb6e0324b257b17c192284891ea428ef3dd36
+        at: '2027-01-01T03:43:51Z'
+        build_key: sha256:59682a78a18235c059f763cdd1fa91d17ea1a0bf749931283d9a1efe85be95fd
       L2:
         status: PASS
-        at: '2026-11-13T02:55:22Z'
-        build_key: sha256:d1edef06f25586a86b9ea2b4be7cb6e0324b257b17c192284891ea428ef3dd36
-        detail: 3 sample(s)
-      L3:
-        status: PASS
-        at: '2026-11-13T02:55:22Z'
-        build_key: sha256:d1edef06f25586a86b9ea2b4be7cb6e0324b257b17c192284891ea428ef3dd36
-        detail: 5 sample(s), offline
-  cxr-radiograph-2d__biomedclip:
-    build_key: sha256:4744ac3271296ff597516024611f64e878a1421b74b39a7e864da8e161783545
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
-    image: ghcr.io/medomni/cxr-radiograph-2d__biomedclip:dev
-    image_id: sha256:dd0f1044eff4c945de87cc799d9db6d09663957ea906152238a27035aab49737
-    built_at: '2026-11-13T02:55:33Z'
-    stages:
-      L0:
-        status: PASS
-        at: '2026-11-13T02:55:33Z'
-        build_key: sha256:4744ac3271296ff597516024611f64e878a1421b74b39a7e864da8e161783545
-      L1:
-        status: PASS
-        at: '2026-11-13T02:55:33Z'
-        build_key: sha256:4744ac3271296ff597516024611f64e878a1421b74b39a7e864da8e161783545
-      L2:
-        status: PASS
-        at: '2026-11-13T02:55:33Z'
-        build_key: sha256:4744ac3271296ff597516024611f64e878a1421b74b39a7e864da8e161783545
+        at: '2027-01-01T03:43:51Z'
+        build_key: sha256:59682a78a18235c059f763cdd1fa91d17ea1a0bf749931283d9a1efe85be95fd
         detail: 3 sample(s)
       L3:
         status: UNVERIFIED-access-controlled
-        at: '2026-11-13T02:55:33Z'
-        build_key: sha256:4744ac3271296ff597516024611f64e878a1421b74b39a7e864da8e161783545
+        at: '2027-01-01T03:43:51Z'
+        build_key: sha256:59682a78a18235c059f763cdd1fa91d17ea1a0bf749931283d9a1efe85be95fd
+        detail: the family's sample set is access-controlled
+  cxr-radiograph-2d__biomedclip:
+    build_key: sha256:76d4d13c0dcd889f4fcf800901c217c3426f57d130c879bfa05363c30434c511
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
+    image: ghcr.io/medomni/cxr-radiograph-2d__biomedclip:dev
+    image_id: sha256:a70433cffa6510640c7146a4d8bc9aad6ee137efa68bb901c252e6e90f85571f
+    built_at: '2027-01-01T03:44:51Z'
+    stages:
+      L0:
+        status: PASS
+        at: '2027-01-01T03:44:51Z'
+        build_key: sha256:76d4d13c0dcd889f4fcf800901c217c3426f57d130c879bfa05363c30434c511
+      L1:
+        status: PASS
+        at: '2027-01-01T03:44:51Z'
+        build_key: sha256:76d4d13c0dcd889f4fcf800901c217c3426f57d130c879bfa05363c30434c511
+      L2:
+        status: PASS
+        at: '2027-01-01T03:44:51Z'
+        build_key: sha256:76d4d13c0dcd889f4fcf800901c217c3426f57d130c879bfa05363c30434c511
+        detail: 3 sample(s)
+      L3:
+        status: UNVERIFIED-access-controlled
+        at: '2027-01-01T03:44:51Z'
+        build_key: sha256:76d4d13c0dcd889f4fcf800901c217c3426f57d130c879bfa05363c30434c511
         detail: the family's sample set is access-controlled
   cxr-radiograph-2d__chexzero:
-    build_key: sha256:57acf2abd7a49d10847c631386303e0dc94b52fe21762a9a0f02c6c5d578e88c
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:64e85361c9bec9ac443aadc588e227b3869edf8b3fb9eae6a29a56829e06cdcb
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/cxr-radiograph-2d__chexzero:dev
-    image_id: sha256:ebc960ef2fed8aae843e48d1ed4ed854f38ba84bddcca99bd7d1f6959f22f46d
-    built_at: '2026-11-13T02:55:42Z'
+    image_id: sha256:3b522e409e6d3775ce0e87fbdc65837219c4224f3aa0aecfe7d0aaf99b77756e
+    built_at: '2027-01-01T03:47:29Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:55:42Z'
-        build_key: sha256:57acf2abd7a49d10847c631386303e0dc94b52fe21762a9a0f02c6c5d578e88c
+        at: '2027-01-01T03:47:29Z'
+        build_key: sha256:64e85361c9bec9ac443aadc588e227b3869edf8b3fb9eae6a29a56829e06cdcb
       L1:
         status: PASS
-        at: '2026-11-13T02:55:42Z'
-        build_key: sha256:57acf2abd7a49d10847c631386303e0dc94b52fe21762a9a0f02c6c5d578e88c
+        at: '2027-01-01T03:47:29Z'
+        build_key: sha256:64e85361c9bec9ac443aadc588e227b3869edf8b3fb9eae6a29a56829e06cdcb
       L2:
         status: PASS
-        at: '2026-11-13T02:55:42Z'
-        build_key: sha256:57acf2abd7a49d10847c631386303e0dc94b52fe21762a9a0f02c6c5d578e88c
+        at: '2027-01-01T03:47:29Z'
+        build_key: sha256:64e85361c9bec9ac443aadc588e227b3869edf8b3fb9eae6a29a56829e06cdcb
         detail: 3 sample(s)
       L3:
         status: UNVERIFIED-access-controlled
-        at: '2026-11-13T02:55:42Z'
-        build_key: sha256:57acf2abd7a49d10847c631386303e0dc94b52fe21762a9a0f02c6c5d578e88c
+        at: '2027-01-01T03:47:29Z'
+        build_key: sha256:64e85361c9bec9ac443aadc588e227b3869edf8b3fb9eae6a29a56829e06cdcb
         detail: the family's sample set is access-controlled
   cxr-radiograph-2d__torchxrayvision:
-    build_key: sha256:5d493cfa457370231f8241764ab2c740a2ebf9ad64dce0a0b83b8891983e7391
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:d98146ecf85a709f8870633da924c7f70ced667284e53798bb6768fcad0edead
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/cxr-radiograph-2d__torchxrayvision:dev
-    image_id: sha256:7cbb42e35ffa46fc214c73ce8001c80e7afbc2a16a68363b0e267bbec5336769
-    built_at: '2026-11-13T02:55:49Z'
+    image_id: sha256:5970f3cc8c8ab276be54c04fdfddcd249356c2d185631c5414df5d867d372e8c
+    built_at: '2027-01-01T03:44:24Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:55:49Z'
-        build_key: sha256:5d493cfa457370231f8241764ab2c740a2ebf9ad64dce0a0b83b8891983e7391
+        at: '2027-01-01T03:44:24Z'
+        build_key: sha256:d98146ecf85a709f8870633da924c7f70ced667284e53798bb6768fcad0edead
       L1:
         status: PASS
-        at: '2026-11-13T02:55:49Z'
-        build_key: sha256:5d493cfa457370231f8241764ab2c740a2ebf9ad64dce0a0b83b8891983e7391
+        at: '2027-01-01T03:44:24Z'
+        build_key: sha256:d98146ecf85a709f8870633da924c7f70ced667284e53798bb6768fcad0edead
       L2:
         status: PASS
-        at: '2026-11-13T02:55:49Z'
-        build_key: sha256:5d493cfa457370231f8241764ab2c740a2ebf9ad64dce0a0b83b8891983e7391
+        at: '2027-01-01T03:44:24Z'
+        build_key: sha256:d98146ecf85a709f8870633da924c7f70ced667284e53798bb6768fcad0edead
         detail: 4 sample(s)
       L3:
         status: UNVERIFIED-access-controlled
-        at: '2026-11-13T02:55:49Z'
-        build_key: sha256:5d493cfa457370231f8241764ab2c740a2ebf9ad64dce0a0b83b8891983e7391
+        at: '2027-01-01T03:44:24Z'
+        build_key: sha256:d98146ecf85a709f8870633da924c7f70ced667284e53798bb6768fcad0edead
         detail: the family's sample set is access-controlled
   ecg-12lead-500hz-mv__ecgfounder:
-    build_key: sha256:e4084ffeac65942e15380684bd705eeb9b0154856154e039a9ec7cc2cc232f06
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:4799b4f62a3e812c7ecea44c8612169837857b4f6a2680324dfbc67e2c8b2720
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/ecg-12lead-500hz-mv__ecgfounder:dev
-    image_id: sha256:ed4c17a4af11eedf115598a4b6234c594a76294cef031912073a667e95541da5
-    built_at: '2026-11-13T02:57:07Z'
+    image_id: sha256:76026cfe4e3a3a054bc218c46dfa74815a0d4cf38be4a6dc9803179b5e259478
+    built_at: '2027-01-01T03:44:23Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:57:07Z'
-        build_key: sha256:e4084ffeac65942e15380684bd705eeb9b0154856154e039a9ec7cc2cc232f06
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:4799b4f62a3e812c7ecea44c8612169837857b4f6a2680324dfbc67e2c8b2720
       L1:
         status: PASS
-        at: '2026-11-13T02:57:07Z'
-        build_key: sha256:e4084ffeac65942e15380684bd705eeb9b0154856154e039a9ec7cc2cc232f06
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:4799b4f62a3e812c7ecea44c8612169837857b4f6a2680324dfbc67e2c8b2720
       L2:
         status: PASS
-        at: '2026-11-13T02:57:07Z'
-        build_key: sha256:e4084ffeac65942e15380684bd705eeb9b0154856154e039a9ec7cc2cc232f06
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:4799b4f62a3e812c7ecea44c8612169837857b4f6a2680324dfbc67e2c8b2720
         detail: 4 sample(s)
       L3:
         status: UNVERIFIED-access-controlled
-        at: '2026-11-13T02:57:07Z'
-        build_key: sha256:e4084ffeac65942e15380684bd705eeb9b0154856154e039a9ec7cc2cc232f06
+        at: '2027-01-01T03:44:23Z'
+        build_key: sha256:4799b4f62a3e812c7ecea44c8612169837857b4f6a2680324dfbc67e2c8b2720
         detail: the family's sample set is access-controlled
   ecg-1lead-200hz-uv__ecgfounder:
-    build_key: sha256:f88a483482ec100cdbaa6a974e6d91dde939503d0f75a0d7912ca86c7b705b06
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:656a4e37c248b29ae671d7cd364861aadd3cfe50110db4feb48058d1bee3ccbe
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/ecg-1lead-200hz-uv__ecgfounder:dev
-    image_id: sha256:80169d77d2b6b71ac2c8cafc05ec9b5cb923f71ad61a8788bc24073d575decbf
-    built_at: '2026-11-13T02:57:32Z'
+    image_id: sha256:5cc2a3fba244d20fe1dfefd8af5a6205facd9d11cb09549c1991b46abfdabf67
+    built_at: '2027-01-01T03:47:47Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:57:32Z'
-        build_key: sha256:f88a483482ec100cdbaa6a974e6d91dde939503d0f75a0d7912ca86c7b705b06
+        at: '2027-01-01T03:47:47Z'
+        build_key: sha256:656a4e37c248b29ae671d7cd364861aadd3cfe50110db4feb48058d1bee3ccbe
       L1:
         status: PASS
-        at: '2026-11-13T02:57:32Z'
-        build_key: sha256:f88a483482ec100cdbaa6a974e6d91dde939503d0f75a0d7912ca86c7b705b06
+        at: '2027-01-01T03:47:47Z'
+        build_key: sha256:656a4e37c248b29ae671d7cd364861aadd3cfe50110db4feb48058d1bee3ccbe
       L2:
         status: PASS
-        at: '2026-11-13T02:57:32Z'
-        build_key: sha256:f88a483482ec100cdbaa6a974e6d91dde939503d0f75a0d7912ca86c7b705b06
+        at: '2027-01-01T03:47:47Z'
+        build_key: sha256:656a4e37c248b29ae671d7cd364861aadd3cfe50110db4feb48058d1bee3ccbe
         detail: 1 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:57:32Z'
-        build_key: sha256:f88a483482ec100cdbaa6a974e6d91dde939503d0f75a0d7912ca86c7b705b06
+        at: '2027-01-01T03:47:47Z'
+        build_key: sha256:656a4e37c248b29ae671d7cd364861aadd3cfe50110db4feb48058d1bee3ccbe
         detail: 5 sample(s), offline
   ecg-1lead-200hz-uv__neurokit2:
-    build_key: sha256:aaf635e19b61c3e2439014927f3234f90651f3d8a69dc49f8bb6b8955d5574b0
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:2ed9bce68a707cbe30a8e97b2a0bd7ab5ad125e46aa2ab7deec27b96455c4325
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/ecg-1lead-200hz-uv__neurokit2:dev
-    image_id: sha256:9a348b6fd9e5c6141cd084eda236a5383729fa3377685cc5742aad054ed6c008
-    built_at: '2026-11-13T02:57:50Z'
+    image_id: sha256:ff67f9379a501c72b1510de771b782fc57a8b1f0e7ef79ca0bde12f473040388
+    built_at: '2027-01-01T03:44:38Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:57:50Z'
-        build_key: sha256:aaf635e19b61c3e2439014927f3234f90651f3d8a69dc49f8bb6b8955d5574b0
+        at: '2027-01-01T03:44:38Z'
+        build_key: sha256:2ed9bce68a707cbe30a8e97b2a0bd7ab5ad125e46aa2ab7deec27b96455c4325
       L1:
         status: PASS
-        at: '2026-11-13T02:57:50Z'
-        build_key: sha256:aaf635e19b61c3e2439014927f3234f90651f3d8a69dc49f8bb6b8955d5574b0
+        at: '2027-01-01T03:44:38Z'
+        build_key: sha256:2ed9bce68a707cbe30a8e97b2a0bd7ab5ad125e46aa2ab7deec27b96455c4325
       L2:
         status: PASS
-        at: '2026-11-13T02:57:50Z'
-        build_key: sha256:aaf635e19b61c3e2439014927f3234f90651f3d8a69dc49f8bb6b8955d5574b0
+        at: '2027-01-01T03:44:38Z'
+        build_key: sha256:2ed9bce68a707cbe30a8e97b2a0bd7ab5ad125e46aa2ab7deec27b96455c4325
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:57:50Z'
-        build_key: sha256:aaf635e19b61c3e2439014927f3234f90651f3d8a69dc49f8bb6b8955d5574b0
+        at: '2027-01-01T03:44:38Z'
+        build_key: sha256:2ed9bce68a707cbe30a8e97b2a0bd7ab5ad125e46aa2ab7deec27b96455c4325
         detail: 5 sample(s), offline
   ecg-monitor-3to5lead-250hz-continuous__ecgfounder:
-    build_key: sha256:473a17edf89a42dcec87a84e5bcb4f053c864ef5bb8d04175a9f85c505e7c8bf
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:2f56d2a3f51a14c750133c70714ddae13802bb9a05888da5e3638a3a96a71b96
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/ecg-monitor-3to5lead-250hz-continuous__ecgfounder:dev
-    image_id: sha256:1b87871de18b77e5dc28b98fe1448d06825f225d7542484cf353e2edd05e967a
-    built_at: '2026-11-13T02:58:17Z'
+    image_id: sha256:2788b6382378066ea5ecf5499a15dd095b07efbd7dd45e5fcc63ed4e7609d970
+    built_at: '2027-01-01T03:47:48Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:58:17Z'
-        build_key: sha256:473a17edf89a42dcec87a84e5bcb4f053c864ef5bb8d04175a9f85c505e7c8bf
+        at: '2027-01-01T03:47:48Z'
+        build_key: sha256:2f56d2a3f51a14c750133c70714ddae13802bb9a05888da5e3638a3a96a71b96
       L1:
         status: PASS
-        at: '2026-11-13T02:58:17Z'
-        build_key: sha256:473a17edf89a42dcec87a84e5bcb4f053c864ef5bb8d04175a9f85c505e7c8bf
+        at: '2027-01-01T03:47:48Z'
+        build_key: sha256:2f56d2a3f51a14c750133c70714ddae13802bb9a05888da5e3638a3a96a71b96
       L2:
         status: PASS
-        at: '2026-11-13T02:58:17Z'
-        build_key: sha256:473a17edf89a42dcec87a84e5bcb4f053c864ef5bb8d04175a9f85c505e7c8bf
+        at: '2027-01-01T03:47:48Z'
+        build_key: sha256:2f56d2a3f51a14c750133c70714ddae13802bb9a05888da5e3638a3a96a71b96
         detail: 1 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:58:17Z'
-        build_key: sha256:473a17edf89a42dcec87a84e5bcb4f053c864ef5bb8d04175a9f85c505e7c8bf
+        at: '2027-01-01T03:47:48Z'
+        build_key: sha256:2f56d2a3f51a14c750133c70714ddae13802bb9a05888da5e3638a3a96a71b96
         detail: 5 sample(s), offline
   eeg-sleep-6ch-200hz-uv__yasa:
-    build_key: sha256:547e6c809e65f320ba797b8dd8ac6f64496b9634c6708b92b0c56fadaeef8cd6
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:9e82c55dfe2e5c610e82757018008482ac4a8f79a9bbd20e8ade887eed070c73
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/eeg-sleep-6ch-200hz-uv__yasa:dev
-    image_id: sha256:c013094a9184fb7ac4a073bfa47dd3b4bde3584757c421d68a8c835a4767550c
-    built_at: '2026-11-13T02:59:13Z'
+    image_id: sha256:f7a9d7a531a804526aae3850349412a13aae228b173bb6496df0c7d666dcaf11
+    built_at: '2027-01-01T04:01:07Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:59:13Z'
-        build_key: sha256:547e6c809e65f320ba797b8dd8ac6f64496b9634c6708b92b0c56fadaeef8cd6
+        at: '2027-01-01T04:01:07Z'
+        build_key: sha256:9e82c55dfe2e5c610e82757018008482ac4a8f79a9bbd20e8ade887eed070c73
       L1:
         status: PASS
-        at: '2026-11-13T02:59:13Z'
-        build_key: sha256:547e6c809e65f320ba797b8dd8ac6f64496b9634c6708b92b0c56fadaeef8cd6
+        at: '2027-01-01T04:01:07Z'
+        build_key: sha256:9e82c55dfe2e5c610e82757018008482ac4a8f79a9bbd20e8ade887eed070c73
       L2:
         status: PASS
-        at: '2026-11-13T02:59:13Z'
-        build_key: sha256:547e6c809e65f320ba797b8dd8ac6f64496b9634c6708b92b0c56fadaeef8cd6
+        at: '2027-01-01T04:01:07Z'
+        build_key: sha256:9e82c55dfe2e5c610e82757018008482ac4a8f79a9bbd20e8ade887eed070c73
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:59:13Z'
-        build_key: sha256:547e6c809e65f320ba797b8dd8ac6f64496b9634c6708b92b0c56fadaeef8cd6
+        at: '2027-01-01T04:01:07Z'
+        build_key: sha256:9e82c55dfe2e5c610e82757018008482ac4a8f79a9bbd20e8ade887eed070c73
         detail: 5 sample(s), offline
   emg-chin-200hz-uv__rule-amplitude:
-    build_key: sha256:b150ca0c9ce15fd17ebcece57147a6dfa5ab0c1cba4450ed4b52deb2b6f80284
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:3cd247e3b01c0ea9d003b693729061d75dab11a884975fb414ee047041b8d5ec
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/emg-chin-200hz-uv__rule-amplitude:dev
-    image_id: sha256:c94d2c66a5e83eb442985f99b16cceb9e6f5bc7018f4823fb4a9a3f0da59acb9
-    built_at: '2026-11-13T02:59:21Z'
+    image_id: sha256:f7ed1b7c68cdf6fd4c97bee014a4bdb28ffb2eb0824d193c4e3603e041768eb8
+    built_at: '2027-01-01T03:43:56Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:59:21Z'
-        build_key: sha256:b150ca0c9ce15fd17ebcece57147a6dfa5ab0c1cba4450ed4b52deb2b6f80284
+        at: '2027-01-01T03:43:56Z'
+        build_key: sha256:3cd247e3b01c0ea9d003b693729061d75dab11a884975fb414ee047041b8d5ec
       L1:
         status: PASS
-        at: '2026-11-13T02:59:21Z'
-        build_key: sha256:b150ca0c9ce15fd17ebcece57147a6dfa5ab0c1cba4450ed4b52deb2b6f80284
+        at: '2027-01-01T03:43:56Z'
+        build_key: sha256:3cd247e3b01c0ea9d003b693729061d75dab11a884975fb414ee047041b8d5ec
       L2:
         status: PASS
-        at: '2026-11-13T02:59:21Z'
-        build_key: sha256:b150ca0c9ce15fd17ebcece57147a6dfa5ab0c1cba4450ed4b52deb2b6f80284
+        at: '2027-01-01T03:43:56Z'
+        build_key: sha256:3cd247e3b01c0ea9d003b693729061d75dab11a884975fb414ee047041b8d5ec
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:59:21Z'
-        build_key: sha256:b150ca0c9ce15fd17ebcece57147a6dfa5ab0c1cba4450ed4b52deb2b6f80284
+        at: '2027-01-01T03:43:56Z'
+        build_key: sha256:3cd247e3b01c0ea9d003b693729061d75dab11a884975fb414ee047041b8d5ec
         detail: 5 sample(s), offline
   emg-limb-200hz-uv__rule-amplitude:
-    build_key: sha256:511cd9693d74e929169cf8600e1268616f989bbc590299fbe0e09a51c51719d2
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:423490bbe427e6872cf7b08fa08eab627daca298b9354a6de7c4539d3746d2f7
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/emg-limb-200hz-uv__rule-amplitude:dev
-    image_id: sha256:199ca756a7660fb352432dcf31522e274297e5a26df75de0e70af5c23e014b3a
-    built_at: '2026-11-13T02:59:29Z'
+    image_id: sha256:cb3cc73351c8cc41a231387db373bbb9bf29b3dae965f12853d647b33a1368b3
+    built_at: '2027-01-01T03:44:37Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:59:29Z'
-        build_key: sha256:511cd9693d74e929169cf8600e1268616f989bbc590299fbe0e09a51c51719d2
+        at: '2027-01-01T03:44:37Z'
+        build_key: sha256:423490bbe427e6872cf7b08fa08eab627daca298b9354a6de7c4539d3746d2f7
       L1:
         status: PASS
-        at: '2026-11-13T02:59:29Z'
-        build_key: sha256:511cd9693d74e929169cf8600e1268616f989bbc590299fbe0e09a51c51719d2
+        at: '2027-01-01T03:44:37Z'
+        build_key: sha256:423490bbe427e6872cf7b08fa08eab627daca298b9354a6de7c4539d3746d2f7
       L2:
         status: PASS
-        at: '2026-11-13T02:59:29Z'
-        build_key: sha256:511cd9693d74e929169cf8600e1268616f989bbc590299fbe0e09a51c51719d2
+        at: '2027-01-01T03:44:37Z'
+        build_key: sha256:423490bbe427e6872cf7b08fa08eab627daca298b9354a6de7c4539d3746d2f7
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:59:29Z'
-        build_key: sha256:511cd9693d74e929169cf8600e1268616f989bbc590299fbe0e09a51c51719d2
+        at: '2027-01-01T03:44:37Z'
+        build_key: sha256:423490bbe427e6872cf7b08fa08eab627daca298b9354a6de7c4539d3746d2f7
         detail: 5 sample(s), offline
   eog-2ch-200hz-uv__wav2sleep-eog:
-    build_key: sha256:a5c172bf1195e8dafbe8ac3730946584c1f5615e61ff7a81ae14134275effaeb
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:9ef1d0e98ccc1bdaa7ac1430cca0141fb06490278ebdcc47454d1e6a4d23b475
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/eog-2ch-200hz-uv__wav2sleep-eog:dev
-    image_id: sha256:38fd6c1eaaed94059c336dbafc6861df2588a8424ddbf28d42c0eced7aa2c8f4
-    built_at: '2026-11-13T02:59:53Z'
+    image_id: sha256:7630ea2cd6eb9b3b2b44744ea9b65826067e595cd48d0103938b2ef089edd160
+    built_at: '2027-01-01T03:47:40Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T02:59:53Z'
-        build_key: sha256:a5c172bf1195e8dafbe8ac3730946584c1f5615e61ff7a81ae14134275effaeb
+        at: '2027-01-01T03:47:40Z'
+        build_key: sha256:9ef1d0e98ccc1bdaa7ac1430cca0141fb06490278ebdcc47454d1e6a4d23b475
       L1:
         status: PASS
-        at: '2026-11-13T02:59:53Z'
-        build_key: sha256:a5c172bf1195e8dafbe8ac3730946584c1f5615e61ff7a81ae14134275effaeb
+        at: '2027-01-01T03:47:40Z'
+        build_key: sha256:9ef1d0e98ccc1bdaa7ac1430cca0141fb06490278ebdcc47454d1e6a4d23b475
       L2:
         status: PASS
-        at: '2026-11-13T02:59:53Z'
-        build_key: sha256:a5c172bf1195e8dafbe8ac3730946584c1f5615e61ff7a81ae14134275effaeb
+        at: '2027-01-01T03:47:40Z'
+        build_key: sha256:9ef1d0e98ccc1bdaa7ac1430cca0141fb06490278ebdcc47454d1e6a4d23b475
         detail: 1 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T02:59:53Z'
-        build_key: sha256:a5c172bf1195e8dafbe8ac3730946584c1f5615e61ff7a81ae14134275effaeb
+        at: '2027-01-01T03:47:40Z'
+        build_key: sha256:9ef1d0e98ccc1bdaa7ac1430cca0141fb06490278ebdcc47454d1e6a4d23b475
         detail: 5 sample(s), offline
   flio-tcspc-256x256x1024bin-u16__rule-photons:
-    build_key: sha256:88f4d83f52921ba76f933e34ca611f12aa7ff0d51029704beb1e1f844b549823
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:bae15e99d060efb24ca8a1c31080906e845a3f7797f8581e3bfc163de4172ea3
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/flio-tcspc-256x256x1024bin-u16__rule-photons:dev
-    image_id: sha256:f62e8d6079c9b7088f309a50e96e01754fcd7bd4c2bab63e8595657be21fa11c
-    built_at: '2026-11-13T03:00:04Z'
+    image_id: sha256:29466e782d3ba7e8c160cfdbfc019c727bdf71cc1929d64e45b3a202894dc845
+    built_at: '2027-01-01T03:44:41Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:00:04Z'
-        build_key: sha256:88f4d83f52921ba76f933e34ca611f12aa7ff0d51029704beb1e1f844b549823
+        at: '2027-01-01T03:44:41Z'
+        build_key: sha256:bae15e99d060efb24ca8a1c31080906e845a3f7797f8581e3bfc163de4172ea3
       L1:
         status: PASS
-        at: '2026-11-13T03:00:04Z'
-        build_key: sha256:88f4d83f52921ba76f933e34ca611f12aa7ff0d51029704beb1e1f844b549823
+        at: '2027-01-01T03:44:41Z'
+        build_key: sha256:bae15e99d060efb24ca8a1c31080906e845a3f7797f8581e3bfc163de4172ea3
       L2:
         status: PASS
-        at: '2026-11-13T03:00:04Z'
-        build_key: sha256:88f4d83f52921ba76f933e34ca611f12aa7ff0d51029704beb1e1f844b549823
+        at: '2027-01-01T03:44:41Z'
+        build_key: sha256:bae15e99d060efb24ca8a1c31080906e845a3f7797f8581e3bfc163de4172ea3
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:00:04Z'
-        build_key: sha256:88f4d83f52921ba76f933e34ca611f12aa7ff0d51029704beb1e1f844b549823
+        at: '2027-01-01T03:44:41Z'
+        build_key: sha256:bae15e99d060efb24ca8a1c31080906e845a3f7797f8581e3bfc163de4172ea3
         detail: 5 sample(s), offline
   fundus-faf-mono8-2d__retinograd:
-    build_key: sha256:24928d708ce8c6ccdbd2c9441b2653e18a0f4f8b3773ef876b8b364b9104c8ab
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:5ba19a38b12908d3cd8273a05d31e0e1c248a544cf045d85233323570721d2f5
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/fundus-faf-mono8-2d__retinograd:dev
-    image_id: sha256:bfb7923ac9651417560fb6b7ce0a7cc5423e5ae5840f9d73b6173c2d3c507f39
-    built_at: '2026-11-13T03:00:42Z'
+    image_id: sha256:05b0d1bc2d5d58e850dc94e9643839090f88cff51f924caabbb50c0e824a0e0a
+    built_at: '2027-01-01T03:45:35Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:00:42Z'
-        build_key: sha256:24928d708ce8c6ccdbd2c9441b2653e18a0f4f8b3773ef876b8b364b9104c8ab
+        at: '2027-01-01T03:45:35Z'
+        build_key: sha256:5ba19a38b12908d3cd8273a05d31e0e1c248a544cf045d85233323570721d2f5
       L1:
         status: PASS
-        at: '2026-11-13T03:00:42Z'
-        build_key: sha256:24928d708ce8c6ccdbd2c9441b2653e18a0f4f8b3773ef876b8b364b9104c8ab
+        at: '2027-01-01T03:45:35Z'
+        build_key: sha256:5ba19a38b12908d3cd8273a05d31e0e1c248a544cf045d85233323570721d2f5
       L2:
         status: PASS
-        at: '2026-11-13T03:00:42Z'
-        build_key: sha256:24928d708ce8c6ccdbd2c9441b2653e18a0f4f8b3773ef876b8b364b9104c8ab
+        at: '2027-01-01T03:45:35Z'
+        build_key: sha256:5ba19a38b12908d3cd8273a05d31e0e1c248a544cf045d85233323570721d2f5
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:00:42Z'
-        build_key: sha256:24928d708ce8c6ccdbd2c9441b2653e18a0f4f8b3773ef876b8b364b9104c8ab
+        at: '2027-01-01T03:45:35Z'
+        build_key: sha256:5ba19a38b12908d3cd8273a05d31e0e1c248a544cf045d85233323570721d2f5
         detail: 5 sample(s), offline
   fundus-faf-mono8-2d__rule-intensity:
-    build_key: sha256:8c717e8a701625550dc0acd664c2972ea4dc15f2a33632358b48e2d2e9d4deee
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:21637c40093052f00cefd65ed07d9d4968339d9d3ee439767082eab468ae8afd
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/fundus-faf-mono8-2d__rule-intensity:dev
-    image_id: sha256:8b19aa7dfd85a57f0cd20314a5772f778e95d808b2130dfee7bdbede340ea472
-    built_at: '2026-11-13T03:00:55Z'
+    image_id: sha256:ea55614b60c3c360566367a1f9017036a698a479770df854549c43e1352cba5b
+    built_at: '2027-01-01T03:44:48Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:00:55Z'
-        build_key: sha256:8c717e8a701625550dc0acd664c2972ea4dc15f2a33632358b48e2d2e9d4deee
+        at: '2027-01-01T03:44:48Z'
+        build_key: sha256:21637c40093052f00cefd65ed07d9d4968339d9d3ee439767082eab468ae8afd
       L1:
         status: PASS
-        at: '2026-11-13T03:00:55Z'
-        build_key: sha256:8c717e8a701625550dc0acd664c2972ea4dc15f2a33632358b48e2d2e9d4deee
+        at: '2027-01-01T03:44:48Z'
+        build_key: sha256:21637c40093052f00cefd65ed07d9d4968339d9d3ee439767082eab468ae8afd
       L2:
         status: PASS
-        at: '2026-11-13T03:00:55Z'
-        build_key: sha256:8c717e8a701625550dc0acd664c2972ea4dc15f2a33632358b48e2d2e9d4deee
+        at: '2027-01-01T03:44:48Z'
+        build_key: sha256:21637c40093052f00cefd65ed07d9d4968339d9d3ee439767082eab468ae8afd
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:00:55Z'
-        build_key: sha256:8c717e8a701625550dc0acd664c2972ea4dc15f2a33632358b48e2d2e9d4deee
+        at: '2027-01-01T03:44:48Z'
+        build_key: sha256:21637c40093052f00cefd65ed07d9d4968339d9d3ee439767082eab468ae8afd
         detail: 5 sample(s), offline
   fundus-photography-2d__dr-grade:
-    build_key: sha256:34d1be4b2b4a3715ca9f401f52b864e446a5c298d1ffa55dc3274bc287d17963
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:fc9bac3c3317d846b1c8365f295650b69eba9c80acef06c4aad0014d729e2998
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/fundus-photography-2d__dr-grade:dev
-    image_id: sha256:a4e6e604e68239df75c12a8b413a6e28d9f4f59a4201972882f79296fdc02d75
-    built_at: '2026-11-13T03:01:47Z'
+    image_id: sha256:1d580db2baa9f08239c08018857b9673d07ae4520d7ba58090d5bfb28256c001
+    built_at: '2027-01-01T03:45:30Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:01:47Z'
-        build_key: sha256:34d1be4b2b4a3715ca9f401f52b864e446a5c298d1ffa55dc3274bc287d17963
+        at: '2027-01-01T03:45:30Z'
+        build_key: sha256:fc9bac3c3317d846b1c8365f295650b69eba9c80acef06c4aad0014d729e2998
       L1:
         status: PASS
-        at: '2026-11-13T03:01:47Z'
-        build_key: sha256:34d1be4b2b4a3715ca9f401f52b864e446a5c298d1ffa55dc3274bc287d17963
+        at: '2027-01-01T03:45:30Z'
+        build_key: sha256:fc9bac3c3317d846b1c8365f295650b69eba9c80acef06c4aad0014d729e2998
       L2:
         status: PASS
-        at: '2026-11-13T03:01:47Z'
-        build_key: sha256:34d1be4b2b4a3715ca9f401f52b864e446a5c298d1ffa55dc3274bc287d17963
+        at: '2027-01-01T03:45:30Z'
+        build_key: sha256:fc9bac3c3317d846b1c8365f295650b69eba9c80acef06c4aad0014d729e2998
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:01:47Z'
-        build_key: sha256:34d1be4b2b4a3715ca9f401f52b864e446a5c298d1ffa55dc3274bc287d17963
+        at: '2027-01-01T03:45:30Z'
+        build_key: sha256:fc9bac3c3317d846b1c8365f295650b69eba9c80acef06c4aad0014d729e2998
         detail: 5 sample(s), offline
   fundus-photography-2d__retfound:
-    build_key: sha256:f6ff7dd3837c740058af9d49e322cb1aebdf681075fc74f14e2bd534b1b5839a
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:257adadf97678e0973c75c9ce203151bf172da3dfcf835ecc0f491d4bb2b30f3
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/fundus-photography-2d__retfound:dev
-    image_id: sha256:0ed61463e3918a8149aad35350052c4f7169534ac40be487562e581455589229
-    built_at: '2026-11-13T03:02:59Z'
+    image_id: sha256:6c74d99ad996f01b4478ec7ff890109ef6d6eb47afd228c08a4ed7341de54233
+    built_at: '2027-01-01T03:49:28Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:02:59Z'
-        build_key: sha256:f6ff7dd3837c740058af9d49e322cb1aebdf681075fc74f14e2bd534b1b5839a
+        at: '2027-01-01T03:49:28Z'
+        build_key: sha256:257adadf97678e0973c75c9ce203151bf172da3dfcf835ecc0f491d4bb2b30f3
       L1:
         status: PASS
-        at: '2026-11-13T03:02:59Z'
-        build_key: sha256:f6ff7dd3837c740058af9d49e322cb1aebdf681075fc74f14e2bd534b1b5839a
+        at: '2027-01-01T03:49:28Z'
+        build_key: sha256:257adadf97678e0973c75c9ce203151bf172da3dfcf835ecc0f491d4bb2b30f3
       L2:
         status: PASS
-        at: '2026-11-13T03:02:59Z'
-        build_key: sha256:f6ff7dd3837c740058af9d49e322cb1aebdf681075fc74f14e2bd534b1b5839a
+        at: '2027-01-01T03:49:28Z'
+        build_key: sha256:257adadf97678e0973c75c9ce203151bf172da3dfcf835ecc0f491d4bb2b30f3
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:02:59Z'
-        build_key: sha256:f6ff7dd3837c740058af9d49e322cb1aebdf681075fc74f14e2bd534b1b5839a
+        at: '2027-01-01T03:49:28Z'
+        build_key: sha256:257adadf97678e0973c75c9ce203151bf172da3dfcf835ecc0f491d4bb2b30f3
         detail: 5 sample(s), offline
   fundus-photography-2d__retfound-dr:
-    build_key: sha256:d4e0ee661fc0de4488c10f7c2a48c558a785f6867640862c6946d9ae21647e2d
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:ac0f34f7071ec46f879b0da75e21c7287c3a630e3c244cabb1f10725151eb4a6
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/fundus-photography-2d__retfound-dr:dev
-    image_id: sha256:a9ec72e56c00425c82a78fe0fcc4b595deda75512ac55abe45f0240e59b4da02
-    built_at: '2026-11-13T03:03:53Z'
+    image_id: sha256:700ca538a49016ca6dbb578badf5d4ce8ab64bf37696a1b04599c4cdaa89da45
+    built_at: '2027-01-01T03:49:14Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:03:53Z'
-        build_key: sha256:d4e0ee661fc0de4488c10f7c2a48c558a785f6867640862c6946d9ae21647e2d
+        at: '2027-01-01T03:49:14Z'
+        build_key: sha256:ac0f34f7071ec46f879b0da75e21c7287c3a630e3c244cabb1f10725151eb4a6
       L1:
         status: PASS
-        at: '2026-11-13T03:03:53Z'
-        build_key: sha256:d4e0ee661fc0de4488c10f7c2a48c558a785f6867640862c6946d9ae21647e2d
+        at: '2027-01-01T03:49:14Z'
+        build_key: sha256:ac0f34f7071ec46f879b0da75e21c7287c3a630e3c244cabb1f10725151eb4a6
       L2:
         status: PASS
-        at: '2026-11-13T03:03:53Z'
-        build_key: sha256:d4e0ee661fc0de4488c10f7c2a48c558a785f6867640862c6946d9ae21647e2d
+        at: '2027-01-01T03:49:14Z'
+        build_key: sha256:ac0f34f7071ec46f879b0da75e21c7287c3a630e3c244cabb1f10725151eb4a6
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:03:53Z'
-        build_key: sha256:d4e0ee661fc0de4488c10f7c2a48c558a785f6867640862c6946d9ae21647e2d
+        at: '2027-01-01T03:49:14Z'
+        build_key: sha256:ac0f34f7071ec46f879b0da75e21c7287c3a630e3c244cabb1f10725151eb4a6
         detail: 5 sample(s), offline
   fundus-photography-2d__retfound-jsiec:
-    build_key: sha256:781922493c29d75f1ddf6dedd6253c383004ede993af55a43e46d7dde9fd8a08
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:003e5b42f2d2b6aed0121d7f277ecbd0b5c827ce294ff6f77f67677667b49ff3
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/fundus-photography-2d__retfound-jsiec:dev
-    image_id: sha256:773fde937b2f161110231203d40043229ad44e9c74e12e710aa7f3072966b7b0
-    built_at: '2026-11-13T03:04:47Z'
+    image_id: sha256:3ee4efb56b70e56f4c26eb45cd8d8832df2ff2c0b6dafbf76b3a5c73333ef76e
+    built_at: '2027-01-01T03:49:30Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:04:47Z'
-        build_key: sha256:781922493c29d75f1ddf6dedd6253c383004ede993af55a43e46d7dde9fd8a08
+        at: '2027-01-01T03:49:30Z'
+        build_key: sha256:003e5b42f2d2b6aed0121d7f277ecbd0b5c827ce294ff6f77f67677667b49ff3
       L1:
         status: PASS
-        at: '2026-11-13T03:04:47Z'
-        build_key: sha256:781922493c29d75f1ddf6dedd6253c383004ede993af55a43e46d7dde9fd8a08
+        at: '2027-01-01T03:49:30Z'
+        build_key: sha256:003e5b42f2d2b6aed0121d7f277ecbd0b5c827ce294ff6f77f67677667b49ff3
       L2:
         status: PASS
-        at: '2026-11-13T03:04:47Z'
-        build_key: sha256:781922493c29d75f1ddf6dedd6253c383004ede993af55a43e46d7dde9fd8a08
+        at: '2027-01-01T03:49:30Z'
+        build_key: sha256:003e5b42f2d2b6aed0121d7f277ecbd0b5c827ce294ff6f77f67677667b49ff3
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:04:47Z'
-        build_key: sha256:781922493c29d75f1ddf6dedd6253c383004ede993af55a43e46d7dde9fd8a08
+        at: '2027-01-01T03:49:30Z'
+        build_key: sha256:003e5b42f2d2b6aed0121d7f277ecbd0b5c827ce294ff6f77f67677667b49ff3
         detail: 5 sample(s), offline
   oct-bscanset-radial24-circle3-mono8__mirage-onh:
-    build_key: sha256:f115ae9cd1295acb787818666ee71ef0bf0fe8274571c94345026e96a4103c26
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:10876466c9b7cf7add4026764f800e7b626e8029ee3714aa3fe1a9454c6cdfe9
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/oct-bscanset-radial24-circle3-mono8__mirage-onh:dev
-    image_id: sha256:32d2b02899dfe326de20b0b5c76b66324b66eac58f5d232cecdcb5293280104e
-    built_at: '2026-11-13T03:09:01Z'
+    image_id: sha256:1416e8f7c94465e200c588206ecacd9185efeb2190f01fcf2753d125352afd35
+    built_at: '2027-01-01T03:46:18Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:09:01Z'
-        build_key: sha256:f115ae9cd1295acb787818666ee71ef0bf0fe8274571c94345026e96a4103c26
+        at: '2027-01-01T03:46:18Z'
+        build_key: sha256:10876466c9b7cf7add4026764f800e7b626e8029ee3714aa3fe1a9454c6cdfe9
       L1:
         status: PASS
-        at: '2026-11-13T03:09:01Z'
-        build_key: sha256:f115ae9cd1295acb787818666ee71ef0bf0fe8274571c94345026e96a4103c26
+        at: '2027-01-01T03:46:18Z'
+        build_key: sha256:10876466c9b7cf7add4026764f800e7b626e8029ee3714aa3fe1a9454c6cdfe9
       L2:
         status: PASS
-        at: '2026-11-13T03:09:01Z'
-        build_key: sha256:f115ae9cd1295acb787818666ee71ef0bf0fe8274571c94345026e96a4103c26
+        at: '2027-01-01T03:46:18Z'
+        build_key: sha256:10876466c9b7cf7add4026764f800e7b626e8029ee3714aa3fe1a9454c6cdfe9
         detail: 4 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:09:01Z'
-        build_key: sha256:f115ae9cd1295acb787818666ee71ef0bf0fe8274571c94345026e96a4103c26
+        at: '2027-01-01T03:46:18Z'
+        build_key: sha256:10876466c9b7cf7add4026764f800e7b626e8029ee3714aa3fe1a9454c6cdfe9
         detail: 5 sample(s), offline
   oct-bscanset-radial24-circle3-mono8__rule-intensity:
-    build_key: sha256:a31c5a45bc733e7d702cd061535fa154ccdf900bdcb86c01a6e146fc8ef7960e
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:14c629bc7d515d37f431a36a2618eb235d7d7a68d9392beaf158041ec2e36063
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/oct-bscanset-radial24-circle3-mono8__rule-intensity:dev
-    image_id: sha256:d5b9921674f32ec2dde61cf6dc1892738968eab02588b5519b379025bc0d9579
-    built_at: '2026-11-13T03:09:10Z'
+    image_id: sha256:022bbf863b7f5e207a16d1a423cd1f2d0f74e945494f42553cde93cbe0ca40ad
+    built_at: '2027-01-01T03:44:57Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:09:10Z'
-        build_key: sha256:a31c5a45bc733e7d702cd061535fa154ccdf900bdcb86c01a6e146fc8ef7960e
+        at: '2027-01-01T03:44:57Z'
+        build_key: sha256:14c629bc7d515d37f431a36a2618eb235d7d7a68d9392beaf158041ec2e36063
       L1:
         status: PASS
-        at: '2026-11-13T03:09:10Z'
-        build_key: sha256:a31c5a45bc733e7d702cd061535fa154ccdf900bdcb86c01a6e146fc8ef7960e
+        at: '2027-01-01T03:44:57Z'
+        build_key: sha256:14c629bc7d515d37f431a36a2618eb235d7d7a68d9392beaf158041ec2e36063
       L2:
         status: PASS
-        at: '2026-11-13T03:09:10Z'
-        build_key: sha256:a31c5a45bc733e7d702cd061535fa154ccdf900bdcb86c01a6e146fc8ef7960e
+        at: '2027-01-01T03:44:57Z'
+        build_key: sha256:14c629bc7d515d37f431a36a2618eb235d7d7a68d9392beaf158041ec2e36063
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:09:10Z'
-        build_key: sha256:a31c5a45bc733e7d702cd061535fa154ccdf900bdcb86c01a6e146fc8ef7960e
+        at: '2027-01-01T03:44:57Z'
+        build_key: sha256:14c629bc7d515d37f431a36a2618eb235d7d7a68d9392beaf158041ec2e36063
         detail: 5 sample(s), offline
   oct-volume-raster-mono8-3d__kdoct:
-    build_key: sha256:2f363b5e5ef768c28712c67324f66408489dc1672527ffca1bd6c560e35b8c2a
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:f9a6a7398f9d7ae55ac6f391812804085b20ce5910505b62fdb702978d72ae58
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/oct-volume-raster-mono8-3d__kdoct:dev
-    image_id: sha256:0ac75ad5593cd77b9d51992e5b5d5ffdcca4e9d79a503b89954f3e648d0a9271
-    built_at: '2026-11-13T03:10:51Z'
+    image_id: sha256:d9a657ee278ab8309bc0306628d034ef9508427b114b702c8bc1f1f9e080d134
+    built_at: '2027-01-01T03:49:54Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:10:51Z'
-        build_key: sha256:2f363b5e5ef768c28712c67324f66408489dc1672527ffca1bd6c560e35b8c2a
+        at: '2027-01-01T03:49:54Z'
+        build_key: sha256:f9a6a7398f9d7ae55ac6f391812804085b20ce5910505b62fdb702978d72ae58
       L1:
         status: PASS
-        at: '2026-11-13T03:10:51Z'
-        build_key: sha256:2f363b5e5ef768c28712c67324f66408489dc1672527ffca1bd6c560e35b8c2a
+        at: '2027-01-01T03:49:54Z'
+        build_key: sha256:f9a6a7398f9d7ae55ac6f391812804085b20ce5910505b62fdb702978d72ae58
       L2:
         status: PASS
-        at: '2026-11-13T03:10:51Z'
-        build_key: sha256:2f363b5e5ef768c28712c67324f66408489dc1672527ffca1bd6c560e35b8c2a
+        at: '2027-01-01T03:49:54Z'
+        build_key: sha256:f9a6a7398f9d7ae55ac6f391812804085b20ce5910505b62fdb702978d72ae58
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:10:51Z'
-        build_key: sha256:2f363b5e5ef768c28712c67324f66408489dc1672527ffca1bd6c560e35b8c2a
+        at: '2027-01-01T03:49:54Z'
+        build_key: sha256:f9a6a7398f9d7ae55ac6f391812804085b20ce5910505b62fdb702978d72ae58
         detail: 5 sample(s), offline
   oct-volume-raster-mono8-3d__mirage:
-    build_key: sha256:e907adc8b239561b8bce445d1545e0df272d117c4e090be6465a638c41649774
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:a0c9da44f9d4695b4a47513d6ee6676854dd0fe79525913191007301d2decccb
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/oct-volume-raster-mono8-3d__mirage:dev
-    image_id: sha256:5724e8a309d9d73f187fa02fb1620f5c81c7a6b676cb60d8d25ef6e6cab5f272
-    built_at: '2026-11-13T03:13:10Z'
+    image_id: sha256:32bb3badb55ab445d312cf8ab02e153534b6774cafdd5fc1a7e60d0b21d1dbc9
+    built_at: '2027-01-01T03:47:05Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:13:10Z'
-        build_key: sha256:e907adc8b239561b8bce445d1545e0df272d117c4e090be6465a638c41649774
+        at: '2027-01-01T03:47:05Z'
+        build_key: sha256:a0c9da44f9d4695b4a47513d6ee6676854dd0fe79525913191007301d2decccb
       L1:
         status: PASS
-        at: '2026-11-13T03:13:10Z'
-        build_key: sha256:e907adc8b239561b8bce445d1545e0df272d117c4e090be6465a638c41649774
+        at: '2027-01-01T03:47:05Z'
+        build_key: sha256:a0c9da44f9d4695b4a47513d6ee6676854dd0fe79525913191007301d2decccb
       L2:
         status: PASS
-        at: '2026-11-13T03:13:10Z'
-        build_key: sha256:e907adc8b239561b8bce445d1545e0df272d117c4e090be6465a638c41649774
+        at: '2027-01-01T03:47:05Z'
+        build_key: sha256:a0c9da44f9d4695b4a47513d6ee6676854dd0fe79525913191007301d2decccb
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:13:10Z'
-        build_key: sha256:e907adc8b239561b8bce445d1545e0df272d117c4e090be6465a638c41649774
+        at: '2027-01-01T03:47:05Z'
+        build_key: sha256:a0c9da44f9d4695b4a47513d6ee6676854dd0fe79525913191007301d2decccb
         detail: 5 sample(s), offline
   oct-volume-raster-mono8-3d__rule-intensity:
-    build_key: sha256:54b13cfa4f958e05377305ec781eb89ce0f5e215c209d5a276010d34766fcb05
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:f5815b64d2766df3d1858990be50d871b920047a7951162374c09b012355d323
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/oct-volume-raster-mono8-3d__rule-intensity:dev
-    image_id: sha256:5ca66c22e300eb78467cdbed84b38cabe3e04e8da8e5f511aa6739245abe3daa
-    built_at: '2026-11-13T03:13:31Z'
+    image_id: sha256:9d1a6d0a306fd827ef036742a24ddb3873bf3da84856ebeec8fccae6dc98a88f
+    built_at: '2027-01-01T03:45:16Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:13:31Z'
-        build_key: sha256:54b13cfa4f958e05377305ec781eb89ce0f5e215c209d5a276010d34766fcb05
+        at: '2027-01-01T03:45:16Z'
+        build_key: sha256:f5815b64d2766df3d1858990be50d871b920047a7951162374c09b012355d323
       L1:
         status: PASS
-        at: '2026-11-13T03:13:31Z'
-        build_key: sha256:54b13cfa4f958e05377305ec781eb89ce0f5e215c209d5a276010d34766fcb05
+        at: '2027-01-01T03:45:16Z'
+        build_key: sha256:f5815b64d2766df3d1858990be50d871b920047a7951162374c09b012355d323
       L2:
         status: PASS
-        at: '2026-11-13T03:13:31Z'
-        build_key: sha256:54b13cfa4f958e05377305ec781eb89ce0f5e215c209d5a276010d34766fcb05
+        at: '2027-01-01T03:45:16Z'
+        build_key: sha256:f5815b64d2766df3d1858990be50d871b920047a7951162374c09b012355d323
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:13:31Z'
-        build_key: sha256:54b13cfa4f958e05377305ec781eb89ce0f5e215c209d5a276010d34766fcb05
+        at: '2027-01-01T03:45:16Z'
+        build_key: sha256:f5815b64d2766df3d1858990be50d871b920047a7951162374c09b012355d323
         detail: 5 sample(s), offline
   octa-enface-slab-mono8-2d__rule-intensity:
-    build_key: sha256:8cfc86cfc7be6f609d89c61a7f46076eafca3bddd05fd69a70782e49c5092873
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:9b3f19810fef7dd1497993bfb5667d04c4272bc843890a4d349602fdddf63d87
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/octa-enface-slab-mono8-2d__rule-intensity:dev
-    image_id: sha256:5679f9ccd6b125c4ce301bd0c871f39a60b3ba05ebbe298250a380733486231e
-    built_at: '2026-11-13T03:04:56Z'
+    image_id: sha256:39e0e3bb6db530564163fc78dc8679d4123f40e1e17c83b11f0f06211428b728
+    built_at: '2027-01-01T03:45:10Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:04:56Z'
-        build_key: sha256:8cfc86cfc7be6f609d89c61a7f46076eafca3bddd05fd69a70782e49c5092873
+        at: '2027-01-01T03:45:10Z'
+        build_key: sha256:9b3f19810fef7dd1497993bfb5667d04c4272bc843890a4d349602fdddf63d87
       L1:
         status: PASS
-        at: '2026-11-13T03:04:56Z'
-        build_key: sha256:8cfc86cfc7be6f609d89c61a7f46076eafca3bddd05fd69a70782e49c5092873
+        at: '2027-01-01T03:45:10Z'
+        build_key: sha256:9b3f19810fef7dd1497993bfb5667d04c4272bc843890a4d349602fdddf63d87
       L2:
         status: PASS
-        at: '2026-11-13T03:04:56Z'
-        build_key: sha256:8cfc86cfc7be6f609d89c61a7f46076eafca3bddd05fd69a70782e49c5092873
+        at: '2027-01-01T03:45:10Z'
+        build_key: sha256:9b3f19810fef7dd1497993bfb5667d04c4272bc843890a4d349602fdddf63d87
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:04:56Z'
-        build_key: sha256:8cfc86cfc7be6f609d89c61a7f46076eafca3bddd05fd69a70782e49c5092873
+        at: '2027-01-01T03:45:10Z'
+        build_key: sha256:9b3f19810fef7dd1497993bfb5667d04c4272bc843890a4d349602fdddf63d87
         detail: 5 sample(s), offline
   octa-enface-slab-mono8-2d__vessel-density:
-    build_key: sha256:11d5bc2f2bdc05f64d19f62a7e2eff9c4d3fba9d3132ead7a25928d5cb520e60
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:16bcfa1a93565008286fcf694244c016e0e82ba47fae000295bed77b76d9a5d5
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/octa-enface-slab-mono8-2d__vessel-density:dev
-    image_id: sha256:3e78915a3f522dd4db3f1a09ef520d3070601c970594299f84254b66cafb44e6
-    built_at: '2026-11-13T03:05:08Z'
+    image_id: sha256:861d09e04b4d843b0587cc5a78471a9e913a2dc5891a754b16a3421a8ff99b5a
+    built_at: '2027-01-01T03:45:25Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:05:08Z'
-        build_key: sha256:11d5bc2f2bdc05f64d19f62a7e2eff9c4d3fba9d3132ead7a25928d5cb520e60
+        at: '2027-01-01T03:45:25Z'
+        build_key: sha256:16bcfa1a93565008286fcf694244c016e0e82ba47fae000295bed77b76d9a5d5
       L1:
         status: PASS
-        at: '2026-11-13T03:05:08Z'
-        build_key: sha256:11d5bc2f2bdc05f64d19f62a7e2eff9c4d3fba9d3132ead7a25928d5cb520e60
+        at: '2027-01-01T03:45:25Z'
+        build_key: sha256:16bcfa1a93565008286fcf694244c016e0e82ba47fae000295bed77b76d9a5d5
       L2:
         status: PASS
-        at: '2026-11-13T03:05:08Z'
-        build_key: sha256:11d5bc2f2bdc05f64d19f62a7e2eff9c4d3fba9d3132ead7a25928d5cb520e60
+        at: '2027-01-01T03:45:25Z'
+        build_key: sha256:16bcfa1a93565008286fcf694244c016e0e82ba47fae000295bed77b76d9a5d5
         detail: 4 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:05:08Z'
-        build_key: sha256:11d5bc2f2bdc05f64d19f62a7e2eff9c4d3fba9d3132ead7a25928d5cb520e60
+        at: '2027-01-01T03:45:25Z'
+        build_key: sha256:16bcfa1a93565008286fcf694244c016e0e82ba47fae000295bed77b76d9a5d5
         detail: 5 sample(s), offline
   octa-flowcube-mono8-3d__flow-metrics:
-    build_key: sha256:a85a2dbe99929d726d1fcac61b11c2a87a50dd3d8b47b795070a9de932928538
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:3ce9aa69d46ae7a96e36c10fe5d5fd73eef7adfcbb298441ab01faec07dc736c
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/octa-flowcube-mono8-3d__flow-metrics:dev
-    image_id: sha256:3d62e4dd87de28530e0838f7bab1e84374f4b3930042047a1540aecd668f7a51
-    built_at: '2026-11-13T03:06:21Z'
+    image_id: sha256:a0b990f17e3db8de3c5ca1f9b51cbee7ca48d81ee6c05e95b7c5af1e39f2cc1f
+    built_at: '2027-01-01T03:46:33Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:06:21Z'
-        build_key: sha256:a85a2dbe99929d726d1fcac61b11c2a87a50dd3d8b47b795070a9de932928538
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:3ce9aa69d46ae7a96e36c10fe5d5fd73eef7adfcbb298441ab01faec07dc736c
       L1:
         status: PASS
-        at: '2026-11-13T03:06:21Z'
-        build_key: sha256:a85a2dbe99929d726d1fcac61b11c2a87a50dd3d8b47b795070a9de932928538
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:3ce9aa69d46ae7a96e36c10fe5d5fd73eef7adfcbb298441ab01faec07dc736c
       L2:
         status: PASS
-        at: '2026-11-13T03:06:21Z'
-        build_key: sha256:a85a2dbe99929d726d1fcac61b11c2a87a50dd3d8b47b795070a9de932928538
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:3ce9aa69d46ae7a96e36c10fe5d5fd73eef7adfcbb298441ab01faec07dc736c
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:06:21Z'
-        build_key: sha256:a85a2dbe99929d726d1fcac61b11c2a87a50dd3d8b47b795070a9de932928538
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:3ce9aa69d46ae7a96e36c10fe5d5fd73eef7adfcbb298441ab01faec07dc736c
         detail: 5 sample(s), offline
   octa-flowcube-mono8-3d__rule-intensity:
-    build_key: sha256:d0ee80a57cb025ba11e85ae111af9967537b7d2f55df8e8b60aeec57fc08bb9c
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:f077457cbee9231aa11603d3710e8212514943018a5352eeb2113adbb01c63c0
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/octa-flowcube-mono8-3d__rule-intensity:dev
-    image_id: sha256:e8abd35f382144e431db0495b5e8789bfff8a1aa7a11ca257b8c53884037f84b
-    built_at: '2026-11-13T03:07:18Z'
+    image_id: sha256:0e234a342302c9ae25cbe66c3cb79639083d8d197ecfbadd0e0a6c9a9dc2642a
+    built_at: '2027-01-01T03:46:22Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:07:18Z'
-        build_key: sha256:d0ee80a57cb025ba11e85ae111af9967537b7d2f55df8e8b60aeec57fc08bb9c
+        at: '2027-01-01T03:46:22Z'
+        build_key: sha256:f077457cbee9231aa11603d3710e8212514943018a5352eeb2113adbb01c63c0
       L1:
         status: PASS
-        at: '2026-11-13T03:07:18Z'
-        build_key: sha256:d0ee80a57cb025ba11e85ae111af9967537b7d2f55df8e8b60aeec57fc08bb9c
+        at: '2027-01-01T03:46:22Z'
+        build_key: sha256:f077457cbee9231aa11603d3710e8212514943018a5352eeb2113adbb01c63c0
       L2:
         status: PASS
-        at: '2026-11-13T03:07:18Z'
-        build_key: sha256:d0ee80a57cb025ba11e85ae111af9967537b7d2f55df8e8b60aeec57fc08bb9c
+        at: '2027-01-01T03:46:22Z'
+        build_key: sha256:f077457cbee9231aa11603d3710e8212514943018a5352eeb2113adbb01c63c0
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:07:18Z'
-        build_key: sha256:d0ee80a57cb025ba11e85ae111af9967537b7d2f55df8e8b60aeec57fc08bb9c
+        at: '2027-01-01T03:46:22Z'
+        build_key: sha256:f077457cbee9231aa11603d3710e8212514943018a5352eeb2113adbb01c63c0
         detail: 5 sample(s), offline
   ppg-waveform-uncal__bayesbeat:
-    build_key: sha256:2ec3db61e899021198e105e5cd7ced94c54ed8fbc55fa347a187aa1c8a324835
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:1abf7c2ac5039d0a7b9a3c6bdf612cc051f603715f4eab966d60078f542b7e83
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/ppg-waveform-uncal__bayesbeat:dev
-    image_id: sha256:6e722c4afb607ca8d22c2162519f1971a412988a7ab564652bf15614c9ad08b9
-    built_at: '2026-11-13T03:13:47Z'
+    image_id: sha256:1100006f3e5c712e9f83025ced3e63a8814493c051929b2ecf14e8066c409220
+    built_at: '2027-01-01T04:00:40Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:13:47Z'
-        build_key: sha256:2ec3db61e899021198e105e5cd7ced94c54ed8fbc55fa347a187aa1c8a324835
+        at: '2027-01-01T04:00:40Z'
+        build_key: sha256:1abf7c2ac5039d0a7b9a3c6bdf612cc051f603715f4eab966d60078f542b7e83
       L1:
         status: PASS
-        at: '2026-11-13T03:13:47Z'
-        build_key: sha256:2ec3db61e899021198e105e5cd7ced94c54ed8fbc55fa347a187aa1c8a324835
+        at: '2027-01-01T04:00:40Z'
+        build_key: sha256:1abf7c2ac5039d0a7b9a3c6bdf612cc051f603715f4eab966d60078f542b7e83
       L2:
         status: PASS
-        at: '2026-11-13T03:13:47Z'
-        build_key: sha256:2ec3db61e899021198e105e5cd7ced94c54ed8fbc55fa347a187aa1c8a324835
+        at: '2027-01-01T04:00:40Z'
+        build_key: sha256:1abf7c2ac5039d0a7b9a3c6bdf612cc051f603715f4eab966d60078f542b7e83
         detail: 1 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:13:47Z'
-        build_key: sha256:2ec3db61e899021198e105e5cd7ced94c54ed8fbc55fa347a187aa1c8a324835
-        detail: 4 sample(s), offline
+        at: '2027-01-01T04:00:40Z'
+        build_key: sha256:1abf7c2ac5039d0a7b9a3c6bdf612cc051f603715f4eab966d60078f542b7e83
+        detail: 5 sample(s), offline
   ppg-waveform-uncal__neurokit2:
-    build_key: sha256:a9a207fb0bb09d473535b0c01d98ec5ebd5f7124c808d5cb52be5baa42bc55d5
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:d64ed0688ae545b32228be8f76b1d2408f3ecf1a90ec0b2b9e33c8f11a15b66c
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/ppg-waveform-uncal__neurokit2:dev
-    image_id: sha256:c2941a6b278cfe85d8b98c712a20a28faa7a1f1e05093f385961ec44ce46ddcc
-    built_at: '2026-11-13T03:14:01Z'
+    image_id: sha256:b77d94f2b2e5f01cb98559f3a54a48bb2f0fc4a0ee08ccdd3c0df6245029fef2
+    built_at: '2027-01-01T04:00:13Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:01Z'
-        build_key: sha256:a9a207fb0bb09d473535b0c01d98ec5ebd5f7124c808d5cb52be5baa42bc55d5
+        at: '2027-01-01T04:00:13Z'
+        build_key: sha256:d64ed0688ae545b32228be8f76b1d2408f3ecf1a90ec0b2b9e33c8f11a15b66c
       L1:
         status: PASS
-        at: '2026-11-13T03:14:01Z'
-        build_key: sha256:a9a207fb0bb09d473535b0c01d98ec5ebd5f7124c808d5cb52be5baa42bc55d5
+        at: '2027-01-01T04:00:13Z'
+        build_key: sha256:d64ed0688ae545b32228be8f76b1d2408f3ecf1a90ec0b2b9e33c8f11a15b66c
       L2:
         status: PASS
-        at: '2026-11-13T03:14:01Z'
-        build_key: sha256:a9a207fb0bb09d473535b0c01d98ec5ebd5f7124c808d5cb52be5baa42bc55d5
+        at: '2027-01-01T04:00:13Z'
+        build_key: sha256:d64ed0688ae545b32228be8f76b1d2408f3ecf1a90ec0b2b9e33c8f11a15b66c
         detail: 3 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:01Z'
-        build_key: sha256:a9a207fb0bb09d473535b0c01d98ec5ebd5f7124c808d5cb52be5baa42bc55d5
-        detail: 4 sample(s), offline
+        at: '2027-01-01T04:00:13Z'
+        build_key: sha256:d64ed0688ae545b32228be8f76b1d2408f3ecf1a90ec0b2b9e33c8f11a15b66c
+        detail: 5 sample(s), offline
   pressure-nonarterial-125hz-mmhg__rule-summary:
-    build_key: sha256:1b2d79ea32327aa29d0ba2fbd0cee13352321a445d35cd58a0bb0642e9aad4bf
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:5e2279da16ca10b12737b22534c14efe52289c7fc5890cba82c821c8f6871146
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/pressure-nonarterial-125hz-mmhg__rule-summary:dev
-    image_id: sha256:d25a8e72c23f7035e10d8f16753f8046582b7b69118c087a41f849a2f95ced9d
-    built_at: '2026-11-13T03:14:09Z'
+    image_id: sha256:0d668ecb8273ddbbe41e45b920faac6cdc2613558bd971669d4961ff9bae4e05
+    built_at: '2027-01-01T03:45:56Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:09Z'
-        build_key: sha256:1b2d79ea32327aa29d0ba2fbd0cee13352321a445d35cd58a0bb0642e9aad4bf
+        at: '2027-01-01T03:45:56Z'
+        build_key: sha256:5e2279da16ca10b12737b22534c14efe52289c7fc5890cba82c821c8f6871146
       L1:
         status: PASS
-        at: '2026-11-13T03:14:09Z'
-        build_key: sha256:1b2d79ea32327aa29d0ba2fbd0cee13352321a445d35cd58a0bb0642e9aad4bf
+        at: '2027-01-01T03:45:56Z'
+        build_key: sha256:5e2279da16ca10b12737b22534c14efe52289c7fc5890cba82c821c8f6871146
       L2:
         status: PASS
-        at: '2026-11-13T03:14:09Z'
-        build_key: sha256:1b2d79ea32327aa29d0ba2fbd0cee13352321a445d35cd58a0bb0642e9aad4bf
+        at: '2027-01-01T03:45:56Z'
+        build_key: sha256:5e2279da16ca10b12737b22534c14efe52289c7fc5890cba82c821c8f6871146
         detail: 4 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:09Z'
-        build_key: sha256:1b2d79ea32327aa29d0ba2fbd0cee13352321a445d35cd58a0bb0642e9aad4bf
+        at: '2027-01-01T03:45:56Z'
+        build_key: sha256:5e2279da16ca10b12737b22534c14efe52289c7fc5890cba82c821c8f6871146
         detail: 5 sample(s), offline
   psg-cardiorespiratory-4ch-200hz-mixed__wav2sleep:
-    build_key: sha256:cc4fe07b576f1fde699909709747ee2263b1417c2f99d99ca33ef4474b27cbeb
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:1242dab70b7e75d9f9bde60ac64bdbf28b0d19591d602925d62d69b832646bb6
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/psg-cardiorespiratory-4ch-200hz-mixed__wav2sleep:dev
-    image_id: sha256:ca79981af7726002ce9cf33098fcc8a1fb6ab5c3512370d9f209f7dae8aa0de5
-    built_at: '2026-11-13T03:14:30Z'
+    image_id: sha256:7a8b7d33eb973064a8aac7c4c86dbf5883d5827f5343eee7924659bf3abeb394
+    built_at: '2027-01-01T03:49:59Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:30Z'
-        build_key: sha256:cc4fe07b576f1fde699909709747ee2263b1417c2f99d99ca33ef4474b27cbeb
+        at: '2027-01-01T03:49:59Z'
+        build_key: sha256:1242dab70b7e75d9f9bde60ac64bdbf28b0d19591d602925d62d69b832646bb6
       L1:
         status: PASS
-        at: '2026-11-13T03:14:30Z'
-        build_key: sha256:cc4fe07b576f1fde699909709747ee2263b1417c2f99d99ca33ef4474b27cbeb
+        at: '2027-01-01T03:49:59Z'
+        build_key: sha256:1242dab70b7e75d9f9bde60ac64bdbf28b0d19591d602925d62d69b832646bb6
       L2:
         status: PASS
-        at: '2026-11-13T03:14:30Z'
-        build_key: sha256:cc4fe07b576f1fde699909709747ee2263b1417c2f99d99ca33ef4474b27cbeb
+        at: '2027-01-01T03:49:59Z'
+        build_key: sha256:1242dab70b7e75d9f9bde60ac64bdbf28b0d19591d602925d62d69b832646bb6
         detail: 1 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:30Z'
-        build_key: sha256:cc4fe07b576f1fde699909709747ee2263b1417c2f99d99ca33ef4474b27cbeb
+        at: '2027-01-01T03:49:59Z'
+        build_key: sha256:1242dab70b7e75d9f9bde60ac64bdbf28b0d19591d602925d62d69b832646bb6
         detail: 5 sample(s), offline
   pulse-rate-10hz-bpm__rule-summary:
-    build_key: sha256:ad3ae80a44ef42a93def836352272caf6154e4c1e30409d12945daa1dc3ee607
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:8049306a847eadaaa61918bb581547188068948e6f0a15fbcb2b581746cd71f8
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/pulse-rate-10hz-bpm__rule-summary:dev
-    image_id: sha256:7ecaa2f46230f2687a90f02eb6d3541bc22152436718545648e6bdc6f14db31d
-    built_at: '2026-11-13T03:14:36Z'
+    image_id: sha256:dc4eab503948d907a9aa319f23361d8fa05f5388b21466f44999cdd8a027f9f3
+    built_at: '2027-01-01T03:46:02Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:36Z'
-        build_key: sha256:ad3ae80a44ef42a93def836352272caf6154e4c1e30409d12945daa1dc3ee607
+        at: '2027-01-01T03:46:02Z'
+        build_key: sha256:8049306a847eadaaa61918bb581547188068948e6f0a15fbcb2b581746cd71f8
       L1:
         status: PASS
-        at: '2026-11-13T03:14:36Z'
-        build_key: sha256:ad3ae80a44ef42a93def836352272caf6154e4c1e30409d12945daa1dc3ee607
+        at: '2027-01-01T03:46:02Z'
+        build_key: sha256:8049306a847eadaaa61918bb581547188068948e6f0a15fbcb2b581746cd71f8
       L2:
         status: PASS
-        at: '2026-11-13T03:14:36Z'
-        build_key: sha256:ad3ae80a44ef42a93def836352272caf6154e4c1e30409d12945daa1dc3ee607
+        at: '2027-01-01T03:46:02Z'
+        build_key: sha256:8049306a847eadaaa61918bb581547188068948e6f0a15fbcb2b581746cd71f8
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:36Z'
-        build_key: sha256:ad3ae80a44ef42a93def836352272caf6154e4c1e30409d12945daa1dc3ee607
+        at: '2027-01-01T03:46:02Z'
+        build_key: sha256:8049306a847eadaaa61918bb581547188068948e6f0a15fbcb2b581746cd71f8
         detail: 5 sample(s), offline
   resp-effort-rip-2ch-50hz__neurokit2:
-    build_key: sha256:6e7a4d37016f7227755820cf394d371bc61ee40aa06a5d0ab19e6b6aa0a0d31e
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:13fbb0ac8ffd9a743e6012420f867e9d6528535d29ed0a0e3f47bce7fe78626e
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/resp-effort-rip-2ch-50hz__neurokit2:dev
-    image_id: sha256:0cc91fb3cfbe891821fedee6b472279815ee720bd74345cc3e275b7e414ad4b3
-    built_at: '2026-11-13T03:14:51Z'
+    image_id: sha256:4c97a5bfbe56955454147fd473334a56082c88b8201df910c8457c7b92f04490
+    built_at: '2027-01-01T03:46:21Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:51Z'
-        build_key: sha256:6e7a4d37016f7227755820cf394d371bc61ee40aa06a5d0ab19e6b6aa0a0d31e
+        at: '2027-01-01T03:46:21Z'
+        build_key: sha256:13fbb0ac8ffd9a743e6012420f867e9d6528535d29ed0a0e3f47bce7fe78626e
       L1:
         status: PASS
-        at: '2026-11-13T03:14:51Z'
-        build_key: sha256:6e7a4d37016f7227755820cf394d371bc61ee40aa06a5d0ab19e6b6aa0a0d31e
+        at: '2027-01-01T03:46:21Z'
+        build_key: sha256:13fbb0ac8ffd9a743e6012420f867e9d6528535d29ed0a0e3f47bce7fe78626e
       L2:
         status: PASS
-        at: '2026-11-13T03:14:51Z'
-        build_key: sha256:6e7a4d37016f7227755820cf394d371bc61ee40aa06a5d0ab19e6b6aa0a0d31e
+        at: '2027-01-01T03:46:21Z'
+        build_key: sha256:13fbb0ac8ffd9a743e6012420f867e9d6528535d29ed0a0e3f47bce7fe78626e
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:51Z'
-        build_key: sha256:6e7a4d37016f7227755820cf394d371bc61ee40aa06a5d0ab19e6b6aa0a0d31e
+        at: '2027-01-01T03:46:21Z'
+        build_key: sha256:13fbb0ac8ffd9a743e6012420f867e9d6528535d29ed0a0e3f47bce7fe78626e
         detail: 5 sample(s), offline
   resp-flow__rule-amplitude:
-    build_key: sha256:00f977085c8310c094578d4f4aed808a8c6ec9cd66b01dcffcfebfe8e6d3992a
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:4a737b47e1b7d7a60c543fce5de4e9a6d6421db65f9104f39f4507a44b1cb74f
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/resp-flow__rule-amplitude:dev
-    image_id: sha256:d4bbc3d5796ce8fcb3891128d0ca960bd8975a878d63c135149ac308172d6439
-    built_at: '2026-11-13T03:14:57Z'
+    image_id: sha256:4278a39322a412e84ceca66b3ca9a9d9e1ae38346d1dd69015bd0c6dcdebd448
+    built_at: '2027-01-01T03:46:15Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:14:57Z'
-        build_key: sha256:00f977085c8310c094578d4f4aed808a8c6ec9cd66b01dcffcfebfe8e6d3992a
+        at: '2027-01-01T03:46:15Z'
+        build_key: sha256:4a737b47e1b7d7a60c543fce5de4e9a6d6421db65f9104f39f4507a44b1cb74f
       L1:
         status: PASS
-        at: '2026-11-13T03:14:57Z'
-        build_key: sha256:00f977085c8310c094578d4f4aed808a8c6ec9cd66b01dcffcfebfe8e6d3992a
+        at: '2027-01-01T03:46:15Z'
+        build_key: sha256:4a737b47e1b7d7a60c543fce5de4e9a6d6421db65f9104f39f4507a44b1cb74f
       L2:
         status: PASS
-        at: '2026-11-13T03:14:57Z'
-        build_key: sha256:00f977085c8310c094578d4f4aed808a8c6ec9cd66b01dcffcfebfe8e6d3992a
+        at: '2027-01-01T03:46:15Z'
+        build_key: sha256:4a737b47e1b7d7a60c543fce5de4e9a6d6421db65f9104f39f4507a44b1cb74f
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:14:57Z'
-        build_key: sha256:00f977085c8310c094578d4f4aed808a8c6ec9cd66b01dcffcfebfe8e6d3992a
+        at: '2027-01-01T03:46:15Z'
+        build_key: sha256:4a737b47e1b7d7a60c543fce5de4e9a6d6421db65f9104f39f4507a44b1cb74f
         detail: 5 sample(s), offline
   resp-impedance-62hz-ohm__rule-amplitude:
-    build_key: sha256:ccdb644bdefad81f36cb2fe2e6a2ccf1a2e09a1494402f5beb8a59a346fa4ede
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:b4214fa5dc5169eb5677bdb1f8ae3a73a051c88e7810de9511b8dd3412bebe19
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/resp-impedance-62hz-ohm__rule-amplitude:dev
-    image_id: sha256:35954dd4589f929e5ddb30ecdb16c860d814e9108d75078dfdb9a6b6a4aef357
-    built_at: '2026-11-13T03:15:06Z'
+    image_id: sha256:3d5fee484b031a92d8fdc97ef6706ed0408769894f8dd0f3ddf35e09ccfc813d
+    built_at: '2027-01-01T03:46:33Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:06Z'
-        build_key: sha256:ccdb644bdefad81f36cb2fe2e6a2ccf1a2e09a1494402f5beb8a59a346fa4ede
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:b4214fa5dc5169eb5677bdb1f8ae3a73a051c88e7810de9511b8dd3412bebe19
       L1:
         status: PASS
-        at: '2026-11-13T03:15:06Z'
-        build_key: sha256:ccdb644bdefad81f36cb2fe2e6a2ccf1a2e09a1494402f5beb8a59a346fa4ede
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:b4214fa5dc5169eb5677bdb1f8ae3a73a051c88e7810de9511b8dd3412bebe19
       L2:
         status: PASS
-        at: '2026-11-13T03:15:06Z'
-        build_key: sha256:ccdb644bdefad81f36cb2fe2e6a2ccf1a2e09a1494402f5beb8a59a346fa4ede
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:b4214fa5dc5169eb5677bdb1f8ae3a73a051c88e7810de9511b8dd3412bebe19
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:06Z'
-        build_key: sha256:ccdb644bdefad81f36cb2fe2e6a2ccf1a2e09a1494402f5beb8a59a346fa4ede
+        at: '2027-01-01T03:46:33Z'
+        build_key: sha256:b4214fa5dc5169eb5677bdb1f8ae3a73a051c88e7810de9511b8dd3412bebe19
         detail: 5 sample(s), offline
   retinal-heightmap-surfaces-f32__layer-thickness:
-    build_key: sha256:37716fc0a914f0c641ee9c5ce55ffe766dd64091b430000972bab1dabb0ab6c9
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:2dcaad76374edb5ad315e2ee84698d3c5477735b83e45ceafa349c1699f72cd6
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/retinal-heightmap-surfaces-f32__layer-thickness:dev
-    image_id: sha256:00f163e2e4e8263abf7df1e587c242e5e868e6eb28912ca35755da105374a094
-    built_at: '2026-11-13T03:15:14Z'
+    image_id: sha256:207e2378f5c542a26970c16587516019c02ffb61751f03c715ce21f2cd9a7881
+    built_at: '2027-01-01T03:46:40Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:14Z'
-        build_key: sha256:37716fc0a914f0c641ee9c5ce55ffe766dd64091b430000972bab1dabb0ab6c9
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:2dcaad76374edb5ad315e2ee84698d3c5477735b83e45ceafa349c1699f72cd6
       L1:
         status: PASS
-        at: '2026-11-13T03:15:14Z'
-        build_key: sha256:37716fc0a914f0c641ee9c5ce55ffe766dd64091b430000972bab1dabb0ab6c9
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:2dcaad76374edb5ad315e2ee84698d3c5477735b83e45ceafa349c1699f72cd6
       L2:
         status: PASS
-        at: '2026-11-13T03:15:14Z'
-        build_key: sha256:37716fc0a914f0c641ee9c5ce55ffe766dd64091b430000972bab1dabb0ab6c9
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:2dcaad76374edb5ad315e2ee84698d3c5477735b83e45ceafa349c1699f72cd6
         detail: 4 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:14Z'
-        build_key: sha256:37716fc0a914f0c641ee9c5ce55ffe766dd64091b430000972bab1dabb0ab6c9
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:2dcaad76374edb5ad315e2ee84698d3c5477735b83e45ceafa349c1699f72cd6
         detail: 5 sample(s), offline
   retinal-heightmap-surfaces-f32__rule-surfaces:
-    build_key: sha256:79033693f1ab08abb847c036f9204a32936c7abac1fdaaa86a6ffb3133d3c47c
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:e63dab25f347b170b74f34d63513ab528331753d9e85a1dcaf44ca3655db8a5f
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/retinal-heightmap-surfaces-f32__rule-surfaces:dev
-    image_id: sha256:abf2e9dac415793ea393a24ede032a8b097383ae15e4990b293c2efde904f4df
-    built_at: '2026-11-13T03:15:21Z'
+    image_id: sha256:ca045d2df3e807aff695f3b3bb05b0a65b089fbbfffdde30247cd2f700ec2018
+    built_at: '2027-01-01T03:46:40Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:21Z'
-        build_key: sha256:79033693f1ab08abb847c036f9204a32936c7abac1fdaaa86a6ffb3133d3c47c
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:e63dab25f347b170b74f34d63513ab528331753d9e85a1dcaf44ca3655db8a5f
       L1:
         status: PASS
-        at: '2026-11-13T03:15:21Z'
-        build_key: sha256:79033693f1ab08abb847c036f9204a32936c7abac1fdaaa86a6ffb3133d3c47c
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:e63dab25f347b170b74f34d63513ab528331753d9e85a1dcaf44ca3655db8a5f
       L2:
         status: PASS
-        at: '2026-11-13T03:15:21Z'
-        build_key: sha256:79033693f1ab08abb847c036f9204a32936c7abac1fdaaa86a6ffb3133d3c47c
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:e63dab25f347b170b74f34d63513ab528331753d9e85a1dcaf44ca3655db8a5f
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:21Z'
-        build_key: sha256:79033693f1ab08abb847c036f9204a32936c7abac1fdaaa86a6ffb3133d3c47c
+        at: '2027-01-01T03:46:40Z'
+        build_key: sha256:e63dab25f347b170b74f34d63513ab528331753d9e85a1dcaf44ca3655db8a5f
         detail: 5 sample(s), offline
   snore-acoustic__rule-amplitude:
-    build_key: sha256:943f50bec80447d0dd9772e25ecc5ff92a8c53f4c9e205ccdcc94b51040954ba
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:c0038b457ef6e7ac9b34e56cadb939a222359d7f2fc7f75212afdbeb612f9335
+    source_rev: b5e4059f4de2e652e0188df5e26580b56f366ca4
     image: ghcr.io/medomni/snore-acoustic__rule-amplitude:dev
-    image_id: sha256:8b2f925737587c977edf8f4fa7fb0702cb7d5760a3f965e74ba178d9434c67de
-    built_at: '2026-11-13T03:15:28Z'
+    image_id: sha256:46573bfee297b26f3d9d6ae1697fb30a6807a649d280f7f8122efea21d8ed367
+    built_at: '2027-01-01T03:46:41Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:28Z'
-        build_key: sha256:943f50bec80447d0dd9772e25ecc5ff92a8c53f4c9e205ccdcc94b51040954ba
+        at: '2027-01-01T03:46:41Z'
+        build_key: sha256:c0038b457ef6e7ac9b34e56cadb939a222359d7f2fc7f75212afdbeb612f9335
       L1:
         status: PASS
-        at: '2026-11-13T03:15:28Z'
-        build_key: sha256:943f50bec80447d0dd9772e25ecc5ff92a8c53f4c9e205ccdcc94b51040954ba
+        at: '2027-01-01T03:46:41Z'
+        build_key: sha256:c0038b457ef6e7ac9b34e56cadb939a222359d7f2fc7f75212afdbeb612f9335
       L2:
         status: PASS
-        at: '2026-11-13T03:15:28Z'
-        build_key: sha256:943f50bec80447d0dd9772e25ecc5ff92a8c53f4c9e205ccdcc94b51040954ba
+        at: '2027-01-01T03:46:41Z'
+        build_key: sha256:c0038b457ef6e7ac9b34e56cadb939a222359d7f2fc7f75212afdbeb612f9335
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:28Z'
-        build_key: sha256:943f50bec80447d0dd9772e25ecc5ff92a8c53f4c9e205ccdcc94b51040954ba
+        at: '2027-01-01T03:46:41Z'
+        build_key: sha256:c0038b457ef6e7ac9b34e56cadb939a222359d7f2fc7f75212afdbeb612f9335
         detail: 5 sample(s), offline
   spo2-series-10hz-pct__pobm:
-    build_key: sha256:2be1f11da8aa497fb78b6a05f90bfb4d22d86b4f28c287b0bd818098ca8aea0d
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:c748e2fd8138d0342fda962838e98065a82425fdfaa361029d83429a00eec147
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/spo2-series-10hz-pct__pobm:dev
-    image_id: sha256:b0f506366ea6337f4ac7aec5a641c49611ec3a8da6c2a791a87f718944c362b7
-    built_at: '2026-11-13T03:15:34Z'
+    image_id: sha256:c7c5f5692ddea4d61d9c0b032178b8a22525e7917679d0fbf71b96b6aa0b4d6b
+    built_at: '2027-01-01T03:46:59Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:34Z'
-        build_key: sha256:2be1f11da8aa497fb78b6a05f90bfb4d22d86b4f28c287b0bd818098ca8aea0d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:c748e2fd8138d0342fda962838e98065a82425fdfaa361029d83429a00eec147
       L1:
         status: PASS
-        at: '2026-11-13T03:15:34Z'
-        build_key: sha256:2be1f11da8aa497fb78b6a05f90bfb4d22d86b4f28c287b0bd818098ca8aea0d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:c748e2fd8138d0342fda962838e98065a82425fdfaa361029d83429a00eec147
       L2:
         status: PASS
-        at: '2026-11-13T03:15:34Z'
-        build_key: sha256:2be1f11da8aa497fb78b6a05f90bfb4d22d86b4f28c287b0bd818098ca8aea0d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:c748e2fd8138d0342fda962838e98065a82425fdfaa361029d83429a00eec147
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:34Z'
-        build_key: sha256:2be1f11da8aa497fb78b6a05f90bfb4d22d86b4f28c287b0bd818098ca8aea0d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:c748e2fd8138d0342fda962838e98065a82425fdfaa361029d83429a00eec147
         detail: 5 sample(s), offline
   wearable-hr-1min-bpm__rule-summary:
-    build_key: sha256:5909e0a2cbbdeda78df9e5691ae2132f829f25ce4f42ebeea174656992c4b932
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:d06fa18979af07e61a2bbfe986163c42ee2edc74b5bda3195a37bdca5c986400
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/wearable-hr-1min-bpm__rule-summary:dev
-    image_id: sha256:893b77c33fa7cb4d10bb1cb93227bdcf81d0530e976f13a9cd6e21c729667c8a
-    built_at: '2026-11-13T03:15:40Z'
+    image_id: sha256:f6b81da5543d8071da1d48e4d6d0654afe7bfbb0e3f160cdc4fc546f895d6073
+    built_at: '2027-01-01T03:47:00Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:40Z'
-        build_key: sha256:5909e0a2cbbdeda78df9e5691ae2132f829f25ce4f42ebeea174656992c4b932
+        at: '2027-01-01T03:47:00Z'
+        build_key: sha256:d06fa18979af07e61a2bbfe986163c42ee2edc74b5bda3195a37bdca5c986400
       L1:
         status: PASS
-        at: '2026-11-13T03:15:40Z'
-        build_key: sha256:5909e0a2cbbdeda78df9e5691ae2132f829f25ce4f42ebeea174656992c4b932
+        at: '2027-01-01T03:47:00Z'
+        build_key: sha256:d06fa18979af07e61a2bbfe986163c42ee2edc74b5bda3195a37bdca5c986400
       L2:
         status: PASS
-        at: '2026-11-13T03:15:40Z'
-        build_key: sha256:5909e0a2cbbdeda78df9e5691ae2132f829f25ce4f42ebeea174656992c4b932
+        at: '2027-01-01T03:47:00Z'
+        build_key: sha256:d06fa18979af07e61a2bbfe986163c42ee2edc74b5bda3195a37bdca5c986400
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:40Z'
-        build_key: sha256:5909e0a2cbbdeda78df9e5691ae2132f829f25ce4f42ebeea174656992c4b932
+        at: '2027-01-01T03:47:00Z'
+        build_key: sha256:d06fa18979af07e61a2bbfe986163c42ee2edc74b5bda3195a37bdca5c986400
         detail: 5 sample(s), offline
   wearable-spo2-1min-pct__rule-summary:
-    build_key: sha256:147e7dc8c9ce8931dc0f022687d0b542e1ecbf49879aa4e8f69e48764852346d
-    source_rev: 5166efffae718dacebea45199db9ee5be7d2f091
+    build_key: sha256:7a166f8b60f95c35eb598695ea41ebb6808ea0bf0a913bebf0b06cd677ac08a3
+    source_rev: 57761f90a33a1072eaa63856e4fc423a5d41935e
     image: ghcr.io/medomni/wearable-spo2-1min-pct__rule-summary:dev
-    image_id: sha256:968cdb75dc7924562f64df3273c272f3626182641a8514fe8def9db4742ab631
-    built_at: '2026-11-13T03:15:46Z'
+    image_id: sha256:b0ee590a7de21e869a5a265f5af7e1d02a17edd9aaeefa989d87aec14c834218
+    built_at: '2027-01-01T03:46:59Z'
     stages:
       L0:
         status: PASS
-        at: '2026-11-13T03:15:46Z'
-        build_key: sha256:147e7dc8c9ce8931dc0f022687d0b542e1ecbf49879aa4e8f69e48764852346d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:7a166f8b60f95c35eb598695ea41ebb6808ea0bf0a913bebf0b06cd677ac08a3
       L1:
         status: PASS
-        at: '2026-11-13T03:15:46Z'
-        build_key: sha256:147e7dc8c9ce8931dc0f022687d0b542e1ecbf49879aa4e8f69e48764852346d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:7a166f8b60f95c35eb598695ea41ebb6808ea0bf0a913bebf0b06cd677ac08a3
       L2:
         status: PASS
-        at: '2026-11-13T03:15:46Z'
-        build_key: sha256:147e7dc8c9ce8931dc0f022687d0b542e1ecbf49879aa4e8f69e48764852346d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:7a166f8b60f95c35eb598695ea41ebb6808ea0bf0a913bebf0b06cd677ac08a3
         detail: 2 sample(s)
       L3:
         status: PASS
-        at: '2026-11-13T03:15:46Z'
-        build_key: sha256:147e7dc8c9ce8931dc0f022687d0b542e1ecbf49879aa4e8f69e48764852346d
+        at: '2027-01-01T03:46:59Z'
+        build_key: sha256:7a166f8b60f95c35eb598695ea41ebb6808ea0bf0a913bebf0b06cd677ac08a3
         detail: 5 sample(s), offline

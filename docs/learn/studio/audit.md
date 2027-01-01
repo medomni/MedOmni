@@ -57,10 +57,10 @@ The release tree is the repository's tracked files, less the folders that stay p
 ## Where it lives
 
 - `src/medomni/pipeline/construct/review/`: the matrix, the runner and the report writer
-- each project's audit checks, registered through Core's plug-in loading: data and tasks from Studio, runs from Bench, encoders from Perception
+- each part's audit checks, registered through the plug-in loading: data and tasks from construct, runs from evaluate, encoders from Perception
 
 ## Where next
 
 - [Audit reference](../../reference/audit.md): the matrix and the command's options.
 - [Tasks](tasks.md): the config hash verdicts bind to.
-- [Studio](overview.md): the other review tools.
+- [Construct](overview.md): the other review tools.

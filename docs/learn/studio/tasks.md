@@ -1,6 +1,6 @@
 # Tasks
 
-A task asks a clinical question of each patient in a cohort, with a fixed way to score the answers. For MedOmni's builder, `medomni-v1`, it is written as a task template and one or more cohorts, and Build turns a template and a cohort into atom tasks. Bench runs the [built task](../core/built-tasks.md), whoever built it.
+This page is about MedOmni-Bench, and any benchmark made of templates and cohorts. A task asks a clinical question of each patient in a cohort, with a fixed way to score the answers. For MedOmni's builder, `medomni-v1`, it is written as a task template and one or more cohorts, and Build turns a template and a cohort into atom tasks. The evaluate stage runs the [built task](../core/built-tasks.md), whoever built it.
 
 ```text
 task template + cohort ──Build──▶ content of <template>@<cohort>, with the answers
@@ -20,7 +20,7 @@ A YAML file, `template.yaml`, that states:
     - **environment**: CPUs, memory, timeouts, no internet
     - **submission path**: where the agent writes its answer
 
-A template is frozen once its proposal is signed off in [Studio](overview.md). A later change to it raises the [version](#version) of each of its cohorts.
+A template is frozen once its proposal is [signed off](overview.md#from-proposal-to-built-task). A later change to it raises the [version](#version) of each of its cohorts.
 
 ## Cohort
 
@@ -49,7 +49,7 @@ The config hash covers no data; see [Design principles](../principles.md#parity)
 
 ## Task set
 
-A named list of `<template>@<cohort>` pairs, each pinned at its version N, such as `v1`, and the [arms](../bench/runs.md#arms) to build them under. Task sets are what MedOmni publishes and what scores are compared on. A task set is a Core contract: Studio builds it, and Bench runs and scores it.
+A named list of `<template>@<cohort>` pairs, each pinned at its version N, such as `v1`, and the [arms](../bench/runs.md#arms) to build them under. Task sets are what MedOmni publishes and what scores are compared on. `medomni studio` builds it, and `medomni bench` runs and scores it.
 
 - A task set only grows: pairs are added, never changed. A new N of a pair enters only a new task set, such as `v2`.
 - Its content hash covers every pair and its N. Each score record carries the hash, and scores with different hashes are never put in one table.
@@ -66,9 +66,9 @@ A benchmark holds several task sets under one card: its name, version, owner, li
 
 ## Where it lives
 
-- `datasets/<dataset>/tasks/<template>/`: `template.yaml` and `cohorts/`
+- `benchmarks/medomni-bench/questions/<dataset>/tasks/<template>/`: `template.yaml` and `cohorts/`. A dataset package of your own may hold them itself, in `datasets/<dataset>/tasks/<template>/`
 - `benchmarks/<benchmark>/`: a benchmark's card and its task sets
-- `src/medomni/pipeline/construct/build/`: Build
+- `benchmarks/medomni-bench/build/`: Build
 - your workspace: the built atom tasks and the cache
 
 ## Where next

@@ -1,12 +1,12 @@
 # Tasks
 
-The task template, the built files, the config hash, and the benchmarks and their task sets. Templates and cohorts are the input of MedOmni's builder, `medomni-v1`; the built files and task sets are Core contracts that Bench reads. [Tasks](../learn/studio/tasks.md) explains how they fit together.
+The task template, the built files, the config hash, and the benchmarks and their task sets. Templates and cohorts are the input of MedOmni's builder, `medomni-v1`; the built files and task sets are contracts that the evaluate stage reads. [Tasks](../learn/studio/tasks.md) explains how they fit together.
 
 Format: task template, `src/medomni/pipeline/construct/schemas/task-template.schema.json`, read by `medomni-v1`. The cohort fields are in [Recipes](recipes.md#cohort-file).
 
 ## Available tasks
 
-One folder per template in `datasets/<dataset>/tasks/`, with its cohorts.
+One folder per template in `benchmarks/medomni-bench/questions/<dataset>/tasks/`, with its cohorts.
 
 - 30 templates on credentialed data: 15 on AI-READI, 9 on MIMIC-IV, 6 on BDSP
 - 5 templates on VitalDB, on open data
@@ -14,7 +14,7 @@ One folder per template in `datasets/<dataset>/tasks/`, with its cohorts.
 
 ## Task template
 
-`datasets/<dataset>/tasks/<template>/template.yaml`
+`benchmarks/medomni-bench/questions/<dataset>/tasks/<template>/template.yaml`, or `datasets/<dataset>/tasks/<template>/template.yaml` in a dataset package of your own
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -39,7 +39,7 @@ medomni studio task check <template>@<cohort>
 
 ## Built files
 
-Build writes each task's content once, then renders it into atom tasks under each arm. The files Bench reads are the [built-task contract](../learn/core/built-tasks.md#the-files); `record.json` is `medomni-v1`'s own.
+Build writes each task's content once, then renders it into atom tasks under each arm. The files the evaluate stage reads are the [built-task contract](../learn/core/built-tasks.md#the-files); `record.json` is `medomni-v1`'s own.
 
 The content is in `atomtasks/_content/<template>@<cohort>/`, such as `atomtasks/_content/mimic-iv_ckd-staging@n20/`:
 

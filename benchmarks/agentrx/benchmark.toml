@@ -16,4 +16,4 @@ tasks = 200
 [[data]]
 name = "agentrx-made-up"
 version = "1"
-get = "Nothing to get: cases.py invents the stays. The real set needs MIMIC-IV-Note 2.2, which is not on this machine, and the authors' dataset creator drops every stay with no discharge note."
+get = "Nothing to download: `python datasets/agentrx-made-up/make.py <folder>` invents the stays. The real set needs MIMIC-IV-Note 2.2, which is not on this machine, and the authors' dataset creator drops every stay with no discharge note."

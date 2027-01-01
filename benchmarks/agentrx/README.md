@@ -30,3 +30,5 @@ There is no score for a single patient; the benchmark's score is AUROC over the 
 Its 200 tasks are the same, file for file, as the version of protocol 1: 2,400 files, none different. It passes the
 eight rules since 31 December 2026, when the invented stays moved out of the builder into `datasets/agentrx-made-up`.
 Before that the rules stopped it, because a recipe that still gives tasks without data holds the data itself.
+On 1 January 2027 the four fixed agents ran on all 200 in Docker: the right answers reach an AUROC of 1 and the wrong
+ones 0. No answer and a malformed one get no score. No agent with a model has been run on it.

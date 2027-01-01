@@ -56,6 +56,11 @@ def find(kind: str, name: str) -> Path | None:
     return found[0] if found else None
 
 
+def roots() -> list[Path]:
+    """Every folder that holds `benchmarks/`: your private one, then the repository."""
+    return [*_private(), *_hub()]
+
+
 def _hub() -> list[Path]:
     from medomni.pipeline import plugins
 

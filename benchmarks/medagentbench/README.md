@@ -23,4 +23,7 @@ An agent that only answers `[]` gets credit on some tasks, because the authors' 
 
 ## How it was tested
 
-Its 10 tasks of the `small` set are the same, file for file, as the version of protocol 1, and they pass the eight rules. No agent has been run on it since the move.
+Its 10 tasks of the `small` set are the same, file for file, as the version of protocol 1, and they pass the eight rules. On 1 January 2027 the four fixed agents
+ran on them in Docker: the right answer scores 100, no answer and a wrong one 0, and a malformed one 10. That is one
+task of ten, where the authors count only that nothing was ordered and do not read the answer. No agent with a model
+has been run on it.

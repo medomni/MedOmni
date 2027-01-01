@@ -31,4 +31,6 @@ which is why `made-up` exists.
 
 Its 4 tasks of the `made-up` set are the same, file for file, as the version of protocol 1, and they pass the eight
 rules. The `full` set needs MIMIC-IV, MIMIC-IV-Note and MIMIC-IV-ED through the authors' own build step, which has not
-been run on this machine. No agent has been run on it since the move.
+been run on this machine. On 1 January 2027 the four fixed agents
+ran on them in Docker: the right answer scores 100, and no answer, a wrong one and a malformed one score 0. No agent
+with a model has been run on it.

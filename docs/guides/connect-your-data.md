@@ -30,6 +30,19 @@ For benchmark designers who build or rebuild tasks on a real dataset. Every data
     | BDSP | BDSP's S3 access point | The index tables, then each source-population patient's latest night. About 349 listed scoring files are not on the server, because those nights were never scored, so a missing scoring file is expected. |
     | VitalDB | VitalDB's open API, `api.vitaldb.net` | The clinical, lab and track tables, then each case's `.vital` file. The package uses the API's file names, which differ from those of VitalDB's copy on PhysioNet. |
 
+    For VitalDB, these commands do both steps. Run them in the folder of your copy. It holds 6,388 cases and takes about 102 GB. If the download stops, run the last command again: it skips the cases you have.
+
+    ```bash
+    curl -f --compressed https://api.vitaldb.net/cases -o clinical_info.csv
+    curl -f --compressed https://api.vitaldb.net/labs -o labs.csv
+    curl -f --compressed https://api.vitaldb.net/trks -o track_list.csv
+    medomni studio download-list vitaldb --out .
+    mkdir -p cases
+    grep '\.vital' vitaldb.txt | cut -f1,2 | while read -r url path; do
+      [ -s "$path" ] || { curl -fsS --retry 3 "$url" -o "$path.part" && mv "$path.part" "$path"; }
+    done
+    ```
+
 3. Check your copy against the dataset package, without loading it: the version, the files the package lists, the columns the readers need, and that every raw value a label reads is classified.
 
     ```bash

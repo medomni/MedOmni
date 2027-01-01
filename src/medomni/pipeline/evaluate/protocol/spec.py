@@ -134,6 +134,8 @@ class Built(Contract):
     tasks_sha256: Sha256  # over every file of every task, so two builds can be compared
     judge: Judge | None = None
     judge_host: str = ""  # the address the tests were built to reach
+    recipe: str = ""  # the hash of the recipe, for a benchmark in the Core's form
+    dummy: bool = False  # built from a dummy copy
 
 
 class Judged(Contract):
@@ -153,14 +155,15 @@ class Run(Contract):
     harbor: NonEmpty
     tasks_sha256: Sha256  # the built tasks it ran on
     judge: Judged | None = None
+    arm: Slug | None = None  # the arm it ran, on a set that has arms
 
 
 class Result(Contract):
     """One line of `results.jsonl`: how one atom task ended. `failed` is our failure, never the agent's."""
 
     task: NonEmpty
-    template: Slug
-    case: Slug
+    template: Slug | None = None  # only a set built from an adapter has these two
+    case: Slug | None = None
     status: Literal["graded", "out_of_time", "failed"]
     why: str = ""
     rewards: dict[str, float] | None = None
@@ -171,7 +174,7 @@ class OfficialScore(Contract):
     """What an adapter's `score.py` writes: the authors' score, and the parts of it they also report."""
 
     value: float | None  # None when the authors' measure has no value for these answers
-    parts: dict[str, float] = {}
+    parts: dict[str, float | None] = {}
     undefined: str = ""  # why it has none, such as an AUROC with no positive case
 
     @model_validator(mode="after")
@@ -244,13 +247,16 @@ class Score(Contract):
     value: float | None  # None when there is no score; then exactly one of the next two says why
     refused: str = ""  # our side failed
     undefined: str = ""  # the authors' measure has no value for these answers
-    parts: dict[str, float] = {}
+    parts: dict[str, float | None] = {}
     tasks: int
     adapter: Version
     medomni: NonEmpty
     harbor: NonEmpty
     data: dict[Slug, NonEmpty] = {}
     tasks_sha256: Sha256
+    recipe: str = ""  # with tasks_sha256, the fingerprint: two labs with the same two hashes can compare scores
+    dummy: bool = False  # on a dummy copy, so the score says nothing about the agent
+    arm: Slug | None = None
     judge: Judged | None = None
 
     @model_validator(mode="after")
@@ -288,6 +294,10 @@ class BuiltFolder(_Folder):
     @property
     def cases(self) -> Path: return self.root / "cases.jsonl"
     @property
+    def tasks_file(self) -> Path: return self.root / "tasks.jsonl"  # the Core's form: each task as the scorer gets it
+    @property
+    def recipe(self) -> Path: return self.root / "recipe"  # the Core's form: the recipe that built these tasks
+    @property
     def files(self) -> Path: return self.root / "files"  # only while building: each case's files move into its task
     @property
     def tasks(self) -> Path: return self.root / "tasks"
@@ -297,6 +307,10 @@ class BuiltFolder(_Folder):
     def score(self) -> Path: return self.root / "score"  # score.py, and any truth cases.py puts beside them
     @property
     def parity(self) -> Path: return self.root / "parity.json"
+
+    def folders(self, arm: str | None = None) -> list[Path]:
+        """The task folders of one arm, or of a set without arms."""
+        return sorted((self.tasks / arm if arm else self.tasks).iterdir())
 
 
 class RunFolder(_Folder):

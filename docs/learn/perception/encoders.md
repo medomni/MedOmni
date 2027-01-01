@@ -21,9 +21,9 @@ tools/perception/encoders/<family>/<encoder>/
     └── PROVENANCE.md   written by medomni dev studio testdata
 ```
 
-The runtime in `src/medomni/tools/perception/runtime/` is built into every image. It declares the encoder interface, `load` and `encode`, and serves it through the container API. It reads each family's files with one decoder per family, and uses Core's families module for aliases, labels and format checks.
+The runtime in `src/medomni/tools/perception/runtime/` is built into every image. It declares the encoder interface, `load` and `encode`, and serves it through the container API. It reads each family's files with one decoder per family, and uses the Pipeline's families module for aliases, labels and format checks.
 
-An encoder author writes only `load` and `encode`; the check fails an adapter that does not implement them. Everything else is shared by every encoder: asset preparation from `assets.json`, which the image build runs (five encoders instead fetch their weights with their own `fetch_assets.py` during the build); the encoder tests in `tests/perception/`; and two [Studio](../studio/overview.md) tools, `medomni studio encoder-demo` and `medomni dev studio testdata`.
+An encoder author writes only `load` and `encode`; the check fails an adapter that does not implement them. Everything else is shared by every encoder: asset preparation from `assets.json`, which the image build runs (five encoders instead fetch their weights with their own `fetch_assets.py` during the build); the encoder tests in `tests/perception/`; and two [construct](../studio/overview.md) tools, `medomni studio encoder-demo` and `medomni dev studio testdata`.
 
 ## Model card
 
@@ -61,7 +61,7 @@ Stages 5 and 6 run the encoder's tests in `tests/perception/`. `--freeze` record
 ## Images
 
 - One image per encoder, built on your machine by `medomni dev perception check`, tagged `ghcr.io/medomni/<encoder>:dev`. MedOmni doesn't publish encoder images yet, so `medomni perception pull` has nothing to pull.
-- In a Bench run, the perception service starts only the image `tools/perception/deployed.yaml` records for an encoder, by content id. Record your build with `--record`, then build the service image, which carries the record.
+- In a run, the perception service starts only the image `tools/perception/deployed.yaml` records for an encoder, by content id. Record your build with `--record`, then build the service image, which carries the record.
 - Users run images; they never install encoder code.
 - Licenses differ; the [Encoders reference](../../reference/encoders.md) lists each one.
 

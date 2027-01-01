@@ -26,7 +26,7 @@ Scoring all atom tasks together, after all their runs finish, means no run sees 
 
 ## Metrics
 
-Each target in a template names its metric, a name registered in `medomni.metrics`. Bench registers three:
+Each target in a template names its metric, a name registered in `medomni.metrics`. MedOmni registers three:
 
 - `auc`: binary targets
 - `qwk`: ordinal targets
@@ -36,7 +36,7 @@ Each score record holds the scorer version, a hash of the metric code. Running `
 
 ## Behaviour metrics
 
-On an arm with the perception service, Bench measures how far the agent took each encoder answer, at three levels:
+On an arm with the perception service, MedOmni measures how far the agent took each encoder answer, at three levels:
 
 - **called**: the call is in the perception service's call log
 - **surfaced**: a value from the answer appears in the agent's terminal output after the call
@@ -72,5 +72,5 @@ A task that fails either has broken answers or scoring, such as an answer for no
 
 ## Where next
 
-- [Test your agent](../../guides/test-your-agent.md#results-file): the results file fields.
+- [Test your agent](../../guides/test-your-agent.md#the-results-file): the results file fields.
 - [Tasks](../studio/tasks.md): where the metrics and answers come from.

@@ -85,6 +85,7 @@ family-samples = "medomni.pipeline.construct.assets.family_samples:FamilySamples
 # Task builders (R-142): MedOmni's v1 builder
 [project.entry-points."medomni.builders"]
 medomni-v1 = "medomni.pipeline.construct.build:builder"
+recipe = "medomni.pipeline.construct.recipes:Recipes"  # builds a benchmark in the Core's form
 
 # The arms' build side for MedOmni's v1 builder, named <builder>:<arm> (R-143, R-144)
 [project.entry-points."medomni.arm_builds"]

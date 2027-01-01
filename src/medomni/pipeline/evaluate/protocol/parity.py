@@ -12,14 +12,36 @@ from pathlib import Path
 from medomni import __version__
 from medomni.pipeline import workspace
 from medomni.pipeline.contracts.base import load
-from medomni.pipeline.evaluate.protocol.spec import Built, Compared, Parity, write_json
+from medomni.pipeline.hashing import sha256_file
+from medomni.pipeline.evaluate.protocol.spec import Built, BuiltFolder, Compared, Parity, write_json
 
-from . import ProtocolError, adapter, built, start
-from .build import resolve, view_of
+from . import ProtocolError, adapter, built, has_adapter, recipes, split, start
+from .build import from_adapter, resolve, view_of
 
 RULES = Path(__file__).with_name("parity_rules.py")
 CHECKS = {"questions": "same questions", "answer_key": "same answer key", "task_scores": "same scores, tasks",
           "benchmark_score": "same scores, benchmark"}  # two levels of one check
+
+
+def _as_its_adapter(ref: str, task_set: BuiltFolder, ws, stream) -> BuiltFolder:
+    """The comparison with the authors reads the set as its adapter builds it. So that set is built too, and must hold the
+    same tasks as yours, file for file. The solutions may differ: no agent sees them and no score reads them."""
+    if not has_adapter(ref):
+        raise ProtocolError(f"{ref}: nothing says how to compare it with an authors' version")
+    if not task_set.card.is_file():
+        raise ProtocolError(f"{ref} is not built yet: medomni bench build --set {ref}")
+    benchmark, set_name = split(ref)
+    theirs = BuiltFolder(task_set.root.parents[1] / ".adapters" / benchmark / set_name)
+    from_adapter(ref, theirs, ws, stream)
+    mine, other = _files(task_set.tasks), _files(theirs.tasks)
+    different = sorted(f for f in mine.keys() | other.keys() if mine.get(f) != other.get(f))
+    if different:
+        raise ProtocolError(f"{ref}: {len(different)} files differ from its adapter's tasks, such as {different[0]}, so the comparison would not be about your tasks")
+    return theirs
+
+
+def _files(tasks: Path) -> dict[str, str]:
+    return {f.relative_to(tasks).as_posix(): sha256_file(f) for f in tasks.rglob("*") if f.is_file() and f.relative_to(tasks).parts[1] != "solution"}
 
 
 def parity(ref: str, ws=None, stream=None) -> int:
@@ -27,8 +49,10 @@ def parity(ref: str, ws=None, stream=None) -> int:
     stream = stream or sys.stdout
     os.umask(0o077)
     ws = ws or workspace.load()
-    card, folder, set_name = adapter(ref)
     task_set = built(ws, ref)
+    if recipes.find(ref) is not None:
+        task_set = _as_its_adapter(ref, task_set, ws, stream)
+    card, folder, set_name = adapter(ref)
     if not task_set.card.is_file():
         raise ProtocolError(f"{ref} is not built yet: medomni bench build --set {ref}")
     made = load(task_set.card, Built)

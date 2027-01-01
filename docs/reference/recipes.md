@@ -1,6 +1,8 @@
-# Recipes
+# MedOmni-Bench recipe files
 
-The fields of a cohort file, a label library and an evidence file, the shared codes, and two worked examples. The recipe format is the input of MedOmni's builder, `medomni-v1`. [Recipes](../learn/studio/recipes.md) explains how the parts fit.
+The fields of a cohort file, a label library and an evidence file, the shared codes, and two worked examples. They are the input of MedOmni-Bench's builder, `medomni-v1`. [How MedOmni-Bench constructs its tasks](../learn/studio/recipes.md) explains how the parts fit. For the form of any benchmark's recipe, see [Benchmark protocol](../learn/core/protocol.md).
+
+MedOmni-Bench keeps these files in `benchmarks/medomni-bench/questions/<dataset>/`. A dataset package of your own holds them itself, in `datasets/<dataset>/`. The paths below start from either folder.
 
 Format: recipe, in `src/medomni/pipeline/construct/schemas/`: `recipe.schema.json` (cohort), `recipe-tests.schema.json` (test patients), `recipe-labels.schema.json` and `recipe-evidence.schema.json`.
 
@@ -17,7 +19,7 @@ Windows are written relative to the prediction time or an event:
 
 ## Cohort file
 
-`datasets/<dataset>/tasks/<template>/cohorts/<cohort>.yaml`
+`tasks/<template>/cohorts/<cohort>.yaml`
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -44,7 +46,7 @@ Test patients: `cohorts/<cohort>.tests.yaml`, a list of patients, each with `eve
 
 ## Label library
 
-`datasets/<dataset>/labels.yaml`: one entry per label, named `<dataset>:<label>` in templates.
+`labels.yaml`: one entry per label, named `<dataset>:<label>` in templates.
 
 | Field | Meaning |
 |---|---|
@@ -68,7 +70,7 @@ Named definitions are in the package's `dataset.yaml`, under `definitions`, each
 
 ## Evidence file
 
-`datasets/<dataset>/evidence.yaml`: `tables`, `static`, `files`, `views` and `reading_note`.
+`evidence.yaml`: `tables`, `static`, `files`, `views` and `reading_note`.
 
 Per table:
 

@@ -1,16 +1,20 @@
-# Studio
+# Construct
 
-Studio is the project that makes and builds tasks: surveying datasets, proposing and reviewing tasks, previewing cohorts, building them with MedOmni's task builder, auditing, and reporting results. Bench and Perception hold only what runs, scores and serves.
+Construct is the first stage of the [Pipeline](../architecture.md). It turns a recipe and your data into tasks, and checks them. This page covers the tools MedOmni-Bench is made with: surveying datasets, proposing and reviewing tasks, previewing cohorts, building, auditing and reporting. Any benchmark with templates and cohorts can use them.
+
+In 0.3 this part was called Studio. Its commands keep that name: `medomni studio`.
+
+For a benchmark built in another way, see [Write a benchmark](../../guides/write-a-benchmark.md).
 
 ```text
-survey ──▶ propose ──▶ review and sign-off ──▶ frozen template + cohorts ──Build──▶ built tasks ──▶ Bench
+survey ──▶ propose ──▶ review and sign-off ──▶ frozen template + cohorts ──Build──▶ built tasks ──▶ Evaluate
                                                        preview on your copy ─┘
 results ──▶ report, audit
 ```
 
 ## Build
 
-Studio holds MedOmni's task builder, `medomni-v1`, with its inputs: the [dataset packages](datasets.md), the [task templates and cohorts](tasks.md) and their [recipes](recipes.md). [Build](build.md) runs them into [built tasks](../core/built-tasks.md), the files Bench reads.
+MedOmni-Bench's task builder is `medomni-v1`. It reads the [dataset packages](datasets.md), the [task templates and cohorts](tasks.md) and their [label and evidence rules](recipes.md). [Build](build.md) turns them into [built tasks](../core/built-tasks.md), the files the evaluate stage reads.
 
 ```bash
 medomni studio data new my-dataset                     # a dataset package to fill in
@@ -20,17 +24,17 @@ medomni studio task build --set medomni-bench/v1       # build a published set, 
 medomni studio task check --set medomni-bench/v1       # the correctness checks on what was built
 ```
 
-## The line between Studio and the other projects
+## The line between construct and evaluate
 
-With Studio removed, anyone can still run an agent on a built task set, score it and serve the encoders, with the same results. Anything that test does not need belongs in Studio.
+With construct removed, anyone can still run an agent on a built task set, score it and serve the encoders, with the same results. Anything that test does not need belongs in construct.
 
-- Studio may import Core, Bench and Perception. Nothing imports Studio.
-- Studio writes to your workspace, or to its own content folder by pull request. Bench reads what Studio builds only through the [built-task](../core/built-tasks.md) contract, so it runs a task from any builder the same way.
+- Construct may import the Core, evaluate and Perception. Nothing imports construct: evaluate reaches a builder by its registered name.
+- Construct writes to your workspace, or to the repository by pull request. Evaluate reads what construct builds only through the [built-task](../core/built-tasks.md) contract, so it runs a task from any builder the same way.
 - Patient-level outputs, such as survey counts per patient or review sheets with records, stay in your workspace. Proposals and forms hold no patient data.
 
 ## Tool kinds
 
-Every Studio tool is one of six kinds. Each kind has one interface, so a new tool of that kind works with the same commands.
+Every tool is one of six kinds. Each kind has one interface, so a new tool of that kind works with the same commands.
 
 | Kind | Does | Tools |
 |---|---|---|
@@ -48,7 +52,7 @@ A task proposal moves through four states, recorded in its file:
 1. **draft:** written from the intake form
 2. **under review:** reviewers fill in the review form
 3. **signed off:** a named clinician and a MedOmni maintainer sign, with the date
-4. **frozen:** turned into a task template and cohorts, and opened as a pull request to `datasets/`
+4. **frozen:** turned into a task template and cohorts, and opened as a pull request to `benchmarks/medomni-bench/`
 
 A change to a frozen template is a new proposal, and raises the [version](tasks.md#version) of each of its cohorts.
 
@@ -86,14 +90,15 @@ A tool is a Python class of one kind, registered in the `medomni.tools` entry-po
 
 ## Where it lives
 
-- `src/medomni/pipeline/construct/build/`: the `medomni-v1` builder
+- `benchmarks/medomni-bench/build/`: the `medomni-v1` builder
 - `src/medomni/pipeline/construct/`: one subpackage per kind: `survey/`, `propose/`, `review/` (with the audit), `preview/`, `assets/`, `report/`
-- `datasets/`: content people write and review: the dataset packages, templates and cohorts
+- `datasets/`: the dataset packages
+- `benchmarks/medomni-bench/questions/`: the templates, cohorts, label and evidence rules
 - your workspace: everything the tools write
 
 ## Where next
 
 - [Audit](audit.md): the review kind's audit.
-- [Recipes](recipes.md): what `preview` runs.
+- [How MedOmni-Bench constructs its tasks](recipes.md): what `preview` runs.
 - [Build](build.md#make-and-build): where a frozen template goes next.
-- [Built tasks](../core/built-tasks.md): what Build writes for Bench.
+- [Built tasks](../core/built-tasks.md): what Build writes for the evaluate stage.

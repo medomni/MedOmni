@@ -1,6 +1,6 @@
 # Families
 
-A family is a declared input format, such as `ecg-12lead-500hz-mv`: a 12-lead ECG at 500 Hz in millivolts. Datasets supply files in a family; encoders read one family. The family is where Bench and Perception meet.
+A family is a declared input format, such as `ecg-12lead-500hz-mv`: a 12-lead ECG at 500 Hz in millivolts. Datasets supply files in a family; encoders read one family. The family is where tasks and encoders meet.
 
 ```text
 dataset ──event table──▶ FILE//F rows ──▶ encoders that read F
@@ -38,7 +38,7 @@ A new family is added by the MedOmni team. Family files are content; only their 
 Some datasets store recordings in a format no family accepts, such as BDSP's HDF5 files or VitalDB's `.vital` files. A family converter turns a file in one raw format into a file of one family. It may serve several families, one conversion each, and a family can have several converters.
 
 - Each recording is converted once and kept in the [cache](cache.md), under a key that covers the source file's quick identity (its size and its first and last MiB), the family, the converter's version, and the parts of the family's declaration and aliases the conversion reads: channels, roles and channel prefixes. A change to any of them converts again. A change to a family's rate, units, type or range does not.
-- Core holds the converter interface. A converter for one dataset's raw format lives in that dataset package and is declared in its `dataset.yaml`; one for a format many datasets share registers in `medomni.converters`.
+- The Pipeline holds the converter interface. A converter for one dataset's raw format lives in that dataset package and is declared in its `dataset.yaml`; one for a format many datasets share registers in `medomni.converters`.
 - BDSP's `h5-to-edf` converter turns a night into one family's EDF.
 - VitalDB's `vital-to-wfdb` converter reads a VitalDB `.vital` case with the `vitaldb` package. It writes WFDB for arterial pressure and central venous pressure, and EDF for ECG lead II (in µV), the pleth and capnography, the families whose first format is EDF. Each track is resampled to its family's rate, and the recording is cut at the end of the operation. The EDF files start at 2000-01-01 00:00:00, the start of the case.
 - A converter is deterministic: the same input gives the same bytes. It writes no wall-clock time into a file header, so a build with or without the cache gives the same files.

@@ -43,4 +43,6 @@ The authors release everything under MIT, and MedOmni ships none of the question
 
 ## How it was tested
 
-Its 20 tasks of the `small` set are the same, file for file, as the version of protocol 1, and they pass the eight rules. No agent has been run on it since the move.
+Its 20 tasks of the `small` set are the same, file for file, as the version of protocol 1, and they pass the eight rules. On 1 January 2027 the four fixed agents
+ran on them in Docker: the right answer scores 100, and no answer, a wrong one and a malformed one score 0. No agent
+with a model has been run on it.

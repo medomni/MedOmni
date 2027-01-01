@@ -106,5 +106,6 @@ Whether a task is set well: an answer the agent can see, or an unfair score. Med
 
 ## Where next
 
+- [Write a benchmark](../../guides/write-a-benchmark.md): a small one, step by step.
 - [Design principles](../principles.md): the rules behind the protocol.
 - [Architecture](../architecture.md): where each part lives.

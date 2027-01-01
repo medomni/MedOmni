@@ -1,4 +1,4 @@
-# Recipes
+# How MedOmni-Bench constructs its tasks
 
 A recipe says what Build, MedOmni's `medomni-v1` builder, takes from a dataset. The recipe format is this builder's own; another builder can read other inputs. One format covers all of it:
 
@@ -13,8 +13,10 @@ Each part is a set of queries over the dataset's [event table](datasets.md#event
 | Part | File | Written by |
 |---|---|---|
 | Cohort | `cohorts/<cohort>.yaml`, next to its template | The task's authors |
-| Labels | `labels.yaml`, in the dataset package | The dataset's maintainers |
-| Evidence | `evidence.yaml`, in the dataset package | The dataset's maintainers |
+| Labels | `labels.yaml`, one per dataset | The dataset's maintainers |
+| Evidence | `evidence.yaml`, one per dataset | The dataset's maintainers |
+
+MedOmni-Bench keeps all three in `benchmarks/medomni-bench/questions/<dataset>/`. A dataset package of your own may hold them itself.
 
 A template's targets name labels from the library, such as `mimic-iv:ckd-kdigo`. Templates on one dataset share its labels and its evidence rules.
 
@@ -34,7 +36,7 @@ A patient is in the source population when `sha256(salt|patient id)`, read as a 
 
 - The rule needs no list of ids, so it can be published.
 - Source populations nest: the patients at 1% are all in the 5% source population.
-- For a dataset whose files are downloaded only for the source population, such as BDSP's nights or MIMIC-IV's images and recordings, the rule runs on the dataset's index tables first, and [Studio](overview.md) lists the files to download.
+- For a dataset whose files are downloaded only for the source population, such as BDSP's nights or MIMIC-IV's images and recordings, the rule runs on the dataset's index tables first, and [`medomni studio download-list`](overview.md#commands) lists the files to download.
 
 ### Cohort selection
 
@@ -86,13 +88,13 @@ Two more parts of the evidence rules shape what the agent reads:
 
 ## Where it lives
 
-- `src/medomni/pipeline/construct/build/contracts/`, `recipes.py`, `labels.py`, `evidence.py`: the recipe format, its validator and the engine that runs it
+- `contracts/`, `recipes.py`, `labels.py` and `evidence.py` in `benchmarks/medomni-bench/build/`: the recipe format, its validator and the engine that runs it
 - `src/medomni/pipeline/construct/schemas/`: the format's JSON Schemas
-- `datasets/<dataset>/labels.yaml` and `evidence.yaml`
-- `datasets/<dataset>/tasks/<template>/cohorts/`: the cohorts and their test patients
+- `benchmarks/medomni-bench/questions/<dataset>/`: `labels.yaml` and `evidence.yaml`
+- `benchmarks/medomni-bench/questions/<dataset>/tasks/<template>/cohorts/`: the cohorts and their test patients
 
 ## Where next
 
 - [Recipes reference](../../reference/recipes.md): every field, the shared codes, and two worked examples.
 - [Build](build.md): how a recipe runs.
-- [Studio](overview.md): preview a recipe's counts on your copy before you build.
+- [Construct](overview.md): preview a recipe's counts on your copy before you build.

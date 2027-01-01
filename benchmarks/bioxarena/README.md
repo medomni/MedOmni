@@ -17,4 +17,6 @@ split. One job is one atom task.
 
 ## How it was tested
 
-Its 3 tasks are the same, file for file, as the version of protocol 1, and they pass the eight rules. No agent has been run on it since the move.
+Its 3 tasks are the same, file for file, as the version of protocol 1, and they pass the eight rules. On 1 January 2027 the four fixed agents
+ran on them in Docker: the right answer scores 100, and no answer, a wrong one and a malformed one score 0. No agent
+with a model has been run on it.

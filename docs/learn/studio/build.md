@@ -1,6 +1,6 @@
 # Build
 
-Build is MedOmni's task builder, `medomni-v1`, in Studio. It turns a task template, a cohort and your copy of a dataset into [built tasks](../core/built-tasks.md), which Bench runs and scores. It runs the same way on every machine, and the same inputs give the same atom tasks, byte for byte.
+Build is MedOmni-Bench's task builder, `medomni-v1`. It turns a task template, a cohort and your copy of a dataset into [built tasks](../core/built-tasks.md), which the evaluate stage runs and scores. It runs the same way on every machine, and the same inputs give the same atom tasks, byte for byte.
 
 ```text
 template + cohort + your copy ──Build──▶ content + step counts ──▶ atom tasks per arm + config hash
@@ -12,7 +12,7 @@ template + cohort + your copy ──Build──▶ content + step counts ──�
 
 | | Make | Build |
 |---|---|---|
-| Part of [Studio](overview.md) | Survey, proposals, review | The `medomni-v1` builder |
+| Part of [construct](overview.md) | Survey, proposals, review | The `medomni-v1` builder |
 | Who | People: dataset survey, clinician input, review | No one: it runs alone |
 | Ends in | A frozen task template and its cohorts | Atom tasks and their config hashes |
 | Same result every time | No | Yes |
@@ -49,7 +49,7 @@ Build stops, and names the step, when the recipe needs a kind of time the datase
 
 ## Correctness checks
 
-Build runs `medomni studio task check` on what it builds and writes no task that fails a check. It stops and names the check and the target or patient. The content checks read the recipe and the source data, so they are this builder's own. The atom task checks are Core's [checks on built tasks](../core/built-tasks.md#checks-on-any-built-task), which Bench runs again before every run.
+Build runs `medomni studio task check` on what it builds and writes no task that fails a check. It stops and names the check and the target or patient. The content checks read the recipe and the source data, so they are this builder's own. The atom task checks are the shared [checks on built tasks](../core/built-tasks.md#checks-on-any-built-task), which run again before every run.
 
 **Content checks**, after the content step:
 
@@ -59,7 +59,7 @@ Build runs `medomni studio task check` on what it builds and writes no task that
 - **Enough patients:** each target cohort selection balances on (`select.by`) has at least 5 selected patients in each class, or at least 2 distinct values if it is numeric. Any other target that falls short is marked in the content and left out of scoring.
 - **Answers that vary:** a target's answers over the source population are not all the same. If they are, the whole task is refused, and its cohort or target must change.
 
-**Atom task checks**, after rendering: Core's checks on built tasks, such as no answers in an atom task, no image after the prediction time, complete recordings and a closed network. For a film to be checked, Build's image hook dates every film it stages.
+**Atom task checks**, after rendering: the shared checks on built tasks, such as no answers in an atom task, no image after the prediction time, complete recordings and a closed network. For a film to be checked, Build's image hook dates every film it stages.
 
 **Dataset check**, in `medomni studio data check`:
 
@@ -80,7 +80,7 @@ Build makes one evidence variant, `default`. Build refuses a pair written `<temp
 
 ## Where it lives
 
-- `src/medomni/pipeline/construct/build/`: the `medomni-v1` builder: its recipe format and engine, the steps, cohort selection, its checks, the arms' build side and the config hash
+- `benchmarks/medomni-bench/build/`: the `medomni-v1` builder: its recipe format and engine, the steps, cohort selection, its checks, the arms' build side and the config hash
 - your workspace: the cache and the built atom tasks
 
 ## Where next

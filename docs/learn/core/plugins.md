@@ -1,6 +1,6 @@
 # Plug-ins
 
-A plug-in package is an outside Python package, named `medomni-<name>`, that adds agents, datasets, tasks, benchmarks, encoders, arms, task builders, Studio tools or family converters without a pull request. Use one when the work should stay in your repository, for example tasks on data that cannot leave your institution. [Contribute](../../guides/contribute.md) compares it with a pull request.
+A plug-in package is an outside Python package, named `medomni-<name>`, that adds agents, datasets, tasks, benchmarks, encoders, arms, task builders, construct tools or family converters without a pull request. Use one when the work should stay in your repository, for example tasks on data that cannot leave your institution. [Contribute](../../guides/contribute.md) compares it with a pull request.
 
 ## Content folder
 
@@ -18,6 +18,8 @@ medomni_myname/content/
 
 - The package registers the folder with one entry point, in the `medomni.plugins` group.
 - MedOmni reads the repository first, then each plug-in folder, with the same loader. A piece in a plug-in folder works as it would in the repository.
+- `medomni studio data new` and `medomni studio task new` write into this folder when you run them inside it. They need no clone.
+- A task on a built-in dataset goes in `datasets/<dataset>/tasks/<template>/`, with no dataset package beside it. It uses that dataset's labels.
 - Moving a piece between a plug-in and the repository is a folder copy.
 - A folder laid out for 0.3, with `bench/`, `studio/` and `perception/` at the top, still loads.
 
@@ -28,7 +30,7 @@ A package with a dataset, a task and a converter lists two entry points in its o
 ```toml
 [project]
 name = "medomni-myname"
-dependencies = ["medomni>=0.3,<0.4"]
+dependencies = ["medomni>=0.4,<0.5"]
 
 [project.entry-points."medomni.plugins"]
 myname = "medomni_myname:content"
@@ -37,7 +39,7 @@ myname = "medomni_myname:content"
 my-format = "medomni_myname.converters:MyFormat"
 ```
 
-After `pip install medomni-myname`, its dataset and task appear in Studio's commands.
+After `pip install medomni-myname`, its dataset and task appear in the `medomni studio` commands.
 
 Install the package as a wheel or in editable mode. Zip installs are not supported: they give no real folder, so hooks cannot load.
 
@@ -64,11 +66,12 @@ It reads every installed piece, checks it, and lists each package with what it a
 | A dataset | `medomni studio data new` | `medomni studio data check` |
 | A task | `medomni studio task new` | `medomni studio task check` |
 | An encoder | `medomni dev perception new` | `medomni dev perception check` |
-| A benchmark | A card and its task sets in `benchmarks/<benchmark>/` | `medomni studio task check --set <benchmark>/<set>` |
+| A benchmark | [Write a benchmark](../../guides/write-a-benchmark.md), in `benchmarks/<benchmark>/` | `medomni bench check --set <benchmark>/<set>` |
+| A benchmark of templates and cohorts | A card and its task sets in `benchmarks/<benchmark>/` | `medomni studio task check --set <benchmark>/<set>` |
 | An arm | [Arms](../bench/runs.md#arms) | `medomni studio task build --set <benchmark>/<set>`, on a set that lists it |
 | A task builder | [Write your own builder](built-tasks.md#write-your-own-builder) | `medomni bench run --set <benchmark>/<set>`, on what it builds |
 | A cache backend | [Backends](cache.md#backends) | `medomni cache build <dataset>` |
-| A Studio tool | Its kind's interface | `medomni dev studio check` |
+| A construct tool | Its kind's interface | `medomni dev studio check` |
 
 A package cannot add a metric or a runner yet, or give the agent tools beyond the perception service.
 
@@ -110,18 +113,18 @@ Pieces that are Python code register one entry point each, in the group for thei
 |---|---|---|
 | `medomni.commands` | A top-level command | The `medomni` command |
 | `medomni.checks` | Checks for the testing kit | [The testing kit](#the-testing-kit) |
-| `medomni.content` | A content kind: a folder pattern and its contract | Core's loader and `medomni dev contracts check` |
-| `medomni.converters` | A [family converter](families.md#family-converters) for a format several datasets share | Core's cache, for a builder |
-| `medomni.builders` | A [task builder](built-tasks.md#write-your-own-builder) | Studio |
-| `medomni.caches` | A [cache backend](cache.md#backends) | Core's cache |
-| `medomni.services` | A service a run starts beside the agent, such as Perception's perception service | Bench's agent runner |
-| `medomni.arms` | An [arm](../bench/runs.md#arms) by name, and what the run attaches | Bench's agent runner |
+| `medomni.content` | A content kind: a folder pattern and its contract | The loader and `medomni dev contracts check` |
+| `medomni.converters` | A [family converter](families.md#family-converters) for a format several datasets share | The cache, for a builder |
+| `medomni.builders` | A [task builder](built-tasks.md#write-your-own-builder) | Construct |
+| `medomni.caches` | A [cache backend](cache.md#backends) | The cache |
+| `medomni.services` | A service a run starts beside the agent, such as Perception's perception service | The agent runner |
+| `medomni.arms` | An [arm](../bench/runs.md#arms) by name, and what the run attaches | The agent runner |
 | `medomni.arm_builds` | An arm's build side for one builder, named `<builder>:<arm>` | That builder |
-| `medomni.tools` | A Studio tool of one kind | Studio |
-| `medomni.runners` | The runner for one kind of intelligence | Bench |
-| `medomni.metrics` | A metric a target may name | Bench's scorer |
+| `medomni.tools` | A construct tool of one kind | Construct |
+| `medomni.runners` | The runner for one kind of intelligence | Evaluate |
+| `medomni.metrics` | A metric a target may name | The scorer |
 
-- Bench, Perception and Studio register their own pieces in the same groups, such as Bench's four built-in arms and Studio's builder, `medomni-v1`.
+- MedOmni registers its own pieces in the same groups, such as the four built-in arms and the builder `medomni-v1`.
 - `medomni.runners` and `medomni.metrics` hold only MedOmni's own pieces for now: the agent runner, and `auc`, `qwk` and `mae`.
 
 ### How MedOmni loads them

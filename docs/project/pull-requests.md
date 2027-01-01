@@ -18,6 +18,13 @@ The checks run either way.
 3. If users will notice the change, add a line to `CHANGELOG.md`.
 4. Run the checks on your machine.
 
+## Open one
+
+1. Fork [medomni/MedOmni](https://github.com/medomni/MedOmni) on GitHub, and clone your fork.
+2. Start your branch from the version in development, `dev/vX.Y.Z`. If there is none, start from `main`.
+3. Push your branch to your fork.
+4. Open the pull request against the branch you started from.
+
 ## Rules for every change
 
 - Never commit patient data, labels, keys or machine paths.

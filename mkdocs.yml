@@ -1,13 +1,14 @@
 site_name: MedOmni
 site_description: The infrastructure for benchmarking medical intelligence
-site_url: https://medomni.ai/
+site_url: https://medomni.ai/docs/
 repo_url: https://github.com/medomni/MedOmni
 repo_name: medomni/MedOmni
 
 theme:
   name: material
   custom_dir: docs/overrides
-  logo: assets/logo.png
+  logo: assets/logo-full.png
+  favicon: assets/logo-emblem.png
   features:
     - navigation.tabs
     - navigation.sections
@@ -18,12 +19,23 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle: {icon: material/brightness-7, name: Dark mode}
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle: {icon: material/brightness-4, name: Light mode}
 
+extra_css:
+  - stylesheets/medomni.css
+
+hooks:
+  - docs/overrides/version.py
+
 extra:
+  homepage: /  # the logo leads to the MedOmni home page
   version:
     provider: mike
 
@@ -59,12 +71,13 @@ nav:
           - Scoring: learn/bench/scoring.md
           - Use the encoders: guides/use-the-encoders.md
       - Build:
+          - Write a benchmark: guides/write-a-benchmark.md
           - Connect your data: guides/connect-your-data.md
           - Rebuild a task set: guides/rebuild-a-task-set.md
           - Add a task: guides/add-a-task.md
           - Add a dataset: guides/add-a-dataset.md
           - Tasks: learn/studio/tasks.md
-          - Recipes: learn/studio/recipes.md
+          - How MedOmni-Bench constructs its tasks: learn/studio/recipes.md
           - Datasets: learn/studio/datasets.md
       - Share:
           - Plug-ins: learn/core/plugins.md
@@ -72,7 +85,7 @@ nav:
       - Concepts: learn/concepts.md
       - Reference:
           - Tasks: reference/tasks.md
-          - Recipes: reference/recipes.md
+          - MedOmni-Bench recipe files: reference/recipes.md
           - Datasets: reference/datasets.md
           - Encoders: reference/encoders.md
           - Families: reference/families.md
@@ -98,7 +111,7 @@ nav:
               - Built tasks: learn/core/built-tasks.md
               - Families: learn/core/families.md
               - Cache: learn/core/cache.md
-          - Studio:
+          - Construct:
               - Overview: learn/studio/overview.md
               - Build: learn/studio/build.md
               - Audit: learn/studio/audit.md

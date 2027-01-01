@@ -1,6 +1,6 @@
 # Runs
 
-A run is one agent on one atom task, once. Bench runs any [built task](../core/built-tasks.md), whoever built it. The harness turns a built task set into Harbor jobs, Harbor runs each atom task in Docker, and the harness records each run and its answers in the job's run folder.
+A run is one agent on one atom task, once. Any [built task](../core/built-tasks.md) can be run, whoever built it. The harness turns a built task set into Harbor jobs, Harbor runs each atom task in Docker, and the harness records each run and its answers in the job's run folder.
 
 ```text
 agent config + built task set ──harness──▶ Harbor jobs ──▶ one run per atom task × arm × repetition
@@ -16,7 +16,7 @@ The replay agent repeats recorded runs with no model calls. MedOmni's own tests 
 
 ## Arms
 
-An arm is one way of giving the same tasks to the intelligence. Arms are compared side by side, as in a clinical trial. Bench has four:
+An arm is one way of giving the same tasks to the intelligence. Arms are compared side by side, as in a clinical trial. MedOmni-Bench has four:
 
 - `encoders`: with encoders
 - `no-perception`: without encoders
@@ -31,7 +31,7 @@ Every arm renders its own atom tasks from the same content, and each has its own
 ## Inside an atom task
 
 - The agent works in a closed-network container with the patient's files.
-- When the arm attaches it (every built-in arm except `no-perception`), the perception service runs beside it, at `http://perception:8899`. It is Perception's [gateway](../perception/gateway.md), which Bench starts and reaches only through the Gateway API. It adds:
+- When the arm attaches it (every built-in arm except `no-perception`), the perception service runs beside it, at `http://perception:8899`. It is Perception's [gateway](../perception/gateway.md), which the run starts and reaches only through the Gateway API. It adds:
     - a call budget per atom task
     - a family filter: only the families staged for that patient are listed
     - a call log, recorded with the run
@@ -48,6 +48,15 @@ Every arm renders its own atom tasks from the same content, and each has its own
 2. checks that the perception service's image is on your machine, when the arm attaches it
 
 Each call is a new run, in its own run folder. A run that stopped part-way is not resumed: run it again.
+
+## Other benchmarks in the Hub
+
+A benchmark in the form of the [Benchmark protocol](../core/protocol.md), such as `medagentsbench/small`, runs with the same command, after `medomni bench build`. What differs:
+
+- **Arms** are its own, if it has any. Each is a run of its own.
+- **The run folder** is named `<set>[--<arm>]--<agent>--<stamp>`.
+- **Tasks that failed on our side** can be run again alone: `medomni bench resume --run <run>`.
+- **The score** is the authors' own measure, from the benchmark's `score.py`.
 
 ## Run folders
 
@@ -70,14 +79,14 @@ After the checks above, `medomni bench run`:
 2. records each run: ids, the intelligence, the task version and config hash, served model, cost and errors; and, in the run's `agent` block, the arm and its variant, the encoders served (id and image digest), encoder calls and files opened
 3. reads the agent's answer from the submission path and writes one prediction record per target to the run's `predictions.jsonl`
 
-The harness is Bench's runner for agents, registered in `medomni.runners`. Every runner has the same three steps: prepare the tasks, run them, and collect the predictions and run records.
+The harness is the runner for agents, registered in `medomni.runners`. Every runner has the same three steps: prepare the tasks, run them, and collect the predictions and run records.
 
 ### Arms in code
 
 An arm is one name, with a one-line description, registered in `medomni.arms`. It has two sides:
 
 - **Build side:** what it changes in the built atom task, such as the instruction paragraph, staged files or masks. Each builder implements it for the arms it supports, and refuses any other; the definition and variant are in the task's config hash.
-- **Run side:** what the run attaches, such as the perception service and its call budget. Bench implements it.
+- **Run side:** what the run attaches, such as the perception service and its call budget. The evaluate stage implements it.
 
 A [plug-in package](../core/plugins.md) can add an arm: its run side in `medomni.arms`, and its build side for a builder in `medomni.arm_builds` as `<builder>:<arm>`, such as `medomni-v1:my-arm`. The harness reads an arm's variants from the built task's manifest. `medomni bench run --arm <arm>` picks the arms to run, and `medomni plugins` lists the arms plug-in packages add.
 

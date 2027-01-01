@@ -1,4 +1,4 @@
-"""`medomni bench run` and `check` on a set built from an adapter. The only file here that knows Harbor."""
+"""`medomni bench run` and `resume` on a set that `medomni bench build` made. The only file here that knows Harbor."""
 from __future__ import annotations
 
 import datetime as dt
@@ -20,7 +20,7 @@ from medomni.pipeline.contracts.base import load, load_lines
 from medomni.pipeline.evaluate.protocol.spec import (Built, BuiltFolder, Case, Judged, Result, Run, RunFolder,
                                                      write_json, write_lines)
 
-from . import ProtocolError, built, judge
+from . import ProtocolError, built, judge, recipes
 
 #: Agents with no model. They test the benchmark, not an agent: the right answer, no answer, a wrong one, a broken one.
 FIXED = ("oracle", "nop", "wrong", "broken")
@@ -70,8 +70,12 @@ def results(task_set: BuiltFolder, run: RunFolder) -> list[Result]:
     for trial in sorted(p for p in run.harbor.iterdir() if (p / "result.json").is_file()) if run.harbor.is_dir() else []:
         task, end = _outcome(trial)
         ended[task] = {**end, "trial": f"{run.harbor.name}/{trial.name}"}
-    rows = [Result(task=c.task, template=c.template, case=c.case, **ended.get(c.task, {"status": "failed", "why": "not run"}))
-            for c in load_lines(task_set.cases, Case)]
+    not_run = {"status": "failed", "why": "not run"}
+    if task_set.tasks_file.is_file():
+        arm = load(run.card, Run).arm
+        rows = [Result(task=t.name, **ended.get(t.name, not_run)) for t in recipes.tasks(task_set) if t.arm == arm]
+    else:
+        rows = [Result(task=c.task, template=c.template, case=c.case, **ended.get(c.task, not_run)) for c in load_lines(task_set.cases, Case)]
     write_lines(run.results, rows)
     return rows
 
@@ -90,7 +94,18 @@ def _allowed(card: Built, task_set: BuiltFolder, route: str, stream) -> Judged |
     return by
 
 
-def run(ref: str, agent_name: str, jobs: int | None = None, ws=None, stream=None) -> RunFolder:
+def run_arms(ref: str, agent_name: str, arms: list[str] | None = None, jobs: int | None = None, ws=None, stream=None) -> list[RunFolder]:
+    """One run for each arm that is asked for, or for every arm the set was built under. A set without arms gives one."""
+    ws = ws or workspace.load()
+    task_set = built(ws, ref)
+    have = recipes.arms(task_set) if task_set.tasks_file.is_file() else [None]
+    unknown = [a for a in arms or () if a not in have]
+    if unknown:
+        raise ProtocolError(f"{ref} has no arm '{unknown[0]}' (it has: {', '.join(have)})" if have != [None] else f"{ref} has no arms")
+    return [run(ref, agent_name, jobs, ws, stream, arm) for arm in dict.fromkeys(arms or have)]
+
+
+def run(ref: str, agent_name: str, jobs: int | None = None, ws=None, stream=None, arm: str | None = None) -> RunFolder:
     stream = stream or sys.stdout
     os.umask(0o077)
     ws = ws or workspace.load()
@@ -102,17 +117,18 @@ def run(ref: str, agent_name: str, jobs: int | None = None, ws=None, stream=None
     by = _allowed(card, task_set, route, stream)
     harbor, version = _harbor()
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    out = RunFolder(Path(ws.runs) / f"{ref.replace('/', '.')}--{name}--{stamp}")
+    out = RunFolder(Path(ws.runs) / f"{ref.replace('/', '.')}--{name}--{f'{arm}--' if arm else ''}{stamp}")
+    tasks = task_set.folders(arm)
     out.root.mkdir(parents=True)
-    write_json(out.card, Run(set=ref, agent=name, model=model, harbor=version, tasks_sha256=card.tasks_sha256, judge=by))
+    write_json(out.card, Run(set=ref, agent=name, model=model, harbor=version, tasks_sha256=card.tasks_sha256, judge=by, arm=arm))
     assets = files("medomni.pipeline.evaluate").joinpath("assets/harbor")
     config = {**yaml.safe_load(assets.joinpath("base.yaml").read_text(encoding="utf-8")), "job_name": out.harbor.name,
-              "jobs_dir": str(out.root), "agents": [block], "tasks": [{"path": str(p)} for p in sorted(task_set.tasks.iterdir())]}
+              "jobs_dir": str(out.root), "agents": [block], "tasks": [{"path": str(p)} for p in tasks]}
     if jobs:
         config["n_concurrent_trials"] = jobs
     job = out.root / "harbor.yaml"
     job.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
-    print(f"{out.root.name}: {card.tasks} atom tasks, started", file=stream, flush=True)
+    print(f"{out.root.name}: {len(tasks)} atom tasks, started" + (" (dummy test)" if card.dummy else ""), file=stream, flush=True)
     _start(harbor, ["run", "-c", str(job), "-y"], out)
     _report(out, results(task_set, out), stream)
     return out

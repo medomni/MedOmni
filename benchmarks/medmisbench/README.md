@@ -29,4 +29,5 @@ The authors state no licence on their code, so MedOmni downloads it and ships no
 Its 30 tasks of the `small` set are the same, file for file, as the version of protocol 1: 330 files, none different.
 It passes the eight rules since 31 December 2026, when `datasets/medmisbench` got its policy. The questions are
 public, so the policy says `access: open`, and data that is open needs no form of a patient's id. Before the policy
-was written the set counted as licensed, and the rules stopped it.
+was written the set counted as licensed, and the rules stopped it. On 1 January 2027 the four fixed agents ran on it in
+Docker and scored as they should. No agent with a model has been run on it.

@@ -1,8 +1,8 @@
 # Commands
 
-Shared commands are at the top level; each project's commands are under its name. Every subcommand prints its options with `--help`, and every check exits 1 on any failure.
+The names follow the two stages: `medomni studio` constructs tasks, and `medomni bench` evaluates agents on them. `medomni perception` runs the encoders. Every subcommand prints its options with `--help`, and every check exits 1 on any failure.
 
-## Core
+## Shared
 
 | Command | Does |
 |---|---|
@@ -10,23 +10,27 @@ Shared commands are at the top level; each project's commands are under its name
 | `medomni plugins` | Lists the installed plug-in packages and what each adds, arms included. `--check` also runs the [testing kit](../learn/core/plugins.md#the-testing-kit) on them. |
 | `medomni cache build <dataset>` | Loads the dataset's event table into the [cache](../learn/core/cache.md). |
 
-## Bench
+## Evaluate: `medomni bench`
 
 | Command | Does |
 |---|---|
-| `medomni bench data connect <dataset> --path <dir>` | Records where your copy of a dataset is, in the workspace configuration. |
+| `medomni bench data connect <dataset> --path <dir>` | Records where your copy of a dataset is, in the workspace configuration. `--version` says which version it is; a benchmark in the Hub asks for one. |
+| `medomni bench build --set <set>` | Builds a task set of a benchmark in the Hub, or of your own, from your data. MedOmni-Bench's sets are built by `medomni studio task build`. |
+| `medomni bench check --set <set>` | Tests a set that `bench build` made, with no model: the eight rules of the [Benchmark protocol](../learn/core/protocol.md), then four fixed agents in Harbor. `--jobs` sets how many tasks run at once. |
+| `medomni bench parity --set <set>` | Compares a set that `bench build` made with the authors' own version: questions, answer key and scores. No model. Only for a benchmark converted from an authors' version. |
 | `medomni bench agent new <name>` | Writes an agent config to fill in. |
-| `medomni bench run --agent <config> --set <set>` | Runs the [checks on built tasks](../learn/core/built-tasks.md#checks-on-any-built-task), the [stand-in agents](../learn/bench/scoring.md#stand-in-agents) and the route check on the built set, and runs nothing if one fails. Then runs every atom task in Harbor and records each run. Prints a running count of finished and failed atom tasks. `--arm` (repeatable; default: every arm the set lists). Each call is a new run. |
+| `medomni bench run --agent <config> --set <set>` | Runs the [checks on built tasks](../learn/core/built-tasks.md#checks-on-any-built-task), the [stand-in agents](../learn/bench/scoring.md#stand-in-agents) and the route check on the built set, and runs nothing if one fails. Then runs every atom task in Harbor and records each run. Prints a running count of finished and failed atom tasks. `--arm` (repeatable; default: every arm the set lists). `--jobs` sets how many tasks run at once, on a set that `bench build` made. Each call is a new run. |
+| `medomni bench resume --run <run>` | Runs again the tasks of a run that failed on our side, such as a container that did not start. For sets that `bench build` made. |
 | `medomni bench score --set <set>` | Scores every target of every complete `<template>@<cohort>` per agent, arm and run, and prints and saves the table. Rows with different config hashes are flagged configured differently. The only command that writes scores. `--agent` limits it to one agent. |
 
-## Perception
+## Encoders: `medomni perception`
 
 | Command | Does |
 |---|---|
 | `medomni perception pull [<family-or-encoder> ...]` | Pulls encoder images from `ghcr.io/medomni`. Nothing is published there yet; build images with `perception check`. |
 | `medomni perception up --data-root <dir>` | Starts the gateway on the pulled encoders, on `127.0.0.1:8000`. |
 
-## Studio
+## Construct: `medomni studio`
 
 | Command | Does |
 |---|---|
@@ -46,7 +50,7 @@ Shared commands are at the top level; each project's commands are under its name
 
 Commands the MedOmni team and encoder authors run.
 
-### Core
+### Shared
 
 | Command | Does |
 |---|---|
@@ -54,14 +58,14 @@ Commands the MedOmni team and encoder authors run.
 | `medomni dev cache status` | Lists the cached results per dataset and step, with size and use. `folder` backend only. |
 | `medomni dev cache gc [--dry-run]` | Removes results no current step uses, and unfinished folders. `folder` backend only. |
 
-### Perception
+### Encoders
 
 | Command | Does |
 |---|---|
 | `medomni dev perception new <family>/<encoder>` | Writes an encoder folder to fill in, in `tools/perception/encoders/`, with an empty `testdata/`. |
 | `medomni dev perception check <encoder-folder>` | Validates the model card with `contracts check`, checks the Dockerfile's torch installs, builds the image, checks the torch inside it is a listed CPU build, and runs the encoder's tests: compares its responses on test data with `expected.json`, then on real family samples from `--samples <dir>`, or reports that stage unverified without them; `--freeze` records `expected.json` instead; `--record` writes a passing encoder into `tools/perception/deployed.yaml`, the images the perception service starts. |
 
-### Studio
+### Construct
 
 | Command | Does |
 |---|---|

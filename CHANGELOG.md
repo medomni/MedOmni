@@ -7,14 +7,17 @@ Rebuild published medical benchmarks from your own licensed data, and run your a
 **New**
 
 - One folder per benchmark, in `benchmarks/`. MedOmni-Bench is one of them.
-- Ten outside benchmarks, converted from their authors' work.
-- The [benchmark protocol](https://medomni.ai/learn/core/protocol/): three files make a benchmark.
+- Nine outside benchmarks, converted from their authors' work.
+- The [benchmark protocol](https://medomni.ai/docs/learn/core/protocol/): three files make a benchmark. [Write a benchmark](https://medomni.ai/docs/guides/write-a-benchmark/) shows how.
+- `medomni bench build`, `check`, `run` and `score` for every benchmark in `benchmarks/`, and for your own in a private folder.
 - A fingerprint on every score, so two labs can tell whether they used the same tasks.
 - Dummy datasets, to try a licensed benchmark before you have the licence. Always labelled "dummy test".
+- `medomni studio task new` and `data new` work from a `pip` install, and a plug-in can add tasks to a built-in dataset.
 
 **Before you upgrade**
 
-- Folders and Python modules have moved. See [Architecture](https://medomni.ai/learn/architecture/#where-the-03-folders-went).
+- Folders and Python modules have moved. See [Architecture](https://medomni.ai/docs/learn/architecture/#where-the-03-folders-went).
+- A converted benchmark asks which version your data copy is: `medomni bench data connect <name> --version <version> --path <folder>`.
 - The 0.3 commands, task sets and plug-in packages keep working, and saved runs keep their scores.
 
 ## 0.3.3

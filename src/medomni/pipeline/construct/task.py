@@ -151,13 +151,12 @@ def new(template: str, dataset: str, stream=None) -> int:
         return 1
     from medomni.pipeline import plugins
 
-    if plugins.PACKAGED in package.parts:
-        print(f"{dataset} is a built-in dataset of the installed package: a task for it is written into a clone of "
-              "MedOmni (Get started), or into your own plug-in package", file=stream)
-        return 1
     from medomni.pipeline.construct.build import where
 
-    folder = where.template(package, f"{dataset}_{template}")
+    folder, read = where.template(package, f"{dataset}_{template}"), True
+    if plugins.PACKAGED in package.parts and not folder.exists():  # never into the installed package's own copy
+        root, read = plugins.new_root()
+        folder = root / "datasets" / dataset / "tasks" / f"{dataset}_{template}"
     if folder.exists():
         print(f"{folder} already exists", file=stream)
         return 1
@@ -165,4 +164,6 @@ def new(template: str, dataset: str, stream=None) -> int:
     (folder / "template.yaml").write_text(TEMPLATE.format(id=f"{dataset}_{template}", dataset=dataset), encoding="utf-8")
     (folder / "cohorts/n20.yaml").write_text(COHORT.format(seed=template), encoding="utf-8")
     print(f"wrote {folder}", file=stream)
+    if not read:
+        print(plugins.NOT_READ_YET, file=stream)
     return 0

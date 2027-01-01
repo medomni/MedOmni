@@ -37,7 +37,7 @@ Model cards are files, so the gateway loads every card at start. Searching and r
 
 Calls to several encoders are separate requests and run side by side, within the limits. A busy container is never stopped, and idle containers stop after a timeout.
 
-The router routes by name only. Choosing encoders is the agent's job, and Bench's behaviour metrics measure that choice.
+The router routes by name only. Choosing encoders is the agent's job, and the behaviour metrics measure that choice.
 
 The response reports the start time in `runtime.container_start_ms`.
 
@@ -58,7 +58,7 @@ Evidence contains only the model card and the container's reply. Identical reque
 medomni perception up --data-root <dir>
 ```
 
-It reads inputs from your data root, mounted read-only. Inside an atom task, Bench runs the gateway as the [perception service](../bench/runs.md#inside-an-atom-task), adding a call budget, a family filter and a call log. The gateway itself has none of these.
+It reads inputs from your data root, mounted read-only. Inside an atom task, the gateway runs as the [perception service](../bench/runs.md#inside-an-atom-task), adding a call budget, a family filter and a call log. The gateway itself has none of these.
 
 ## Where it lives
 
@@ -68,4 +68,4 @@ It reads inputs from your data root, mounted read-only. Inside an atom task, Ben
 
 - [Gateway API](../../reference/gateway-api.md): every endpoint, field and error code.
 - [Use the encoders](../../guides/use-the-encoders.md): start the gateway and call it.
-- [Runs](../bench/runs.md): how Bench uses the gateway inside an atom task.
+- [Runs](../bench/runs.md): how a run uses the gateway inside an atom task.

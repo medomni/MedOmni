@@ -5,13 +5,14 @@ datasets of MedOmni-Bench hold only how to read the data, and their questions ar
 
     benchmarks/medomni-bench/questions/<dataset>/labels.yaml, evidence.yaml, tasks/<template>/
 
-A task template that somebody added to one of those four packages is found too.
+A task template that somebody added to one of those four packages is found too, and so is one that a plug-in package
+adds to a dataset it doesn't hold itself, in its own `datasets/<dataset>/tasks/<template>/`.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from medomni.pipeline import places
+from medomni.pipeline import places, plugins
 
 QUESTIONS = "benchmarks/medomni-bench/questions"
 
@@ -23,10 +24,16 @@ def rules(package: Path) -> Path:
     return ours if not (package / "labels.yaml").is_file() and ours.is_dir() else package
 
 
+def homes(package: Path) -> list[Path]:
+    """Every folder with a `tasks/` for this package: its own first, then those of plug-ins that add tasks to it."""
+    package = Path(package)
+    added = [places.at(f.path, f"datasets/{package.name}") for f in plugins.folders() if f.path]
+    return list(dict.fromkeys([rules(package), package, *(d for d in added if not (d / "dataset.yaml").is_file())]))
+
+
 def templates(package: Path) -> list[Path]:
     """The folder of every task template of a package, by name."""
-    homes = dict.fromkeys((rules(package), Path(package)))
-    return sorted((d for home in homes for d in (home / "tasks").glob("*/")), key=lambda d: d.name)
+    return sorted((d for home in homes(package) for d in (home / "tasks").glob("*/")), key=lambda d: d.name)
 
 
 def template(package: Path, template_id: str) -> Path:
@@ -36,5 +43,5 @@ def template(package: Path, template_id: str) -> Path:
 
 def name(package: Path, path: Path) -> str:
     """A file's path inside its dataset package, as 0.3 had it: the same wherever the file is now."""
-    home = next(h for h in (rules(package), Path(package)) if path.is_relative_to(h))
+    home = next(h for h in homes(package) if path.is_relative_to(h))
     return path.relative_to(home).as_posix()

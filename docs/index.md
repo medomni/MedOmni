@@ -14,7 +14,7 @@ MedOmni is for benchmark designers. A benchmark designer does one of two jobs:
 
 | You want to | Start here |
 |---|---|
-| **Build a benchmark:** turn licensed data into tasks that others can rebuild | [Benchmark protocol](learn/core/protocol.md) |
+| **Build a benchmark:** turn licensed data into tasks that others can rebuild | [Write a benchmark](guides/write-a-benchmark.md) |
 | **Use a benchmark:** rebuild a published benchmark from your own copy, run it, and compare scores | [Rebuild a task set](guides/rebuild-a-task-set.md) |
 
 New to MedOmni? [Get started](get-started.md) runs a first benchmark on generated data, with no licence and no keys.
@@ -49,6 +49,6 @@ MedOmni can generate a dummy dataset in the shape of a licensed one, with invent
 - [Concepts](learn/concepts.md): the terms used across these docs.
 - [Benchmark protocol](learn/core/protocol.md): what a recipe is.
 - [How MedOmni-Bench constructs its tasks](learn/studio/recipes.md): its cohort, label and evidence files.
-- [Add a task](guides/add-a-task.md): write a task and publish it.
+- [Add a task](guides/add-a-task.md): add a question to MedOmni-Bench.
 - [Plug-ins](learn/core/plugins.md): your own package, for tasks and datasets that cannot be public.
 - [Design principles](learn/principles.md): the rules MedOmni is built on.

@@ -70,12 +70,12 @@ def _version() -> str:
 
 
 def _help(commands: plugins.Resolved) -> str:
-    lines = [USAGE, "", f"MedOmni {_version()}", "", "Core:"]
+    lines = [USAGE, "", f"MedOmni {_version()}", "", "Shared:"]
     lines += [f"  {n:<12} {HELP[n]}" for n in plugins.CORE_COMMANDS if n not in (*DEV_ONLY, "dev")]
     builtin = [n for n, p in commands.pieces.items() if p.builtin]
     extra = [n for n, p in commands.pieces.items() if not p.builtin]
     if builtin:
-        lines += ["", "Projects:"]
+        lines += ["", "Commands:"]
         lines += [f"  {n:<12} {HELP.get(n, '')}".rstrip() for n in builtin]
     if extra:
         lines += ["", "Plug-in commands:"]

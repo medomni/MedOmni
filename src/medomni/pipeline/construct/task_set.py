@@ -236,6 +236,7 @@ def build(folder: Path, set_: str, copies: Path, cache: Path, out: Path, judge: 
         print_ = fingerprint(folder, card, set_, maker, partial, built)
         if any(is_dummy(copies / d.name) for d in needed(card, set_)):
             (partial / MARKER).write_text(MARKER_TEXT, encoding="utf-8")  # beside the tasks, so no hash covers it
+        (partial / "tasks.jsonl").write_text(_lines(built), encoding="utf-8")  # for the scorer; beside the tasks, never in one
         (partial / "fingerprint.json").write_text(json.dumps(print_.model_dump(mode="json"), indent=1) + "\n", encoding="utf-8")
     except ValueError as e:  # ours, or a link in the set
         shutil.rmtree(partial, ignore_errors=True)
@@ -246,6 +247,23 @@ def build(folder: Path, set_: str, copies: Path, cache: Path, out: Path, judge: 
     shutil.rmtree(out, ignore_errors=True)
     partial.rename(out)
     return print_
+
+
+def _lines(built: list[BuiltTask]) -> str:
+    """Each task as one line of JSON. What a task carries for the score must come back from it as it was, since a run is
+    scored in another process than the build."""
+    out = []
+    for t in built:
+        if not _plain(t.about):
+            raise Refused("what the score must know about a task (`about`) may hold only text, numbers, lists and tables with text as keys")
+        out.append(json.dumps(t.model_dump(mode="json"), ensure_ascii=False) + "\n")
+    return "".join(out)
+
+
+def _plain(x) -> bool:
+    if isinstance(x, dict):
+        return all(isinstance(k, str) and _plain(v) for k, v in x.items())
+    return all(map(_plain, x)) if isinstance(x, (list, tuple)) else x is None or type(x) in (str, int, float, bool)
 
 
 def _stop(found: Problems, task: str = "") -> None:

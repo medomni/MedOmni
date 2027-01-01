@@ -4,7 +4,7 @@ MedOmni's own benchmark: can an agent make a clinical prediction from a patient'
 signals, images and tables and not only text? 35 questions over four datasets, each asked of 20 patients.
 
 ```bash
-medomni bench build --set medomni-bench/first-run
+medomni bench run --agent stand-in --set medomni-bench/first-run
 ```
 
 The `first-run` set needs no licence and no key: it runs on generated data, so anyone can see how a run works.
@@ -15,8 +15,8 @@ Every other set needs your own copy of the datasets below.
 | Dataset | Questions | What it holds |
 |---|---|---|
 | MIMIC-IV | 9 | an intensive care record: tables, notes and radiology reports |
-| BDSP | 10 | a night of sleep: EEG and the other signals of a sleep study |
-| AI-READI | 11 | eye images, continuous glucose, a wearable and questionnaires |
+| BDSP | 6 | a night of sleep: EEG and the other signals of a sleep study |
+| AI-READI | 15 | eye images, continuous glucose, a wearable and questionnaires |
 | VitalDB | 5 | an operation: the monitor's waveforms, minute by minute |
 
 ## The sets
@@ -53,5 +53,4 @@ the moment of the prediction, and the codes that give the answer away are remove
 - Three of its questions let the agent see what it is asked to predict. The depression and diabetes questions show
   the answers the score is made of, and some kidney questions show diagnosis codes that point to it. These are not
   fixed.
-- An agent whose answer file is missing or malformed makes the run stop instead of scoring 0 on that task, because
-  the format check writes its reason into the file Harbor keeps for numbers. This is not fixed either.
+- A missing or malformed answer scores as chance, and the run goes on.

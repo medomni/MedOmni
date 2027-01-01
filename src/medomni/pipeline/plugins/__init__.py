@@ -275,6 +275,15 @@ def find_repo(start: Path | None = None) -> Path | None:
     return None
 
 
+def new_root() -> tuple[Path, bool]:
+    """The content root a new piece is written under, and whether MedOmni reads it already: the clone holding the
+    current folder, else the installed plug-in's content folder holding it, else the current folder itself."""
+    here = Path.cwd().resolve()
+    root = find_repo() or next((f.path for f in folders() if f.path and here.is_relative_to(f.path.resolve())), None)
+    return (root, True) if root else (here, False)
+
+
+NOT_READ_YET = "MedOmni reads it once this folder is the content folder of an installed plug-in package (docs: Plug-ins)"
 PACKAGED = "_content"  # the wheel's copy of the content folders, inside the package
 
 

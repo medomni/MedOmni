@@ -12,12 +12,15 @@ from medomni.pipeline.families.dummy.datasets import is_dummy
 from medomni.pipeline.loading import dataset_packages, find_package
 
 
-def _named_by_an_adapter(dataset: str) -> bool:
+def _named_by_a_benchmark(dataset: str) -> bool:
     from medomni.pipeline.evaluate import protocol
     from medomni.pipeline.contracts.base import load
+    from medomni.pipeline.data import package
+    from medomni.pipeline.evaluate.protocol import recipes
     from medomni.pipeline.evaluate.protocol.spec import Adapter
 
-    return any(d.name == dataset for folder in protocol.adapters().values() for d in load(folder.card, Adapter).data)
+    return any(d.name == dataset for folder in protocol.adapters().values() for d in load(folder.card, Adapter).data) or \
+        package(dataset) is not None or dataset in recipes.data_names()
 
 
 def connect(dataset: str, path: str, stream=None, version: str | None = None) -> int:
@@ -31,7 +34,7 @@ def connect(dataset: str, path: str, stream=None, version: str | None = None) ->
     try:
         find_package(dataset)
     except FileNotFoundError:
-        if _named_by_an_adapter(dataset):
+        if _named_by_a_benchmark(dataset):
             return _record(dataset, raw, version, stream)
         print(f"no dataset package '{dataset}' (there are: {', '.join(sorted(p.name for p in dataset_packages()))})", file=stream)
         return 1

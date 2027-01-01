@@ -10,7 +10,7 @@ your copy ──step──▶ cache ──▶ later builds
 
 A step is a function of its arguments: the dataset, the step's name and version, its parameters and its inputs. Inputs are raw files, each named with its identity: a hash of the file, or for a large recording a quick identity, its size and its first and last MiB. The result's key is built from those arguments alone, so a changed input, parameter or step version gives a new key.
 
-Core's steps are `events`, the dataset's [event table](../studio/datasets.md), and one `convert-<converter>` per [family converter](families.md#family-converters).
+The Pipeline's steps are `events`, the dataset's [event table](../studio/datasets.md), and one `convert-<converter>` per [family converter](families.md#family-converters).
 
 A cache backend has one call:
 
@@ -39,7 +39,7 @@ cache: {backend: my-cache, path: …, options: {…}}   # a backend from a plug-
 | `folder` (the default) | Each result in its own folder, `<path>/<dataset>/<step>/<key>/`, with a `CACHE.json` of the step, version, parameters, inputs and row counts. A result is never changed; the old one stays until `cache gc` removes it. |
 | `none` | Nothing between processes. Within one process a step with the same arguments runs once. |
 
-A [plug-in package](plugins.md) adds a backend in the `medomni.caches` entry-point group, with no change to Core. `path` and `options` are the backend's own.
+A [plug-in package](plugins.md) adds a backend in the `medomni.caches` entry-point group, with no change to MedOmni. `path` and `options` are the backend's own.
 
 ## Commands
 

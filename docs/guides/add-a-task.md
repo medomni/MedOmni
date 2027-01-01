@@ -1,10 +1,12 @@
 # Add a task
 
-For a task on a supported dataset, using labels and families MedOmni already has, or labels you add to the dataset's library.
+Add a question to MedOmni-Bench, or to a benchmark made the same way. It is for a supported dataset, using labels and families MedOmni already has, or labels you add to the dataset's library.
+
+For a benchmark of your own design, see [Write a benchmark](write-a-benchmark.md).
 
 ## Before you start
 
-`medomni studio task new` needs a clone of MedOmni, or [your own plug-in package](../learn/core/plugins.md), to write into. [Get started](../get-started.md) shows how to clone.
+To add the task to MedOmni, work in a clone: [Get started](../get-started.md) shows how. To keep it in your own package, work in your [plug-in's content folder](../learn/core/plugins.md#content-folder); `pip install medomni` is enough.
 
 ## Steps
 

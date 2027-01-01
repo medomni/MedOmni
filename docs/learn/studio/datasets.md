@@ -1,6 +1,6 @@
 # Datasets
 
-A dataset is a source of patient data used under its own license. MedOmni's builder, `medomni-v1`, reads it through its dataset package, and Bench obeys its dataset policy when it runs. MedOmni ships no data.
+A dataset is a source of patient data used under its own license. MedOmni's builder, `medomni-v1`, reads it through its dataset package, and every run obeys its dataset policy. MedOmni ships no data.
 
 ```text
 your copy ──loading: format readers + dataset package──▶ event table ──Build──▶ atom tasks
@@ -12,13 +12,14 @@ your copy ──loading: format readers + dataset package──▶ event table �
 One folder per dataset, `datasets/<dataset>/`, read by the `medomni-v1` builder. It is configuration, not code:
 
 - `dataset.yaml`: a description, the format readers to use, the dataset's rules and its named definitions, the dataset's own [family converters](../core/families.md#family-converters), and the disk space each atom task gets (`storage_mb`)
-- `labels.yaml`: the label library
-- `evidence.yaml`: what an atom task may hold, relative to the prediction time
 - `codes.csv`: every code the dataset emits, with a description and its source table
 - `policy.yaml`: what the license allows
 - `hooks/`: Python for what only this dataset needs, such as CKD staging by KDIGO
 - `converters/`: the dataset's own family converters, such as BDSP's `h5-to-edf`
-- `tasks/`: the dataset's task templates and their cohorts
+
+A package may also hold questions: `labels.yaml` (the label library), `evidence.yaml` (what an atom task may hold) and `tasks/` (templates and their cohorts). For its four datasets, MedOmni-Bench keeps these in its own folder, `benchmarks/medomni-bench/questions/<dataset>/`.
+
+Other benchmarks read their data themselves. Their package holds only `dataset.yaml`, with the release, and `policy.yaml`.
 
 The description states the unit (a patient, a participant, a surgery case), the kind of time (date and time, visit dates only, seconds from case start) and the dataset version. Time is described, not converted: Build refuses a recipe the dataset's time cannot support.
 
@@ -26,17 +27,17 @@ The description states the unit (a patient, a participant, a surgery case), the 
 
 Loading turns your copy into the dataset's event table. It has two parts:
 
-- **Format readers**: shared code in Core, one per file format. A format reader knows a format and no dataset: it turns a CSV table, an OMOP table, a folder of files or a recording header into event rows.
+- **Format readers**: shared code in the Pipeline, one per file format. A format reader knows a format and no dataset: it turns a CSV table, an OMOP table, a folder of files or a recording header into event rows.
 - **The dataset package**: configuration for one dataset. It names the format readers to use and what each reads: which files and columns, which column is the time, which code each row gets. Its visit rules say how events group into visits, such as one visit per participant.
 
-The loader in Core runs the package through the format readers. v0.2 did both parts in one Python adapter per dataset. MedOmni has format readers for:
+The loader runs the package through the format readers. v0.2 did both parts in one Python adapter per dataset. MedOmni has format readers for:
 
 - CSV tables
 - OMOP tables
 - folder trees, where a file's folder gives its family
 - recording headers: EDF, WFDB, HDF5 and DICOM
 
-A dataset loads only the tables its recipes and labels use. A dataset in a format no format reader knows adds one to Core, which every later dataset can use.
+A dataset loads only the tables its recipes and labels use. A dataset in a format no format reader knows adds one to the Pipeline, which every later dataset can use.
 
 ## Event table
 
@@ -65,7 +66,7 @@ One policy per dataset, read from its license and data use agreement. It records
 - which model routes may see the data: `local`, `cloud`, or `cloud` under conditions
 - any limits on use, such as research only
 
-Before a run, Bench checks the agent's route against the policy: a denied route refuses the run, and a conditional one prints the conditions you must meet. Nothing the policy denies is published. Recipes and config hashes contain no patient data, so every policy allows them.
+Before a run, MedOmni checks the agent's route against the policy: a denied route refuses the run, and a conditional one prints the conditions you must meet. Nothing the policy denies is published. Recipes and config hashes contain no patient data, so every policy allows them.
 
 ## Open, credentialed and dummy data
 

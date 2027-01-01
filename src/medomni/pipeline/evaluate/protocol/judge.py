@@ -65,8 +65,8 @@ def judged(card: Built, task_set: BuiltFolder) -> Judged | None:
     route = "local" if _is_here(address) else "cloud"
     if route == "cloud" and urlsplit(_value(card.judge.url)).scheme != "https":
         raise ProtocolError("a judge that is not on this machine needs an https address")
-    for task in task_set.tasks.iterdir():
-        for value in tomllib.loads((task / "task.toml").read_text(encoding="utf-8")).get("verifier", {}).get("env", {}).values():
+    for task in sorted([*task_set.tasks.glob("*/task.toml"), *task_set.tasks.glob("*/*/task.toml")]):  # with arms, one folder deeper
+        for value in tomllib.loads(task.read_text(encoding="utf-8")).get("verifier", {}).get("env", {}).values():
             _value(value)
     default = _VARIABLE.fullmatch(card.judge.model)
     return Judged(model=_value(card.judge.model), authors_model=default[2] or "" if default else card.judge.model, route=route)

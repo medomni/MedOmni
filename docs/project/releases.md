@@ -20,7 +20,13 @@ Tasks have their own version. See [Tasks](../learn/studio/tasks.md#version).
 2. Finish the version's section in `CHANGELOG.md`. Say what users must do.
 3. Merge the version's branch into `main`, with no merge commit.
 4. Push the tag `vX.Y.Z`. This publishes to PyPI and GitHub.
-5. Build the docs site and push it.
+5. Build the docs site and push it. One copy per minor version, the newest first:
+
+    ```bash
+    uv run --locked --group docs python release/docs_site.py <empty-folder> 0.4=v0.4.0 0.3=<commit>
+    ```
+
+    `/docs/` forwards to the newest version, and the menu at the top of each page leads to the others. A patch release replaces the copy of its minor version.
 
 ## Keep users safe
 

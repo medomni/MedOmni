@@ -173,20 +173,19 @@ sources: [<where the policy was read from>]
 
 
 def new(dataset: str, stream=None) -> int:
-    """Write a package to fill in, at `datasets/<dataset>/` under the current repository."""
+    """Write a package to fill in, at `datasets/<dataset>/` in the clone, your plug-in's content folder or this folder."""
     from medomni.pipeline import plugins
+    from medomni.pipeline.loading import dataset_packages
 
     stream = stream or sys.stdout
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", dataset):
         print(f"'{dataset}' is not a dataset id (lower case, digits, hyphens)", file=stream)
         return 1
-    repo = plugins.find_repo()
-    if repo is None:
-        print("a dataset package is written into a clone of MedOmni: run this inside one (Get started)", file=stream)
-        return 1
-    package = repo / "datasets" / dataset
-    if package.exists():
-        print(f"{package} already exists", file=stream)
+    root, read = plugins.new_root()
+    package = root / "datasets" / dataset
+    taken = next((d for d in [package, *dataset_packages()] if d.name == dataset and d.exists()), None)
+    if taken:  # two datasets of one name clash, and neither loads
+        print(f"{taken} already exists", file=stream)
         return 1
     (package / "tasks").mkdir(parents=True)
     (package / "dataset.yaml").write_text(DATASET_YAML.format(name=dataset), encoding="utf-8")
@@ -195,4 +194,6 @@ def new(dataset: str, stream=None) -> int:
     (package / "policy.yaml").write_text(POLICY_YAML.format(name=dataset), encoding="utf-8")
     (package / "codes.csv").write_text("code,description,source_table\nAGE,Age in years,patients\n", encoding="utf-8")
     print(f"wrote {package}", file=stream)
+    if not read:
+        print(plugins.NOT_READ_YET, file=stream)
     return 0

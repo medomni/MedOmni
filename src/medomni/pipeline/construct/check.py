@@ -24,6 +24,7 @@ from medomni.pipeline.checks import parity, privacy
 from medomni.pipeline import benchmarks
 from medomni.pipeline.construct import task_set as b
 
+STOPPED = 3  # how the second lab's process ends when a rule or the builder stopped it
 MOST = 3  # problems shown for each rule; the rest are counted
 
 
@@ -75,7 +76,7 @@ def recipe(folder: Path, set_: str, copies: Path, *, elsewhere: tuple[Path, Path
                     or _without_data(folder, set_, wanted, Path(tmp) / "empty", judge, like=copies)})
         if first is not None:
             there, their_copies = elsewhere or (folder, copies)
-            builds = {"the first build": first, "a build in another lab": _as_another_lab(there, set_, their_copies, Path(tmp) / "b", judge),
+            builds = {"the first build": first, "a build in another lab": _as_another_lab(there, set_, their_copies, Path(tmp) / "b", judge, report),
                       "a second build with the same cache": _build(folder, set_, copies, Path(tmp) / "a", judge, None, card)}
             if cache and cache.is_dir():  # what your cache holds from earlier builds must not decide the tasks
                 shutil.copytree(cache, Path(tmp) / "c" / "cache")
@@ -95,7 +96,7 @@ def same_as(mine: Path, theirs: Path) -> list[str]:
     return promises.differences(read(mine / "fingerprint.json"), read(theirs))
 
 
-def _build(folder: Path, set_: str, copies: Path, tmp: Path, judge: str, report: Report | None, card) -> str | None:
+def _build(folder: Path, set_: str, copies: Path, tmp: Path, judge: str, report: Report | None, card, why: list | None = None) -> str | None:
     """Build once into `tmp`, and give the hash of what came out. With a report, every task is checked too."""
     out, cache = tmp / "set", tmp / "cache"
     shutil.rmtree(out, ignore_errors=True)
@@ -113,6 +114,8 @@ def _build(folder: Path, set_: str, copies: Path, tmp: Path, judge: str, report:
     except ValueError as e:  # ours: the words are safe. A builder's own error comes as Refused, with its kind only
         if report is not None:
             report.add({b.BUILDS: [f"the build stopped: {e}"]})
+        if why is not None:
+            why.append(str(e))
         return None
     if report is not None:
         report.tasks = len(built)
@@ -120,12 +123,17 @@ def _build(folder: Path, set_: str, copies: Path, tmp: Path, judge: str, report:
     return hash_
 
 
-def _as_another_lab(folder: Path, set_: str, copies: Path, tmp: Path, judge: str) -> str | None:
-    """The hash of a build in a new process: another order of Python's sets, another time zone, a new cache."""
+def _as_another_lab(folder: Path, set_: str, copies: Path, tmp: Path, judge: str, report: Report) -> str | None:
+    """The hash of a build in a new process: another order of Python's sets, another time zone, a new cache.
+
+    If it stopped, the report says why, in our own words."""
     tmp.mkdir(parents=True)
     env = {**os.environ, "PYTHONHASHSEED": "20261228", "TZ": "Pacific/Kiritimati", "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)}
     done = subprocess.run([sys.executable, "-B", "-m", "medomni.pipeline.construct.check", str(folder), set_, str(copies), str(tmp), judge],
                           env=env, capture_output=True, text=True)
+    if done.returncode:  # 3: our own words. Any other error may quote the data, so only the fact is told
+        said = done.stderr.strip().splitlines()[-1] if done.returncode == STOPPED and done.stderr.strip() else "it ended with an error"
+        report.add({parity.SAME_TASKS: [f"the build in another lab stopped: {said}"]})
     return done.stdout.strip().splitlines()[-1] if done.returncode == 0 and done.stdout.strip() else None
 
 
@@ -153,4 +161,8 @@ def _without_data(folder: Path, set_: str, wanted: list, tmp: Path, judge: str, 
 
 if __name__ == "__main__":  # the second lab: build, and print the hash only
     folder_, set__, copies_, tmp_, judge_ = sys.argv[1:6]
-    print(_build(Path(folder_), set__, Path(copies_), Path(tmp_), judge_, None, benchmarks.card(Path(folder_))) or "")
+    why_: list[str] = []
+    print(_build(Path(folder_), set__, Path(copies_), Path(tmp_), judge_, None, benchmarks.card(Path(folder_)), why_) or "")
+    if why_:
+        print(" ".join(why_[0].split()), file=sys.stderr)
+        sys.exit(STOPPED)

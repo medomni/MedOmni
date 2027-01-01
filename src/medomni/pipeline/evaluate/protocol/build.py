@@ -21,7 +21,7 @@ from medomni.pipeline.hashing import dir_hash, sha256_file
 from medomni.pipeline.evaluate.protocol.spec import (BLANK, COMMON, TASK_PARTS, WITH_BLANKS, Adapter, AdapterFolder, Built, BuiltFolder, Case,
                                    DataNeed, JUDGE_HOST, write_json)
 
-from . import ProtocolError, adapter, built, judge, start
+from . import ProtocolError, adapter, built, judge, recipes, start
 
 
 def _download(need: DataNeed, to: Path, stream) -> Path:
@@ -139,14 +139,21 @@ def tests_reach(task: Path) -> tuple[str, ...]:
 
 
 def build(ref: str, ws=None, stream=None) -> BuiltFolder:
+    """Build a set from its benchmark's folder, or from its adapter when only that has the set."""
+    folder = recipes.find(ref)
+    if folder is not None:
+        return recipes.build(ref, folder, ws, stream)
+    ws = ws or workspace.ensure()
+    return from_adapter(ref, built(ws, ref), ws, stream)
+
+
+def from_adapter(ref: str, final: BuiltFolder, ws, stream=None) -> BuiltFolder:
     stream = stream or sys.stdout
     os.umask(0o077)  # built tasks hold licensed data
-    ws = ws or workspace.ensure()
     card, folder, set_name = adapter(ref)
     by = card.judge_of(set_name)
     judge_host = judge.host(by) if by else ""
     data = resolve(card, set_name, ws, stream)
-    final = built(ws, ref)
     final.root.parent.mkdir(parents=True, exist_ok=True)
     cache = final.root.parent / ".cache"  # what an adapter may keep between builds; deleting it only costs time
     cache.mkdir(exist_ok=True)

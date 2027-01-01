@@ -5,7 +5,7 @@ Every dataset MedOmni builds tasks from, with how to get access and what its pol
 Contracts: dataset config, `dataset-config.schema.json`, and dataset policy, `dataset-policy.schema.json`, in `src/medomni/pipeline/contracts/schemas/`. Each dataset has one package, in `datasets/<dataset>/`, which MedOmni's builder, `medomni-v1`, reads with its own stricter `v1-dataset-config.schema.json`, in `src/medomni/pipeline/construct/schemas/`.
 
 !!! note "Not legal advice"
-    Each policy summarises the data owner's license and data use agreement. You are responsible for following your agreement. Before a run, Bench checks the agent's route against the policy of each dataset in the task set, but it cannot check a route's conditions for you.
+    Each policy summarises the data owner's license and data use agreement. You are responsible for following your agreement. Before a run, MedOmni checks the agent's route against the policy of each dataset in the task set, but it cannot check a route's conditions for you.
 
 ## Available datasets
 
@@ -31,6 +31,8 @@ Each cohort selects from its dataset's source population: the patients for whom 
 
 ## Dataset package
 
+For a dataset that `medomni-v1` reads. MedOmni-Bench keeps `labels.yaml`, `evidence.yaml` and `tasks/` of its four datasets in `benchmarks/medomni-bench/questions/<dataset>/`. A benchmark that reads the data itself needs only `policy.yaml`, and `dataset.yaml` with its `description`.
+
 | File | Required | Holds |
 |---|---|---|
 | `dataset.yaml` | yes | The dataset config, below. |
@@ -52,8 +54,8 @@ Each cohort selects from its dataset's source population: the patients for whom 
 | `verify` | no | What to check before reading, beyond the files the readers list. See [Verify](#verify). |
 | `read` | yes | A list of format readers, each with what it reads. See [Format readers](#format-readers). |
 | `rules` | no | Visit and timing rules. See [Visit rules](#visit-rules). |
-| `definitions` | no | Named definitions, such as a disease, that recipes use. Core leaves their form to the builder; `medomni-v1` reads them as cohort requirements. See [Recipes](recipes.md#cohort-file). |
-| `converters` | no | The dataset's own [family converters](../learn/core/families.md#family-converters): files in the package, such as `converters/h5_to_edf.py`, each defining `CONVERTER`. Core loads them by path. |
+| `definitions` | no | Named definitions, such as a disease, that recipes use. The Pipeline leaves their form to the builder; `medomni-v1` reads them as cohort requirements. See [Recipes](recipes.md#cohort-file). |
+| `converters` | no | The dataset's own [family converters](../learn/core/families.md#family-converters): files in the package, such as `converters/h5_to_edf.py`, each defining `CONVERTER`. The Pipeline loads them by path. |
 | `storage_mb` | no | The disk space each atom task gets, in MB. 16,384 when absent; BDSP sets 65,536. |
 
 ## Format readers
@@ -223,7 +225,7 @@ verify:
 
 ## Rules
 
-- Use only a route the policy allows. Before a run, Bench refuses a route the policy denies, and prints the `route_conditions` of a `conditional` route: it runs, and you must meet each condition. A dataset with no policy allows only `local`.
+- Use only a route the policy allows. Before a run, MedOmni refuses a route the policy denies, and prints the `route_conditions` of a `conditional` route: it runs, and you must meet each condition. A dataset with no policy allows only `local`.
 - A number in a recipe that matches `ids` is refused only if it is a patient of your copy. MedOmni looks it up in the files `id_files` names, and over the whole copy where the policy names none. Data it cannot read as text, such as images or Parquet tables, has to name them: without them nothing can be looked up, and the build stops.
 - Nothing marked `deny` under `publish` is ever uploaded or published. For credentialed datasets, templates, recipes and config hashes ship instead of data.
 - MedOmni's public Hugging Face repository holds dummy data only. No real record is published there, whatever the policy allows.

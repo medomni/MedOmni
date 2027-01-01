@@ -255,13 +255,19 @@ def dataset_packages() -> list[Path]:
 
 def find_package(name: str | Path) -> Path:
     """A dataset package: a folder holding dataset.yaml, or a name looked up where a project's `datasets` content kind
-    says (`medomni.content`, R-145), in the repository and then the plug-in folders, then Core's dummy packages."""
+    says (`medomni.content`, R-145), in the repository and then the plug-in folders, then Core's dummy packages, then your
+    private folder (`private:` in workspace.yaml)."""
     p = Path(name)
     if (p / "dataset.yaml").is_file():
         return p
     for d in dataset_packages():
         if d.name == str(name):
             return d
+    from medomni.pipeline import places
+
+    mine = places.find("datasets", str(name)) if p.name == str(name) else None
+    if mine is not None and (mine / "dataset.yaml").is_file():
+        return mine
     raise FileNotFoundError(f"no dataset package '{name}' (give a folder holding dataset.yaml, or a dataset name)")
 
 

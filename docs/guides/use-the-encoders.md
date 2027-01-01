@@ -10,7 +10,7 @@ For anyone who calls the encoders outside a run. You run Perception's gateway lo
 
 ## Steps
 
-1. Build the image of each encoder you need. The check builds it and runs it on the encoder's test data.
+1. Build the image of each encoder you need, in a [clone](../get-started.md#where-next) of MedOmni. The check builds it and runs it on the encoder's test data.
 
     ```bash
     medomni dev perception check tools/perception/encoders/ecg-12lead-500hz-mv/ecgfounder

@@ -1,12 +1,12 @@
 # Add a dataset
 
-For a new openly licensed dataset, such as VitalDB, read by MedOmni's builder, `medomni-v1`. Pull requests add datasets only when openly licensed; use a plug-in package for others.
+For a new openly licensed dataset, such as VitalDB, read by MedOmni-Bench's builder, `medomni-v1`. A benchmark with a builder of its own needs only two short files; see [Write a benchmark](write-a-benchmark.md). Pull requests add datasets only when openly licensed; use a plug-in package for others.
 
 ## Before you start
 
 - The dataset's license allows redistribution of samples (for example CC BY 4.0).
 - Its recordings map to existing families. See [Families](../reference/families.md).
-- You work in a clone of MedOmni. [Get started](../get-started.md) shows how to clone.
+- To add it to MedOmni, work in a clone: [Get started](../get-started.md) shows how. To keep it in your own package, work in your [plug-in's content folder](../learn/core/plugins.md#content-folder); `pip install medomni` is enough.
 
 ## Steps
 
@@ -29,7 +29,7 @@ For a new openly licensed dataset, such as VitalDB, read by MedOmni's builder, `
 7. Optional: add the package's dummy data, from `medomni studio dummy`, to MedOmni's public Hugging Face repository. It holds dummy data only, never real records. Nothing in Build reads it.
 8. Add at least one template and cohort, as in [Add a task](add-a-task.md), and open a pull request.
 
-Python goes only in `hooks/`: for a label no rule can express, and `download.py`, which tells `medomni studio download-list` where the dataset's files come from. See [Hooks](../reference/datasets.md#hooks). A file format no format reader knows needs a new format reader in Core: open an issue first.
+Python goes only in `hooks/`: for a label no rule can express, and `download.py`, which tells `medomni studio download-list` where the dataset's files come from. See [Hooks](../reference/datasets.md#hooks). A file format no format reader knows needs a new format reader in the Pipeline: open an issue first.
 
 ## Check
 

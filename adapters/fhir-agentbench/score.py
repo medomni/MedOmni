@@ -12,9 +12,9 @@ no_evidence = set(json.loads((Path(__file__).parent / "no_evidence.json").read_t
 
 
 def rewards(r):
-    """The authors score an agent that gave nothing as wrong, with recall 0, or with 1 and 1 if there was nothing to find."""
+    """The authors score an agent that gave nothing as wrong, with recall 0, or as right, with 1 and 1, if there was nothing to find."""
     if r["rewards"] is None:
-        return {"precision": 1, "recall": 1} if r["task"] in no_evidence else {"recall": 0}
+        return {"reward": 1, "precision": 1, "recall": 1} if r["task"] in no_evidence else {"reward": 0, "recall": 0}
     return r["rewards"]
 
 
@@ -23,5 +23,5 @@ def mean(values):
 
 
 parts = {p: [rewards(r)[p] for r in rows if p in rewards(r)] for p in ("precision", "recall")}
-a.out.write_text(json.dumps({"value": mean([r["rewards"]["reward"] if r["status"] == "graded" else 0 for r in rows]),
+a.out.write_text(json.dumps({"value": mean([rewards(r)["reward"] for r in rows]),
                              "parts": {p: mean(v) for p, v in parts.items() if v}}))

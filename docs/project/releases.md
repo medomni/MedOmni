@@ -26,7 +26,7 @@ Tasks have their own version. See [Tasks](../learn/studio/tasks.md#version).
     uv run --locked --group docs python release/docs_site.py <empty-folder> 0.4=v0.4.0 0.3=<commit>
     ```
 
-    `/docs/` forwards to the newest version, and the menu at the top of each page leads to the others. A patch release replaces the copy of its minor version.
+    `/docs/` forwards to the newest version, and the menu at the top of each page leads to the others. A patch release replaces the copy of its minor version. To show a version before its release, give it as `0.4=<commit>:preview`.
 
 ## Keep users safe
 

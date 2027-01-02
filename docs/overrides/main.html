@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {% if config.extra.preview %}<meta name="robots" content="noindex">{% endif %}
+{% endblock %}
+
 {% block announce %}
-  Docs for <strong>MedOmni v{{ config.extra.release }}</strong>. <a href="{{ 'release-notes/' | url }}">See what's new</a>
+  {% if config.extra.preview %}
+    Preview of <strong>MedOmni v{{ config.extra.release }}</strong>, not released yet. <code>pip install medomni</code> still installs the last release.
+  {% else %}
+    Docs for <strong>MedOmni v{{ config.extra.release }}</strong>. <a href="{{ 'release-notes/' | url }}">See what's new</a>
+  {% endif %}
 {% endblock %}
